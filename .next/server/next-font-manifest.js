@@ -1,1 +1,0 @@
-self.__NEXT_FONT_MANIFEST='{"pages":{},"app":{"/mnt/d/digiroots.co/src/app/layout":["static/media/6c25f6e897d845a3-s.p.woff2","static/media/586e57b3d60ee73a-s.p.woff2","static/media/f46991b7dbeeb3a9-s.p.woff2"]},"appUsingSizeAdjust":true,"pagesUsingSizeAdjust":false}';
