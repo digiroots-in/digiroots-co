@@ -1,0 +1,1 @@
+self.__REACT_LOADABLE_MANIFEST='{"components/framer/SplayCarouselClient.tsx -> @/components/framer/Splay":{"id":4998,"files":["static/chunks/998.2d005951bb03bce5.js"]}}';

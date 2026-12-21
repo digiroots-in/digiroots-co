@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+:root {
+  /* Digiroots Logo-Driven Surfaces */
+  --bg-primary: #ffffff;
+  --surface-tint-1: #f2f7f2;
+  --surface-tint-2: #e5efe5;
+  --bg-forest: #08330d;
+  --bg-forest-hover: #0d4a14;
+
+  /* Text */
+  --text-primary: #000000;
+  --text-secondary: #2f332f;
+  --text-inverse: #ffffff;
+  --text-active: #08330d;
+
+  /* Logo Accents */
+  --accent-lime: #7ae559;
+  --accent-forest: #08330d;
+  --accent-sage: #d5ebd3;
+  --accent-mint: #b8e8a8;
+
+  /* Layout */
+  --container-max: 1296px;
+  --gutter-desktop: 30px;
+  --gutter-mobile: 20px;
+  --nav-height: 96px;
+
+  /* Motion */
+  --ease-link: cubic-bezier(0.44, 0, 0.56, 1);
+}
+
+html {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-inter), sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom vertical page scrollbar — sharp geometry, brand tokens */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface-tint-1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-forest);
+  border: 2px solid var(--surface-tint-1);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-lime);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--surface-tint-1);
+}
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-forest) var(--surface-tint-1);
+}
+
+.font-display {
+  font-family: var(--font-bebas), sans-serif;
+}
+
+.font-ui {
+  font-family: var(--font-inter), sans-serif;
+}
+
+.melyn-link {
+  transition: color 0.4s var(--ease-link), opacity 0.4s var(--ease-link);
+}
+
+.nav-underline {
+  position: relative;
+}
+
+.nav-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background-color: var(--accent-lime);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s var(--ease-link);
+}
+
+.nav-underline:hover::after,
+.nav-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+
