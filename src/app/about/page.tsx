@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+
+export const metadata: Metadata = {
+  title: "About Us — Digiroots | Creative Digital Marketing & Web Studio",
+  description:
+    "Digiroots is a creative digital marketing and web studio building connections that inspire growth. High-speed Next.js platforms, scroll-stopping social systems, and brand identities for conversion, accessibility, and scale.",
+};
 
 export default function AboutPage() {
   return (

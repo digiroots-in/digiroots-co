@@ -1,6 +1,13 @@
+import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { TESTIMONIALS } from "@/data/digiroots";
+
+export const metadata: Metadata = {
+  title: "Testimonials — Digiroots | What Clients Say",
+  description:
+    "See what Digiroots clients say about our web design, social media, and branding work. Real feedback from real brands we’ve helped grow online.",
+};
 
 export default function TestimonialPage() {
   return (

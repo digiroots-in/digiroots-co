@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import * as THREE from "three";
 import gsap from "gsap";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
@@ -1132,10 +1133,13 @@ export function LiquidGlassCarousel(props: LiquidGlassCarouselProps) {
             onClick={() => setActive(prevIdx)}
             className="hidden lg:flex lg:col-span-3 relative overflow-hidden bg-[#08330d] text-left group cursor-pointer h-[440px] opacity-75 hover:opacity-100 transition-opacity"
           >
-            <img
+            <Image
               src={prevSlide.image}
               alt={prevSlide.client}
-              className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              fill
+              sizes="(max-width: 640px) 100vw, 33vw"
+              className="object-cover group-hover:scale-105 transition-transform duration-500"
+              style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
             <div className="relative z-10 mt-auto p-5">
@@ -1147,10 +1151,13 @@ export function LiquidGlassCarousel(props: LiquidGlassCarouselProps) {
           </button>
 
           <div className="lg:col-span-6 relative h-[380px] md:h-[440px] overflow-hidden bg-[#08330d]">
-            <img
+            <Image
               src={current.image}
               alt={current.client}
-              className="absolute inset-0 w-full h-full object-cover transition-all duration-500"
+              fill
+              sizes="(max-width: 640px) 100vw, 50vw"
+              className="object-cover transition-all duration-500"
+              style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#08330d]/90 via-black/20 to-black/30" />
             {/* Liquid Glass CSS Lens */}
@@ -1179,10 +1186,13 @@ export function LiquidGlassCarousel(props: LiquidGlassCarouselProps) {
             onClick={() => setActive(nextIdx)}
             className="hidden lg:flex lg:col-span-3 relative overflow-hidden bg-[#08330d] text-left group cursor-pointer h-[440px] opacity-75 hover:opacity-100 transition-opacity"
           >
-            <img
+            <Image
               src={nextSlide.image}
               alt={nextSlide.client}
-              className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              fill
+              sizes="(max-width: 640px) 100vw, 33vw"
+              className="object-cover group-hover:scale-105 transition-transform duration-500"
+              style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
             <div className="relative z-10 mt-auto p-5">

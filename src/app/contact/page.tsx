@@ -1,6 +1,13 @@
+import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { HireUsForm } from "@/components/HireUsForm";
+
+export const metadata: Metadata = {
+  title: "Contact — Digiroots | Hire Us for Your Next Project",
+  description:
+    "Ready to grow your brand? Hire Digiroots for web design, branding, social media, and performance marketing. We reply within 24 hours. hello@digiroots.co",
+};
 
 export default function ContactPage() {
   return (

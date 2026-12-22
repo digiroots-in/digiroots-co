@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 
 export interface RibbonCardItem {
@@ -46,9 +47,11 @@ export function FeatureRibbonCards({ items }: FeatureRibbonCardsProps) {
               }}
             >
               {/* Background Image */}
-              <img
+              <Image
                 src={item.image}
                 alt={item.title}
+                fill
+                sizes="100vw"
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out"
                 style={{
                   transform: isActive ? "scale(1.04)" : "scale(1)",

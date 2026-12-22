@@ -135,10 +135,6 @@ export function FooterFruitNinja() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
-    resize();
-    const ro = new ResizeObserver(resize);
-    ro.observe(footer);
-
     const spawnFruit = () => {
       const count = Math.random() < 0.35 ? 2 : 1;
       for (let i = 0; i < count; i++) {
@@ -171,7 +167,6 @@ export function FooterFruitNinja() {
       f.sliced = true;
       const palette = FRUIT_COLORS[f.kind];
 
-      // Combo tracking
       if (now - lastSliceTime < 350) {
         comboCount += 1;
       } else {
@@ -190,7 +185,6 @@ export function FooterFruitNinja() {
         vy: -55,
       });
 
-      // Spawn two halves
       const perpX = Math.cos(sliceAngle + Math.PI / 2);
       const perpY = Math.sin(sliceAngle + Math.PI / 2);
       for (const side of [-1, 1] as const) {
@@ -208,7 +202,6 @@ export function FooterFruitNinja() {
         });
       }
 
-      // Juice splash particles
       for (let i = 0; i < 14; i++) {
         const ang = Math.random() * Math.PI * 2;
         const spd = 70 + Math.random() * 210;
@@ -279,12 +272,6 @@ export function FooterFruitNinja() {
       prevPointer = null;
     };
 
-    footer.addEventListener("mousemove", onMouseMove, { passive: true });
-    footer.addEventListener("mouseleave", onMouseLeave);
-    footer.addEventListener("touchstart", onTouchStart, { passive: true });
-    footer.addEventListener("touchmove", onTouchMove, { passive: false });
-    footer.addEventListener("touchend", onTouchEnd);
-
     const drawFruitBody = (
       x: number,
       y: number,
@@ -319,19 +306,16 @@ export function FooterFruitNinja() {
         ctx.fillStyle = pal.inner;
         ctx.fill();
       } else {
-        // Outer rind
         ctx.beginPath();
         ctx.arc(0, 0, r, 0, Math.PI * 2);
         ctx.fillStyle = pal.outer;
         ctx.fill();
 
-        // Inner flesh
         ctx.beginPath();
         ctx.arc(0, 0, r * 0.8, 0, Math.PI * 2);
         ctx.fillStyle = pal.inner;
         ctx.fill();
 
-        // Highlight & seeds
         ctx.fillStyle = "rgba(255,255,255,0.35)";
         ctx.beginPath();
         ctx.arc(-r * 0.25, -r * 0.25, r * 0.16, 0, Math.PI * 2);
@@ -362,7 +346,6 @@ export function FooterFruitNinja() {
       ctx.clearRect(0, 0, width, height);
       const gravity = 820;
 
-      // Update & draw fruits
       for (let i = fruits.length - 1; i >= 0; i--) {
         const f = fruits[i];
         if (f.sliced) {
@@ -374,7 +357,6 @@ export function FooterFruitNinja() {
         f.y += f.vy * dt;
         f.rotation += f.vRot * dt;
 
-        // Bounce off left/right edges
         if (f.x < f.radius && f.vx < 0) f.vx *= -0.8;
         if (f.x > width - f.radius && f.vx > 0) f.vx *= -0.8;
 
@@ -385,7 +367,6 @@ export function FooterFruitNinja() {
         }
       }
 
-      // Update & draw sliced halves
       for (let i = halves.length - 1; i >= 0; i--) {
         const h = halves[i];
         h.vy += gravity * dt;
@@ -404,7 +385,6 @@ export function FooterFruitNinja() {
         ctx.restore();
       }
 
-      // Update & draw juice particles
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         p.vy += gravity * 0.6 * dt;
@@ -425,7 +405,6 @@ export function FooterFruitNinja() {
         ctx.restore();
       }
 
-      // Update & draw floating score/combo text
       for (let i = floatingTexts.length - 1; i >= 0; i--) {
         const ft = floatingTexts[i];
         ft.y += ft.vy * dt;
@@ -443,7 +422,6 @@ export function FooterFruitNinja() {
         ctx.restore();
       }
 
-      // Prune & draw katana blade trail
       while (blade.length > 0 && now - blade[0].t > 140) {
         blade.shift();
       }
@@ -467,10 +445,38 @@ export function FooterFruitNinja() {
       animId = requestAnimationFrame(tick);
     };
 
+    let visible = true;
+    const io = new IntersectionObserver(
+      (entries) => {
+        visible = entries.some((e) => e.isIntersecting);
+        if (visible) {
+          lastTime = performance.now();
+          animId = requestAnimationFrame(tick);
+        } else {
+          cancelAnimationFrame(animId);
+          animId = 0;
+        }
+      },
+      { threshold: 0 }
+    );
+    io.observe(footer);
+
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(footer);
+
+    footer.addEventListener("mousemove", onMouseMove, { passive: true });
+    footer.addEventListener("mouseleave", onMouseLeave);
+    footer.addEventListener("touchstart", onTouchStart, { passive: true });
+    footer.addEventListener("touchmove", onTouchMove, { passive: false });
+    footer.addEventListener("touchend", onTouchEnd);
+
+    lastTime = performance.now();
     animId = requestAnimationFrame(tick);
 
     return () => {
       cancelAnimationFrame(animId);
+      io.disconnect();
       ro.disconnect();
       footer.removeEventListener("mousemove", onMouseMove);
       footer.removeEventListener("mouseleave", onMouseLeave);

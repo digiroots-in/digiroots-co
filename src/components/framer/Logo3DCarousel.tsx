@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { ClientWork } from "@/data/digiroots";
 
 interface Logo3DCarouselProps {
@@ -132,14 +133,17 @@ export function Logo3DCarousel({
         >
           {item.logoSrc ? (
             <>
-              <img
+              <Image
                 src={item.logoSrc}
                 alt={item.name}
+                width={item.isAvatar ? 56 : 52}
+                height={item.isAvatar ? 56 : 52}
                 className={
                   item.isAvatar
                     ? "h-[56px] w-[56px] rounded-full object-cover"
                     : "h-[52px] w-auto max-w-[160px] object-contain"
                 }
+                style={{ objectFit: item.isAvatar ? "cover" : "contain" }}
               />
               <span className="text-[11px] font-semibold uppercase tracking-[-0.3px] text-[#08330d]">
                 {item.shortName}

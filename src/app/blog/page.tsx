@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+
+export const metadata: Metadata = {
+  title: "Latest Articles — Digiroots | Blog",
+  description:
+    "Digiroots latest articles on web design, branding, social media, and digital marketing. Insights and case studies from our creative studio.",
+};
 
 export default function BlogPage() {
   return (
@@ -17,15 +24,34 @@ export default function BlogPage() {
             </h1>
           </div>
           <div className="px-[20px] md:px-[30px] max-w-[1296px] w-full mx-auto grid grid-cols-1 lg:grid-cols-3 gap-12">
-            {[1, 2, 3].map((i) => (
-              <article key={i} className="flex flex-col gap-4 h-[183px] lg:h-auto">
+            {[
+              {
+                title: "WHY BRAND CONSISTENCY DRIVES GROWTH",
+                date: "JANUARY 2026",
+                desc: "A consistent visual identity builds trust and recognition across every touchpoint.",
+              },
+              {
+                title: "HIGH-SPEED WEB DESIGN FOR CONVERSION",
+                date: "DECEMBER 2025",
+                desc: "Fast-loading Next.js platforms reduce bounce and increase leads.",
+              },
+              {
+                title: "SOCIAL MEDIA STRATEGY THAT SCALES",
+                date: "NOVEMBER 2025",
+                desc: "Scroll-stopping creative systems that turn attention into revenue.",
+              },
+            ].map((article) => (
+              <article key={article.title} className="flex flex-col gap-4 h-[183px] lg:h-auto">
                 <div className="relative h-[128px] md:h-[183px] overflow-hidden bg-[#f2f7f2] rounded-none mb-4" />
                 <span className="text-[16px] font-normal tracking-[-0.5px] uppercase text-[#2f332f]">
-                  JANUARY 2026
+                  {article.date}
                 </span>
                 <h3 className="font-display text-[40px] md:text-[28px] leading-[1.1] tracking-[-0.5px] uppercase text-black m-0">
-                  ARTICLE TITLE {i}
+                  {article.title}
                 </h3>
+                <p className="text-[16px] font-normal leading-[27.2px] tracking-[-0.5px] uppercase text-[#2f332f]">
+                  {article.desc}
+                </p>
               </article>
             ))}
           </div>

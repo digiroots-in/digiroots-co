@@ -3,6 +3,7 @@ import { Bebas_Neue, Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { CursorDotTrail } from "@/components/framer/CursorDotTrail";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { StructuredData } from "@/components/StructuredData";
 
 const bebasNeue = Bebas_Neue({
   weight: "400",
@@ -50,7 +51,7 @@ export default function RootLayout({
           hoverSize={42}
           borderWidth={1.5}
         />
-        {children}
+        <StructuredData>{children}</StructuredData>
       </body>
     </html>
   );

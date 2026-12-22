@@ -1,7 +1,28 @@
 import Link from "next/link";
+import Image from "next/image";
+import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PORTFOLIO_PROJECTS } from "@/data/digiroots";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const project = PORTFOLIO_PROJECTS.find((p) => p.slug === slug);
+  if (!project) {
+    return {
+      title: "Project Not Found — Digiroots",
+      description: "The requested project could not be found.",
+    };
+  }
+  return {
+    title: `${project.title} — Digiroots | Portfolio`,
+    description: project.subtitle,
+  };
+}
 
 export default async function WorkDetailPage({
   params,
@@ -31,10 +52,13 @@ export default async function WorkDetailPage({
         <section className="w-full px-[20px] md:px-[30px] pt-[140px] pb-[147px]">
           <div className="max-w-[1296px] mx-auto">
             <div className="relative h-[628px] sm:h-[793px] overflow-hidden bg-[#f2f7f2] mb-12">
-              <img
+              <Image
                 src={project.image}
                 alt={project.title}
-                className="absolute inset-0 w-full h-full object-cover"
+                fill
+                sizes="(max-width: 640px) 100vw, 50vw"
+                className="object-cover"
+                style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
               />
             </div>
             <p className="text-[14px] font-semibold leading-[23.8px] tracking-[-0.5px] uppercase text-[#08330d] mb-4">

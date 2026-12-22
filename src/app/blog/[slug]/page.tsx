@@ -1,6 +1,19 @@
+import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import Link from "next/link";
 import { Footer } from "@/components/Footer";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  await params;
+  return {
+    title: "Article — Digiroots | Blog",
+    description: "Read the latest Digiroots article on web design, branding, and digital marketing.",
+  };
+}
 
 export default async function BlogDetailPage({
   params,
@@ -19,10 +32,10 @@ export default async function BlogDetailPage({
               JANUARY 2026
             </span>
             <h1 className="font-display text-[92px] leading-[0.95] tracking-[-2px] uppercase text-black mb-8">
-              ARTICLE TITLE
+              Why Brand Consistency Drives Growth
             </h1>
             <p className="text-[20px] font-medium leading-[34px] tracking-[-0.5px] uppercase text-black max-w-[720px] mb-12">
-              PLACEHOLDER ARTICLE CONTENT FOR BLOG DETAIL PAGE.
+              A consistent visual identity builds trust and recognition across every customer touchpoint, turning attention into long-term loyalty.
             </p>
             <Link
               href="/blog"

@@ -1,7 +1,15 @@
 import Link from "next/link";
+import Image from "next/image";
+import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PORTFOLIO_PROJECTS } from "@/data/digiroots";
+
+export const metadata: Metadata = {
+  title: "Selected Work — Digiroots | Portfolio of Web & Brand Projects",
+  description:
+    "Digiroots portfolio of web design, branding, and social media projects for clients including APS Translines, Ambaai Infra, MagicEye 3D, Lucky Furnishing, and Kodoli Merchant.",
+};
 
 export default function WorkPage() {
   const webProjects = PORTFOLIO_PROJECTS.filter(
@@ -37,10 +45,13 @@ export default function WorkPage() {
                 className="flex flex-col gap-4"
               >
                 <div className="relative h-[628px] sm:h-[793px] overflow-hidden rounded-none bg-[#f2f7f2]">
-                  <img
+                  <Image
                     src={project.image}
                     alt={project.title}
-                    className="absolute inset-0 w-full h-full object-cover"
+                    fill
+                    sizes="(max-width: 640px) 100vw, 50vw"
+                    className="object-cover"
+                    style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
                   />
                 </div>
                 <h3 className="font-display text-[40px] leading-[1.1] tracking-[-0.5px] uppercase text-black m-0">

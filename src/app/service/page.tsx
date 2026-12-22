@@ -1,7 +1,14 @@
+import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SERVICES_RIBBON } from "@/data/digiroots";
 import { FeatureRibbonCards } from "@/components/framer/FeatureRibbonCards";
+
+export const metadata: Metadata = {
+  title: "Our Services — Digiroots | Web Design, Social Media & Branding",
+  description:
+    "Digiroots services: high-speed Next.js & React platforms, social media & creatives, and branding & growth campaigns. Built for conversion, accessibility, and scale.",
+};
 
 export default function ServicePage() {
   return (

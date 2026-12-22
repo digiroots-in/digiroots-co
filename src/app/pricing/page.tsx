@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+
+export const metadata: Metadata = {
+  title: "Pricing — Digiroots | Web Design, Social Media & Branding Packages",
+  description:
+    "Digiroots pricing: web design & development from ₹75,000, social media & creatives from ₹25,000, and branding & growth from ₹50,000. Get a custom quote today.",
+};
 
 export default function PricingPage() {
   return (
