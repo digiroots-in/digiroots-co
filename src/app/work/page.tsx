@@ -1,15 +1,12 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PORTFOLIO_PROJECTS } from "@/data/digiroots";
 
-export const metadata: Metadata = {
-  title: "Selected Work — Digiroots | Portfolio of Web & Brand Projects",
-  description:
-    "Digiroots portfolio of web design, branding, and social media projects for clients including APS Translines, Ambaai Infra, MagicEye 3D, Lucky Furnishing, and Kodoli Merchant.",
-};
+export const metadata: Metadata = pageMetadata({ title: "Our Work — Websites & Brands by Digiroots, Kolhapur", description: "Selected Digiroots work: websites, branding and social media for APS Translines, Kodoli Merchant, Hotel Mai Marathi, Adarsh Institute and more.", path: "/work" });
 
 export default function WorkPage() {
   const webProjects = PORTFOLIO_PROJECTS.filter(

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { HireUsForm } from "@/components/HireUsForm";
@@ -9,11 +10,7 @@ import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { ContentStatementSection } from "@/components/sections/ContentStatementSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 
-export const metadata: Metadata = {
-  title: "Digiroots — Creative Digital Marketing & Web Studio",
-  description:
-    "We blend creativity, strategy, and technology to help brands grow online. Web engineering, brand identity, and performance marketing.",
-};
+export const metadata: Metadata = pageMetadata({ title: "Digiroots — Digital Marketing Agency in Kolhapur & Pune", description: "Digiroots is a digital marketing agency in Kolhapur & Pune helping local brands grow with website development, social media marketing, branding, reels and Meta Ads.", path: "/" });
 
 export default function HomePage() {
   return (

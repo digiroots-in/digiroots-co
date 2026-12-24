@@ -1,114 +1,85 @@
-"use client";
-
 import type { ReactNode } from "react";
+import { SITE_URL, SITE_EMAIL, SITE_PHONE_TEL, INSTAGRAM_URL, GBP_URL } from "@/lib/seo";
 
-interface StructuredDataProps {
+// Server component. Verified facts only (phone/Instagram/GBP confirmed by Ayush 24 Dec 2026); no rating/address until confirmed.
+export function StructuredData({ children, breadcrumb }: {
   children?: ReactNode;
   breadcrumb?: { name: string; url: string }[];
-}
-
-export function StructuredData({
-  children,
-  breadcrumb,
-}: StructuredDataProps) {
-  const organization = {
+}) {
+  const business = {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": "ProfessionalService",
+    "@id": `${SITE_URL}/#business`,
     name: "Digiroots",
-    url: "https://digiroots.co",
-    logo: "https://digiroots.co/logos/digiroots.svg",
-    sameAs: [
-      "https://www.instagram.com/bespoke.design_/",
-    ],
+    url: SITE_URL,
+    image: `${SITE_URL}/og-image.png`,
+    email: SITE_EMAIL,
+    telephone: SITE_PHONE_TEL,
+    sameAs: [INSTAGRAM_URL, GBP_URL],
+    hasMap: GBP_URL,
     contactPoint: {
       "@type": "ContactPoint",
-      telephone: "+91-00000-00000",
+      telephone: SITE_PHONE_TEL,
       contactType: "customer service",
-      email: "hello@digiroots.co",
-      availableLanguage: ["en", "hi"],
+      email: SITE_EMAIL,
+      availableLanguage: ["en", "hi", "mr"],
     },
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Kolhapur",
-      addressRegion: "Maharashtra",
-      addressCountry: "IN",
-    },
-    areaServed: ["IN", "US"],
     description:
-      "Creative digital marketing and web studio building connections that inspire growth.",
-  };
-
-  const localBusiness = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name: "Digiroots",
-    image: "https://digiroots.co/logos/digiroots.svg",
-    url: "https://digiroots.co",
-    telephone: "+91-00000-00000",
-    email: "hello@digiroots.co",
+      "Digital marketing agency and web studio in Kolhapur & Pune: website development, social media marketing, branding, reels, Meta Ads and AI solutions.",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Kolhapur / Pune",
       addressLocality: "Kolhapur",
       addressRegion: "Maharashtra",
-      postalCode: "416001",
       addressCountry: "IN",
     },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: 16.7050,
-      longitude: 74.2433,
-    },
-    priceRange: "₹",
-    servesCurrency: "INR",
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday",
-        ],
-        opens: "10:00",
-        closes: "18:00",
-      },
+    areaServed: [
+      { "@type": "City", name: "Kolhapur" },
+      { "@type": "City", name: "Pune" },
     ],
+    openingHoursSpecification: [{
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+      opens: "10:00", closes: "18:00",
+    }],
+    makesOffer: [
+      "Website Development", "Social Media Marketing", "Graphic Design",
+      "Reels & Video Content", "Meta Ads", "Branding", "AI Solutions",
+    ].map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name } })),
   };
-
-  const breadcrumbList =
-    breadcrumb && breadcrumb.length
-      ? {
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          itemListElement: breadcrumb.map((item, index) => ({
-            "@type": "ListItem",
-            position: index + 1,
-            name: item.name,
-            item: item.url,
-          })),
-        }
-      : null;
-
+  const website = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    name: "Digiroots",
+    url: SITE_URL,
+    publisher: { "@id": `${SITE_URL}/#business` },
+    inLanguage: "en-IN",
+  };
+  const crumbs = breadcrumb?.length ? {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: breadcrumb.map((b, i) => ({
+      "@type": "ListItem", position: i + 1, name: b.name, item: b.url,
+    })),
+  } : null;
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusiness) }}
-      />
-      {breadcrumbList && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbList) }}
-        />
-      )}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(business) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }} />
+      {crumbs && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />}
       {children}
     </>
   );
+}
+
+export function FaqSchema({ faqs }: { faqs: { q: string; a: string }[] }) {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question", name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
 }

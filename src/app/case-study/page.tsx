@@ -1,14 +1,11 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PORTFOLIO_PROJECTS } from "@/data/digiroots";
 
-export const metadata: Metadata = {
-  title: "Case Studies — Digiroots | Growth Impact Speed",
-  description:
-    "Digiroots growth case studies: the difference we make through our work. Real results for brands including Nexora, Fyntra, and Trivexa.",
-};
+export const metadata: Metadata = pageMetadata({ title: "Case Studies — Growth Results | Digiroots", description: "Digiroots case studies: how websites, social media and branding helped brands grow.", path: "/case-study" });
 
 const CASE_STUDIES = [
   {
