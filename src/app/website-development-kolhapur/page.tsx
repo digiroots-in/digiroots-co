@@ -1,0 +1,9 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { LocalLandingPage } from "@/components/seo/LocalLandingPage";
+
+export const metadata: Metadata = pageMetadata({ title: "Website Development Company in Kolhapur | Digiroots", description: "Website development in Kolhapur by Digiroots: fast Next.js business websites, e-commerce and portals with local SEO built in.", path: "/website-development-kolhapur" });
+
+export default function Page() {
+  return <LocalLandingPage {...{"eyebrow": "[ Web Engineering ]", "h1": "Website Development in Kolhapur", "intro": "We design and build fast, modern websites for Kolhapur businesses \u2014 Next.js platforms with strong branding, clear services and enquiry-first contact paths, optimised for Google and mobile.", "services": [["Business Websites", "Service pages structured for local search: what you do, where you serve, proof of work and one-tap contact."], ["E-commerce & Portals", "Catalogues, booking and member portals built for speed and easy updates."], ["SEO Foundations", "Titles, schema, sitemap, performance and analytics set up from day one \u2014 not bolted on later."]], "faqs": [["How long does a business website take?", "A typical business website takes a few weeks depending on pages, content and photos. We confirm a timeline before starting."], ["Will my website rank on Google in Kolhapur?", "We build the technical and local SEO foundations and set up Search Console; rankings then grow with content, reviews and your Google Business Profile."], ["Can you redesign my existing website?", "Yes \u2014 we audit the current site, keep what works, and rebuild design, speed and SEO structure."]], "related": [["Digital marketing agency in Kolhapur", "/digital-marketing-agency-kolhapur"], ["Pricing", "/pricing"], ["Our work", "/work"]]}} />;
+}

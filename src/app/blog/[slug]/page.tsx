@@ -8,10 +8,13 @@ export async function generateMetadata({
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
-  await params;
+  const { slug } = await params;
   return {
     title: "Article — Digiroots | Blog",
     description: "Read the latest Digiroots article on web design, branding, and digital marketing.",
+    alternates: { canonical: `https://digiroots.co/blog/${slug}` },
+    // TODO: remove noindex once real per-post content replaces this placeholder template.
+    robots: { index: false, follow: true },
   };
 }
 

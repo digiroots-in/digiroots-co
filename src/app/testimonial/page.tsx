@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { TESTIMONIALS } from "@/data/digiroots";
 
-export const metadata: Metadata = {
-  title: "Testimonials — Digiroots | What Clients Say",
-  description:
-    "See what Digiroots clients say about our web design, social media, and branding work. Real feedback from real brands we’ve helped grow online.",
-};
+export const metadata: Metadata = pageMetadata({ title: "Client Testimonials — Digiroots, Kolhapur", description: "What Digiroots clients in Kolhapur & Pune say about our website, social media and branding work.", path: "/testimonial" });
 
 export default function TestimonialPage() {
   return (

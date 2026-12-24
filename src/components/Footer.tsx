@@ -1,4 +1,6 @@
 import React from "react";
+import Link from "next/link";
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL, WHATSAPP_URL, INSTAGRAM_URL, GBP_URL } from "@/lib/seo";
 import { ArrowUpRight } from "lucide-react";
 import { DigirootsLogo } from "./DigirootsLogo";
 import { FooterFruitNinja } from "./FooterFruitNinja";
@@ -39,44 +41,53 @@ export function Footer() {
             <span className="text-[16px] font-normal tracking-[-0.5px] uppercase text-[#d5ebd3]">
               COMPANY
             </span>
-            <a
-              href="#creatives"
+            <Link
+              href="/work"
               className="melyn-link text-[16px] font-medium tracking-[-0.5px] uppercase text-white hover:text-[#7ae559]"
             >
               CREATIVES
-            </a>
-            <a
-              href="#about"
+            </Link>
+            <Link
+              href="/about"
               className="melyn-link text-[16px] font-medium tracking-[-0.5px] uppercase text-white hover:text-[#7ae559]"
             >
               ABOUT US
-            </a>
-            <a
-              href="#services"
+            </Link>
+            <Link
+              href="/service"
               className="melyn-link text-[16px] font-medium tracking-[-0.5px] uppercase text-white hover:text-[#7ae559]"
             >
               SERVICES
-            </a>
-            <a
-              href="#web-projects"
+            </Link>
+            <Link
+              href="/work"
               className="melyn-link text-[16px] font-medium tracking-[-0.5px] uppercase text-white hover:text-[#7ae559]"
             >
               SELECTED WORK
-            </a>
+            </Link>
           </div>
 
           <div className="flex flex-col gap-3">
             <span className="text-[16px] font-normal tracking-[-0.5px] uppercase text-[#d5ebd3]">
               FOLLOW US
             </span>
-            <a
-              href="https://www.instagram.com/bespoke.design_/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="melyn-link inline-flex items-center gap-1 text-[16px] font-medium tracking-[-0.5px] uppercase text-white hover:text-[#7ae559]"
-            >
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="melyn-link inline-flex items-center gap-1 text-[16px] font-medium tracking-[-0.5px] uppercase text-white hover:text-[#7ae559]">
               INSTAGRAM <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
+            <a href={`tel:${SITE_PHONE_TEL}`} className="melyn-link text-[16px] font-medium tracking-[-0.5px] uppercase text-white hover:text-[#7ae559]">{SITE_PHONE_DISPLAY}</a>
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="melyn-link inline-flex items-center gap-1 text-[16px] font-medium tracking-[-0.5px] uppercase text-white hover:text-[#7ae559]">
+              WHATSAPP <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+            <a href={GBP_URL} target="_blank" rel="noopener noreferrer" className="melyn-link inline-flex items-center gap-1 text-[16px] font-medium tracking-[-0.5px] uppercase text-white hover:text-[#7ae559]">
+              REVIEW US ON GOOGLE <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+            <Link href="/contact" className="melyn-link inline-flex items-center gap-1 text-[16px] font-medium tracking-[-0.5px] uppercase text-white hover:text-[#7ae559]">
+              START A PROJECT <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
+            <Link href="/digital-marketing-agency-kolhapur" className="melyn-link text-[16px] font-medium tracking-[-0.5px] uppercase text-white hover:text-[#7ae559]">DIGITAL MARKETING — KOLHAPUR</Link>
+            <Link href="/website-development-kolhapur" className="melyn-link text-[16px] font-medium tracking-[-0.5px] uppercase text-white hover:text-[#7ae559]">WEBSITE DEVELOPMENT — KOLHAPUR</Link>
+            <Link href="/social-media-marketing-kolhapur" className="melyn-link text-[16px] font-medium tracking-[-0.5px] uppercase text-white hover:text-[#7ae559]">SOCIAL MEDIA — KOLHAPUR</Link>
+            <Link href="/digital-marketing-agency-pune" className="melyn-link text-[16px] font-medium tracking-[-0.5px] uppercase text-white hover:text-[#7ae559]">DIGITAL MARKETING — PUNE</Link>
             <a
               href="https://apstranslines.com/"
               target="_blank"

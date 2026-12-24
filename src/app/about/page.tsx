@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
-export const metadata: Metadata = {
-  title: "About Us — Digiroots | Creative Digital Marketing & Web Studio",
-  description:
-    "Digiroots is a creative digital marketing and web studio building connections that inspire growth. High-speed Next.js platforms, scroll-stopping social systems, and brand identities for conversion, accessibility, and scale.",
-};
+export const metadata: Metadata = pageMetadata({ title: "About Digiroots — Digital Marketing & Web Studio, Kolhapur", description: "Meet Digiroots, a creative digital marketing and web studio in Kolhapur & Pune building websites, brands and social media systems for local businesses.", path: "/about" });
 
 export default function AboutPage() {
   return (

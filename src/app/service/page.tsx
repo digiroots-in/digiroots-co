@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SERVICES_RIBBON } from "@/data/digiroots";
 import { FeatureRibbonCards } from "@/components/framer/FeatureRibbonCards";
 
-export const metadata: Metadata = {
-  title: "Our Services — Digiroots | Web Design, Social Media & Branding",
-  description:
-    "Digiroots services: high-speed Next.js & React platforms, social media & creatives, and branding & growth campaigns. Built for conversion, accessibility, and scale.",
-};
+export const metadata: Metadata = pageMetadata({ title: "Digital Marketing Services in Kolhapur — Web, Social Media, Branding", description: "Digiroots services in Kolhapur & Pune: website development, social media management & reels, graphic design, branding, Meta Ads and AI solutions.", path: "/service" });
 
 export default function ServicePage() {
   return (

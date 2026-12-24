@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
-export const metadata: Metadata = {
-  title: "Latest Articles — Digiroots | Blog",
-  description:
-    "Digiroots latest articles on web design, branding, social media, and digital marketing. Insights and case studies from our creative studio.",
-};
+export const metadata: Metadata = pageMetadata({ title: "Blog — Digital Marketing Tips for Local Businesses | Digiroots", description: "Digital marketing, website and social media insights for local businesses in Kolhapur & Pune, from the Digiroots studio.", path: "/blog" });
 
 export default function BlogPage() {
   return (
