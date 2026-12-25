@@ -1,10 +1,13 @@
 import Link from "next/link";
-import Image from "next/image";
+import { GradientTransition } from "@/components/GradientTransition";
+import { TONES } from "@/components/tones";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PORTFOLIO_PROJECTS } from "@/data/digiroots";
+import { ProjectVideo } from "@/components/ProjectVideo";
+import { ArrowUpRight } from "lucide-react";
 
 export const metadata: Metadata = pageMetadata({ title: "Our Work — Websites & Brands by Digiroots, Kolhapur", description: "Selected Digiroots work: websites, branding and social media for APS Translines, Kodoli Merchant, Hotel Mai Marathi, Adarsh Institute and more.", path: "/work" });
 
@@ -31,38 +34,40 @@ export default function WorkPage() {
 
           <div className="page-container grid grid-cols-1 sm:grid-cols-2 gap-10 lg:gap-[72px]">
             {webProjects.map((project) => (
-              <Link
-                key={project.slug}
-                href={`/work/${project.slug}`}
-                className="flex flex-col gap-4"
-              >
-                <div className="relative aspect-[628/793] overflow-hidden rounded-none bg-mint-100">
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    sizes="(max-width: 640px) 100vw, 50vw"
-                    className="object-cover"
-                    style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
+              <article key={project.slug} className="flex flex-col gap-4">
+                <Link href={`/work/${project.slug}`} aria-label={`${project.title} — view project`}>
+                  <ProjectVideo
+                    src={project.video}
+                    poster={project.poster ?? project.image}
+                    title={project.title}
                   />
+                </Link>
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <h2 className="display-4 text-ink m-0">
+                    <Link href={`/work/${project.slug}`} className="hover:text-pine-800 transition-colors">
+                      {project.title}
+                    </Link>
+                  </h2>
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="pill pill-soft shrink-0 hover:bg-lime-500 transition-colors"
+                  >
+                    Visit live site <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
                 </div>
-                <h3 className="display-4 text-ink m-0">
-                  {project.title}
-                </h3>
                 <p className="text-[16px] font-normal leading-[27.2px] tracking-[-0.5px] uppercase text-pine-950 m-0">
                   {project.subtitle}
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="pill pill-soft"
-                    >
+                    <span key={tag} className="pill pill-sage">
                       {tag}
                     </span>
                   ))}
                 </div>
-              </Link>
+              </article>
             ))}
             <Link href="/contact" className="group flex flex-col justify-between gap-6 bg-pine-900 text-paper p-8 md:p-10" data-cursor-theme="dark">
               <span className="eyebrow eyebrow-on-dark">[ YOUR BRAND NEXT ]</span>
@@ -75,6 +80,7 @@ export default function WorkPage() {
         </section>
       </main>
 
+      <GradientTransition from={TONES.paper} to={TONES.ink} glow={TONES.sage300} />
       <Footer />
     </div>
   );

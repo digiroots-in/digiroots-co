@@ -1,5 +1,7 @@
 import Link from "next/link";
-import Image from "next/image";
+import { GradientTransition } from "@/components/GradientTransition";
+import { TONES } from "@/components/tones";
+import { ProjectVideo } from "@/components/ProjectVideo";
 import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -39,7 +41,8 @@ export default async function WorkDetailPage({
         <main className="flex items-center justify-center min-h-screen">
           <p className="text-[20px] uppercase text-pine-800">PROJECT NOT FOUND</p>
         </main>
-        <Footer />
+        <GradientTransition from={TONES.paper} to={TONES.ink} glow={TONES.sage300} />
+      <Footer />
       </div>
     );
   }
@@ -51,16 +54,7 @@ export default async function WorkDetailPage({
       <main>
         <section className="page-shell w-full page-top section-y">
           <div className="page-container">
-            <div className="relative aspect-[4/3] md:aspect-[16/9] overflow-hidden bg-mint-100 mb-12">
-              <Image
-                src={project.image}
-                alt={project.title}
-                fill
-                sizes="(max-width: 1296px) 100vw, 1296px"
-                className="object-cover"
-                style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
-              />
-            </div>
+            <ProjectVideo src={project.video} poster={project.poster ?? project.image} title={project.title} className="mb-12 md:aspect-[16/9]" />
             <p className="text-[14px] font-semibold leading-[23.8px] tracking-[-0.5px] uppercase text-pine-800 mb-4">
               [{project.tags.join(", ")}]
             </p>

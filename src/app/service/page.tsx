@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { GradientTransition } from "@/components/GradientTransition";
+import { TONES } from "@/components/tones";
 import { pageMetadata } from "@/lib/seo";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -20,7 +22,7 @@ export default function ServicePage() {
           <div className="page-container grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] gap-8 lg:gap-12 lg:items-center">
             <div className="flex flex-col gap-4">
               <p className="text-[14px] font-semibold leading-[23.8px] tracking-[-0.5px] uppercase text-pine-800">
-                [ SERVICES ]
+                [ WHAT WE DO ]
               </p>
               <h1 className="display-1 text-ink m-0">
                 OUR SERVICES
@@ -68,6 +70,7 @@ export default function ServicePage() {
         </section>
       </main>
 
+      <GradientTransition from={TONES.paper} to={TONES.ink} glow={TONES.sage300} />
       <Footer />
     </div>
   );

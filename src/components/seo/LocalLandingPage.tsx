@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { GradientTransition } from "@/components/GradientTransition";
+import { TONES } from "@/components/tones";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { BreadcrumbSchema, FaqSchema, ServiceSchema } from "@/components/StructuredData";
@@ -220,6 +222,7 @@ export function LocalLandingPage({
           </div>
         </section>
       </main>
+      <GradientTransition from={TONES.paper} to={TONES.ink} glow={TONES.sage300} />
       <Footer />
       <FaqSchema faqs={faqs.map(([q, a]) => ({ q, a: plainText(a) }))} />
       {path && serviceName && (

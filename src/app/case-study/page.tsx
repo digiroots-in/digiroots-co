@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { GradientTransition } from "@/components/GradientTransition";
+import { TONES } from "@/components/tones";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { Navbar } from "@/components/Navbar";
@@ -74,6 +76,7 @@ export default function CaseStudyPage() {
         </section>
       </main>
 
+      <GradientTransition from={TONES.paper} to={TONES.ink} glow={TONES.sage300} />
       <Footer />
     </div>
   );

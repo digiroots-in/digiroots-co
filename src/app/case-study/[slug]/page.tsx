@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { GradientTransition } from "@/components/GradientTransition";
+import { TONES } from "@/components/tones";
 import { Navbar } from "@/components/Navbar";
 import Link from "next/link";
 import { Footer } from "@/components/Footer";
@@ -58,7 +60,8 @@ export default async function CaseStudyDetailPage({
         <main className="flex items-center justify-center min-h-screen">
           <p className="text-[20px] uppercase text-lime-500">CASE STUDY NOT FOUND</p>
         </main>
-        <Footer />
+        <GradientTransition from={TONES.paper} to={TONES.ink} glow={TONES.sage300} />
+      <Footer />
       </div>
     );
   }

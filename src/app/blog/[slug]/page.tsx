@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { GradientTransition } from "@/components/GradientTransition";
+import { TONES } from "@/components/tones";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -241,6 +243,7 @@ export default async function BlogDetailPage({
           </div>
         </article>
       </main>
+      <GradientTransition from={TONES.paper} to={TONES.ink} glow={TONES.sage300} />
       <Footer />
       <ArticleSchema
         title={post.title}

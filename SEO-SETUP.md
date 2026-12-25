@@ -1,4 +1,4 @@
-# DigiRoots SEO Setup — Ayush's checklist
+# Digiroots SEO Setup — Ayush's checklist
 
 Code side is done in this branch. These steps need your accounts:
 

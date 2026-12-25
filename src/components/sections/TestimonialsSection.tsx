@@ -30,10 +30,10 @@ export function TestimonialsSection() {
             <div className="flex min-w-0 flex-col gap-3">
             <p className="m-0 inline-flex items-center gap-2 text-[13px] md:text-[14px] font-semibold leading-[22px] md:leading-[23.8px] tracking-[-0.5px] uppercase text-pine-800">
               <HeartMark />
-              [ LOVED BY ]
+              [ CLIENT WORDS ]
             </p>
             <h2 className="m-0 display-2 text-ink">
-              50K+ CREATORS &amp; BRANDS
+              WHAT CLIENTS SAY
             </h2>
             </div>
             <span className="hidden shrink-0 pt-1 text-right text-[13px] font-semibold leading-[22px] tracking-[-0.4px] uppercase text-pine-950 md:inline">

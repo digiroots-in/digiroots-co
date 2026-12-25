@@ -6,7 +6,9 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "prebuild": "node scripts/decode-videos.mjs",
+    "predev": "node scripts/decode-videos.mjs"
   },
   "dependencies": {
     "gsap": "^3.15.1",

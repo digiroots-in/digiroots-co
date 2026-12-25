@@ -21,7 +21,7 @@ const BUDGETS = [
 const FIELD_CLASS =
   "w-full h-[52px] bg-mint-50 border-2 border-transparent px-4 text-[16px] font-normal text-ink placeholder:text-leaf-600 placeholder:uppercase outline-none focus:border-lime-500 focus:bg-paper transition-colors duration-300";
 
-export function HireUsForm() {
+export function HireUsForm({ hideHeader = false }: { hideHeader?: boolean }) {
   const [sent, setSent] = useState(false);
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -62,6 +62,7 @@ export function HireUsForm() {
       className="page-shell w-full bg-pine-950 text-paper section-y" data-cursor-theme="dark"
     >
       <div className="page-container flex flex-col gap-6 md:gap-8">
+        {!hideHeader && (
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
           <div className="flex min-w-0 flex-col gap-3">
             <p className="m-0 text-[13px] md:text-[14px] font-semibold leading-[22px] md:leading-[23.8px] tracking-[-0.5px] uppercase text-lime-500">
@@ -75,6 +76,7 @@ export function HireUsForm() {
             [ TELL US ABOUT YOUR BRAND — WE REPLY WITHIN 24 HOURS ]
           </span>
         </div>
+        )}
 
         <form
           onSubmit={handleSubmit}

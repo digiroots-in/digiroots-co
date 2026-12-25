@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { GradientTransition } from "@/components/GradientTransition";
+import { TONES } from "@/components/tones";
 import Image from "next/image";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
@@ -26,7 +28,7 @@ export default function BlogPage() {
           <div className="page-container grid lg:grid-cols-[minmax(0,1fr)_360px] gap-8 lg:gap-12 lg:items-center">
             <div className="flex flex-col gap-4">
               <p className="text-[14px] font-semibold leading-[23.8px] tracking-[-0.5px] uppercase text-pine-800">
-                [ Latest articles ]
+                [ The Digiroots journal ]
               </p>
               <h1 className="font-display text-[52px] md:text-[76px] xl:text-[92px] leading-[0.95] max-w-[900px] tracking-[-1px] uppercase text-ink m-0">
                 Guides for local businesses
@@ -79,6 +81,7 @@ export default function BlogPage() {
           </div>
         </section>
       </main>
+      <GradientTransition from={TONES.paper} to={TONES.ink} glow={TONES.sage300} />
       <Footer />
     </div>
   );

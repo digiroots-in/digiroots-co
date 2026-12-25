@@ -21,7 +21,7 @@ export function ClientSection() {
               [ TRUSTED BY GROWING BRANDS &amp; ENTERPRISES ]
             </span>
             <span className="shrink-0 text-[13px] md:text-[14px] font-semibold leading-[22px] tracking-[-0.5px] uppercase text-pine-800">
-              11+ ACTIVE PARTNERS
+              BRANDS WE WORK WITH
             </span>
           </div>
         </Reveal>

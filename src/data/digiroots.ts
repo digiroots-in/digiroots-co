@@ -7,6 +7,8 @@ export interface PortfolioProject {
   accent: string;
   surface: string;
   image: string;
+  video?: string;
+  poster?: string;
 }
 
 export interface CreativeSlide {
@@ -96,6 +98,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     accent: "#78B828",
     surface: "#F0FBE8",
     image: "/work/aps-translines.png",
+    video: "/work/videos/aps-translines.webm",
+    poster: "/work/aps-translines.png",
   },
   {
     slug: "ambaai-infra",
@@ -106,6 +110,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     accent: "#E5F7DD",
     surface: "#E5F7DD",
     image: "/work/ambaai-infra.png",
+    video: "/work/videos/ambaai-infra.webm",
+    poster: "/work/ambaai-infra.png",
   },
   {
     slug: "magiceye-3d",
@@ -116,6 +122,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     accent: "#78B828",
     surface: "#F0FBE8",
     image: "/work/magiceye-3d.png",
+    video: "/work/videos/magiceye-3d.webm",
+    poster: "/work/magiceye-3d.png",
   },
   {
     slug: "lucky-furnishing",
@@ -126,6 +134,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     accent: "#E5F7DD",
     surface: "#E5F7DD",
     image: "/work/lucky-furnishing.png",
+    video: "/work/videos/lucky-furnishing.webm",
+    poster: "/work/lucky-furnishing.png",
   },
   {
     slug: "kodoli-merchant-patasanstha",
@@ -136,6 +146,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     accent: "#78B828",
     surface: "#F0FBE8",
     image: "/work/kodoli-merchant.png",
+    video: "/work/videos/kodoli-merchant-patasanstha.webm",
+    poster: "/work/kodoli-merchant.png",
   },
   {
     slug: "bespoke-brand-campaigns",

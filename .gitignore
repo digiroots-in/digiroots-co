@@ -19,3 +19,6 @@ pnpm-debug.log*
 dist/
 build/
 *.tsbuildinfo
+# decoded at build time from public/work/videos-src/
+public/work/videos/*.webm
+public/work/videos/*.mp4

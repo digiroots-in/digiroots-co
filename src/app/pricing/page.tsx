@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { GradientTransition } from "@/components/GradientTransition";
+import { TONES } from "@/components/tones";
 import { pageMetadata } from "@/lib/seo";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -14,7 +16,7 @@ export default function PricingPage() {
         <section className="page-shell w-full page-top section-y flex flex-col gap-12 md:gap-16">
           <div className="page-container flex flex-col gap-4">
             <p className="text-[14px] font-semibold leading-[23.8px] tracking-[-0.5px] uppercase text-pine-800">
-              [ PRICING ]
+              [ PLANS & PACKAGES ]
             </p>
             <h1 className="display-1 text-ink m-0">
               PRICING
@@ -63,6 +65,7 @@ export default function PricingPage() {
         </section>
       </main>
 
+      <GradientTransition from={TONES.paper} to={TONES.ink} glow={TONES.sage300} />
       <Footer />
     </div>
   );
