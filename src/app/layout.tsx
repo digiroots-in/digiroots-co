@@ -5,6 +5,7 @@ import { DeferredEffects } from "@/components/DeferredEffects";
 import { StructuredData } from "@/components/StructuredData";
 import { GoogleTagManager, GoogleTagManagerNoScript } from "@/components/seo/GoogleTagManager";
 import { MobileCtaBar } from "@/components/seo/MobileCtaBar";
+import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { SITE_URL, OG_IMAGE } from "@/lib/seo";
 
 const bebasNeue = Bebas_Neue({
@@ -69,6 +70,7 @@ export default function RootLayout({
         <DeferredEffects />
         <StructuredData>{children}</StructuredData>
         <MobileCtaBar />
+        <WhatsAppFloat />
       </body>
     </html>
   );

@@ -1,19 +1,31 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import type { CreativeSlide } from "@/data/digiroots";
 
 /**
- * Hero creative carousel: reliable CSS auto horizontal scroll.
+ * Hero creative carousel — original Splay style, reliable motion.
  *
- * Replaces the WebGL Splay carousel, whose autoplay depended on
- * IntersectionObserver + rAF + WebGL and was reported not moving on
- * the preview. This is the same original creative cards (280x360
- * sheet, #f2f7f2 ground, 6px radius, tap through to Instagram) on a
- * pure-CSS marquee track (.marquee/.marquee-track in globals.css):
- * transform keyframes, duplicated aria-hidden half for a seamless
- * -50% loop, pauses on hover/focus/touch, and becomes a manually
- * scrollable strip under prefers-reduced-motion. No JS required for
- * the motion, so it moves even before/without hydration.
+ * Faithful to the original WebGL Splay element (SplayCarouselClient
+ * settings): tall #f2f7f2 stage (400/480/560/640px), 280x360 cards,
+ * 48px gap, 6px radius, #e5efe5 fill, no captions, cards centred
+ * vertically, flat centre zone with edge cards stretched taller
+ * (flare 62%, curve 1.7), compressed (magnify 40%) and softened
+ * (blur 14) toward the edges.
+ *
+ * Motion is pure CSS (.splay-track keyframes in globals.css): the
+ * track auto-scrolls horizontally and loops seamlessly over a
+ * duplicated set, so it moves with or without JS/hydration and can
+ * never ship blank/static. JS only enhances: it applies the Splay
+ * bend (scaleY/scaleX/blur by distance from centre) per card while
+ * the stage is on screen. Pauses on hover/focus/touch; under
+ * prefers-reduced-motion it becomes a manually scrollable strip.
  */
+const CARD_W = 280;
+const GAP = 48;
+const PITCH = CARD_W + GAP;
+
 function SlideList({
   slides,
   duplicate = false,
@@ -24,7 +36,7 @@ function SlideList({
   return (
     <ul
       aria-hidden={duplicate || undefined}
-      className={`flex shrink-0 items-stretch gap-6 pr-6 md:gap-12 md:pr-12 list-none m-0 p-0 ${
+      className={`flex shrink-0 items-center gap-[48px] pr-[48px] list-none m-0 p-0 ${
         duplicate ? "marquee-duplicate" : ""
       }`}
     >
@@ -36,26 +48,19 @@ function SlideList({
             rel="noopener noreferrer"
             tabIndex={duplicate ? -1 : undefined}
             aria-label={`${slide.client} on Instagram`}
-            className="group block w-[220px] sm:w-[260px] md:w-[280px]"
+            data-splay-card
+            className="block w-[280px] will-change-transform"
           >
-            <span className="relative block aspect-[280/360] overflow-hidden rounded-[6px] bg-[#e5efe5]">
+            <span className="relative block h-[360px] w-[280px] overflow-hidden rounded-[6px] bg-[#e5efe5]">
               <Image
                 src={slide.image}
                 alt={`${slide.client} — ${slide.title.toLowerCase()}`}
                 width={560}
                 height={720}
-                sizes="(max-width: 640px) 220px, 280px"
+                sizes="280px"
                 loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                className="h-full w-full object-cover"
               />
-            </span>
-            <span className="mt-3 flex flex-col gap-0.5">
-              <span className="text-[13px] font-bold uppercase tracking-[-0.3px] text-black group-hover:underline decoration-[#7ae559] decoration-4 underline-offset-4">
-                {slide.client}
-              </span>
-              <span className="text-[11px] font-semibold uppercase tracking-[-0.2px] text-[#2f332f]">
-                {slide.category}
-              </span>
             </span>
           </a>
         </li>
@@ -65,17 +70,83 @@ function SlideList({
 }
 
 export function HeroMarquee({ slides }: { slides: CreativeSlide[] }) {
+  const stageRef = useRef<HTMLDivElement>(null);
+
+  // Splay bend enhancement: edge cards stretch, compress and soften
+  // exactly like the original shader (flatZone 48, flare 62,
+  // curve 1.7, magnify 40, blur 14). Transform/filter only; if this
+  // never runs, the CSS track still scrolls with flat cards.
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const cards = Array.from(
+      stage.querySelectorAll<HTMLElement>("[data-splay-card]"),
+    );
+    let raf = 0;
+    let running = false;
+
+    const bend = () => {
+      const rect = stage.getBoundingClientRect();
+      const centre = rect.left + rect.width / 2;
+      const half = rect.width / 2;
+      const flat = half * 0.48;
+      for (const card of cards) {
+        const r = card.getBoundingClientRect();
+        const dx = Math.abs(r.left + r.width / 2 - centre);
+        const t =
+          half > flat
+            ? Math.min(1, Math.max(0, (dx - flat) / (half - flat)))
+            : 0;
+        const stretch = 1 + 0.62 * Math.pow(t, 1.7);
+        const compress = 1 / (1 + 0.4 * Math.pow(t, 1.6));
+        const blur = 7 * Math.pow(t, 2.2);
+        card.style.transform = `scale(${compress.toFixed(3)}, ${stretch.toFixed(3)})`;
+        card.style.filter = blur > 0.15 ? `blur(${blur.toFixed(2)}px)` : "";
+      }
+      if (running) raf = requestAnimationFrame(bend);
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.some((e) => e.isIntersecting);
+        if (visible && !running) {
+          running = true;
+          raf = requestAnimationFrame(bend);
+        } else if (!visible && running) {
+          running = false;
+          cancelAnimationFrame(raf);
+        }
+      },
+      { threshold: 0 },
+    );
+    io.observe(stage);
+    return () => {
+      running = false;
+      cancelAnimationFrame(raf);
+      io.disconnect();
+    };
+  }, []);
+
   return (
     <div
-      className="marquee marquee-fade w-full bg-[#f2f7f2] py-8 md:py-10"
+      ref={stageRef}
+      className="splay-stage relative w-full overflow-hidden bg-[#f2f7f2] h-[400px] sm:h-[480px] md:h-[560px] xl:h-[640px]"
       role="region"
       aria-label="Client creatives carousel"
     >
       <div
-        className="marquee-track"
-        style={{ "--marquee-duration": "38s" } as React.CSSProperties}
+        className="splay-track"
+        style={
+          {
+            "--splay-set": `${slides.length * PITCH}px`,
+            "--splay-duration": "42s",
+          } as React.CSSProperties
+        }
       >
         <SlideList slides={slides} />
+        <SlideList slides={slides} duplicate />
         <SlideList slides={slides} duplicate />
       </div>
     </div>

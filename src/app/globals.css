@@ -162,13 +162,58 @@ section[id], div[id="hire-us"] { scroll-margin-top: 88px; }
 /* Consistent horizontal margin standard (blog, services, landings,
    footer, nav): one gutter scale + one container width everywhere.
    .page-shell = outer gutter, .page-container = centred content edge,
-   .page-prose = reading width aligned to the same left edge. */
+   .page-prose = reading width CENTRED in the container, so margins
+   balance on both sides instead of a lopsided left column with a
+   large empty right side. */
 .page-shell { padding-inline: var(--gutter-mobile); }
 @media (min-width: 768px) {
   .page-shell { padding-inline: var(--gutter-desktop); }
 }
 .page-container { width: 100%; max-width: var(--container-max); margin-inline: auto; }
-.page-prose { width: 100%; max-width: 860px; }
+.page-prose { width: 100%; max-width: 860px; margin-inline: auto; }
+
+/* Original Splay hero carousel, CSS motion (see HeroMarquee.tsx).
+   Track starts with the first 280px card centred, auto-scrolls
+   horizontally by exactly one slide set, then loops seamlessly.
+   Pauses on hover/focus/touch. No JS needed for the movement. */
+@keyframes splay-scroll {
+  from { transform: translate3d(calc(50vw - 140px), -50%, 0); }
+  to { transform: translate3d(calc(50vw - 140px - var(--splay-set, 2296px)), -50%, 0); }
+}
+.splay-track {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  display: flex;
+  width: max-content;
+  animation: splay-scroll var(--splay-duration, 42s) linear infinite;
+  will-change: transform;
+}
+.splay-stage:hover .splay-track,
+.splay-stage:focus-within .splay-track,
+.splay-stage:active .splay-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  /* Manual strip: no auto-scroll, each slide shown once. */
+  .splay-stage { overflow-x: auto; scrollbar-width: thin; }
+  .splay-track {
+    position: static;
+    animation: none !important;
+    transform: none;
+    height: 100%;
+    align-items: center;
+    padding-inline: var(--gutter-mobile);
+  }
+}
+
+/* Floating WhatsApp button entrance (desktop, see WhatsAppFloat).
+   Fill-mode both ends fully visible; reduced-motion collapses it. */
+@keyframes whatsapp-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.whatsapp-float {
+  animation: whatsapp-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.9s both;
+}
 
 /* Safe scroll-reveal (see Reveal.tsx): pending state is only ever
    added by JS to below-viewport elements after mount; SSR HTML and
