@@ -21,7 +21,7 @@
   --accent-mint: #b8e8a8;
 
   /* Layout */
-  --container-max: 1296px;
+  --container-max: 1440px;
   --gutter-desktop: 30px;
   --gutter-mobile: 20px;
   --nav-height: 96px;
@@ -116,7 +116,7 @@ html {
 
 /* UI/UX + performance pass (2026-12-25) */
 html { scroll-behavior: smooth; }
-section[id], div[id="hire-us"] { scroll-margin-top: 88px; }
+section[id], div[id], h1[id], h2[id], h3[id], h4[id], h5[id], h6[id] { scroll-margin-top: 110px; }
 
 /* Auto horizontal-scroll marquee (hero creatives + client logos).
    Pure CSS transform animation: no JS interval, no layout shift.
@@ -152,11 +152,25 @@ section[id], div[id="hire-us"] { scroll-margin-top: 88px; }
    Runs without JS/hydration and always ends visible (fill-mode both).
    Reduced-motion block above collapses duration to ~0. */
 @keyframes hero-rise {
-  from { opacity: 0; transform: translateY(36px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { transform: translateY(10px); }
+  to { transform: translateY(0); }
 }
 .hero-rise {
-  animation: hero-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hero-rise 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Eyebrow standard: bracket labels above headings / hero lines. */
+.eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+  color: var(--accent-forest);
+  margin: 0;
+}
+@media (min-width: 768px) {
+  .eyebrow { font-size: 14px; line-height: 23.8px; }
 }
 
 /* Consistent horizontal margin standard (blog, services, landings,
@@ -189,12 +203,13 @@ section[id], div[id="hire-us"] { scroll-margin-top: 88px; }
   inset: 0;
   pointer-events: none;
   background: linear-gradient(90deg,
-    rgba(4, 40, 10, calc(var(--bend, 0) * 0.22)),
+    rgba(4, 40, 10, calc(var(--bend, 0) * 0.14)),
     transparent 38%,
-    rgba(255, 255, 255, calc(var(--bend, 0) * 0.10)) 55%,
+    rgba(255, 255, 255, calc(var(--bend, 0) * 0.06)) 55%,
     transparent 68%,
-    rgba(4, 40, 10, calc(var(--bend, 0) * 0.22)));
+    rgba(4, 40, 10, calc(var(--bend, 0) * 0.14)));
 }
+.splay-card { transform-origin: center; }
 .splay-track {
   position: absolute;
   left: 0;
@@ -223,11 +238,11 @@ section[id], div[id="hire-us"] { scroll-margin-top: 88px; }
 /* Floating WhatsApp button entrance (desktop, see WhatsAppFloat).
    Fill-mode both ends fully visible; reduced-motion collapses it. */
 @keyframes whatsapp-rise {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { transform: translateY(8px); }
+  to { transform: translateY(0); }
 }
 .whatsapp-float {
-  animation: whatsapp-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.9s both;
+  animation: whatsapp-rise 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Safe scroll-reveal (see Reveal.tsx): pending state is only ever

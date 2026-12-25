@@ -43,7 +43,7 @@ export function DeferredEffects() {
   return (
     <>
       <SmoothScroll />
-      <CursorDotTrail color="#000000" colorInverted="#ffffff" size={10} hoverSize={42} borderWidth={1.5} />
+      <CursorDotTrail color="#000000" colorInverted="#ffffff" size={8} hoverSize={18} borderWidth={1} />
     </>
   );
 }

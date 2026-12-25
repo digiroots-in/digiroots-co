@@ -10,9 +10,11 @@ export interface FaqItem {
 
 /**
  * Collapsible FAQ in the site's original style (top border, bold
- * question, green accent). Answers stay in the DOM when collapsed so
- * search engines and FAQ schema still see the full text. Native
- * <button> gives keyboard support; aria-expanded/aria-controls/
+ * question, green accent). Single-open: opening one question closes the
+ * previous one. One consistent icon everywhere — a boxed Plus that
+ * rotates 45deg into an x when open. Answers stay in the DOM when
+ * collapsed so search engines and FAQ schema still see the full text.
+ * Native <button> gives keyboard support; aria-expanded/aria-controls/
  * aria-labelledby wire question and answer together. Height animates
  * via grid-template-rows; the global reduced-motion rule collapses it.
  */
@@ -24,22 +26,17 @@ export function FaqAccordion({
   defaultOpenFirst?: boolean;
 }) {
   const baseId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-  const [open, setOpen] = useState<ReadonlySet<number>>(
-    () => new Set(defaultOpenFirst && faqs.length > 0 ? [0] : []),
+  const [openIndex, setOpenIndex] = useState<number | null>(
+    defaultOpenFirst && faqs.length > 0 ? 0 : null,
   );
 
   const toggle = (index: number) =>
-    setOpen((prev) => {
-      const next = new Set(prev);
-      if (next.has(index)) next.delete(index);
-      else next.add(index);
-      return next;
-    });
+    setOpenIndex((prev) => (prev === index ? null : index));
 
   return (
-    <div>
+    <div className="border-b border-black/15">
       {faqs.map((faq, i) => {
-        const isOpen = open.has(i);
+        const isOpen = openIndex === i;
         const buttonId = `${baseId}-faq-button-${i}`;
         const panelId = `${baseId}-faq-panel-${i}`;
         return (
@@ -51,18 +48,20 @@ export function FaqAccordion({
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => toggle(i)}
-                className="group flex w-full items-center justify-between gap-6 py-6 text-left cursor-pointer"
+                className="group flex w-full items-center justify-between gap-6 py-5 text-left cursor-pointer"
               >
                 <span className="text-[18px] font-bold tracking-[-0.3px] text-black transition-colors duration-300 group-hover:text-[#08330d]">
                   {faq.q}
                 </span>
                 <span
                   aria-hidden="true"
-                  className={`flex h-9 w-9 shrink-0 items-center justify-center border-2 border-black transition-all duration-300 group-hover:bg-[#7ae559] ${
-                    isOpen ? "rotate-45 bg-[#7ae559]" : ""
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center border-2 text-black transition-all duration-300 group-hover:bg-[#7ae559] ${
+                    isOpen
+                      ? "rotate-45 border-[#08330d] bg-[#7ae559]"
+                      : "border-black"
                   }`}
                 >
-                  <Plus className="h-4 w-4" />
+                  <Plus className="h-4 w-4" strokeWidth={2.4} />
                 </span>
               </button>
             </h3>

@@ -3,14 +3,19 @@ import { GRAPHIC_CREATIVES } from "@/data/digiroots";
 
 /**
  * Original hero elements, improved: SEO-friendly bracket eyebrow,
- * huge DIGIROOTS type centred at a reduced size, then the auto horizontal-scroll
+ * huge DIGIROOTS type centred, then the auto horizontal-scroll
  * creative carousel (CSS marquee, see HeroMarquee).
  *
- * Entrance is a CSS animation (.hero-rise in globals.css), NOT a JS
- * initial-hidden state: server-rendered HTML must never ship the hero
- * invisible. If hydration/animation JS is delayed or fails, the CSS
- * animation still runs and ends at opacity 1 — content visible by
- * default, motion only enhances.
+ * LCP rule: eyebrow/title/carousel are visible at first paint.
+ * Entrance is a CSS animation (.hero-rise in globals.css) that is
+ * translate-only (never opacity 0), 0.35s, with no delay over
+ * 0.1s — server-rendered HTML never ships the hero invisible and
+ * there is no blank/delayed hero while JS hydrates.
+ *
+ * DIGIROOTS scales with the viewport via clamp(): ~230px at
+ * 1920px wide, ~138px at 1024px, and still one line on mobile.
+ * Spacing is tight so nav -> eyebrow -> title -> carousel ->
+ * "[ MARKETING ISN'T MAGIC ]" reads as one composed hero.
  */
 export function HeroSection() {
   // Reduced motion is handled in CSS (globals.css collapses animation
@@ -21,38 +26,33 @@ export function HeroSection() {
   return (
     <section
       id="creatives"
-      className="w-full pt-[120px] md:pt-[148px] xl:pt-[140px] pb-[32px] md:pb-[42px] flex flex-col gap-[20px] md:gap-[28px]"
+      className="w-full pt-[112px] md:pt-[124px] xl:pt-[128px] pb-[24px] md:pb-[32px] flex flex-col gap-[16px] md:gap-[20px]"
     >
       <div className="page-shell">
-        <div className="page-container flex flex-col items-center text-center gap-3 md:gap-4">
-          <p
-            {...rise("0.05s")}
-            className={`${riseClass}text-[13px] md:text-[14px] font-semibold leading-[22px] md:leading-[23.8px] tracking-[-0.5px] uppercase text-[#08330d] m-0`}
-          >
+        <div className="page-container flex flex-col items-center text-center gap-2 md:gap-3">
+          <p {...rise("0s")} className={`${riseClass}eyebrow`}>
             [ DIGITAL MARKETING AGENCY IN KOLHAPUR &amp; PUNE ]
           </p>
 
           <h1
-            {...rise("0.15s")}
-            className={`${riseClass}font-display text-[54px] sm:text-[72px] md:text-[96px] xl:text-[168px] leading-[0.95] tracking-[-1.5px] md:tracking-[-2px] uppercase text-black m-0`}
+            {...rise("0.05s")}
+            className={`${riseClass}font-display text-[clamp(64px,13.5vw,230px)] leading-[0.9] tracking-[-0.01em] uppercase whitespace-nowrap text-black m-0`}
           >
             DIGIROOTS
           </h1>
         </div>
       </div>
 
-      <div {...rise("0.45s")} className={riseClass.trim() || undefined}>
+      <div {...rise("0.1s")} className={riseClass.trim() || undefined}>
         <HeroMarquee slides={GRAPHIC_CREATIVES} />
       </div>
 
       <div className="page-shell">
         <div
-          {...rise("0.6s")}
+          {...rise("0.1s")}
           className={`${riseClass}page-container text-center`}
         >
-          <p className="text-[13px] md:text-[14px] font-semibold leading-[22px] md:leading-[23.8px] tracking-[-0.5px] uppercase text-[#08330d] m-0">
-            [ MARKETING ISN’T MAGIC ]
-          </p>
+          <p className="eyebrow">[ MARKETING ISN’T MAGIC ]</p>
         </div>
       </div>
     </section>

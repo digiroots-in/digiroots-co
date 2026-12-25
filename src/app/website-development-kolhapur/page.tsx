@@ -92,7 +92,7 @@ export default function Page() {
   "faqs": [
     [
       "How much does a website cost in Kolhapur?",
-      "Market prices vary widely. Published local template offers start from around ₹5,999, while custom business websites in India commonly fall around ₹25,000–₹55,000 depending on pages, design and features, and e-commerce usually costs more. Our guide at /blog/website-cost-kolhapur explains what you are paying for at each level so quotes can be compared fairly."
+      "Market prices vary widely. Published local template offers start from around ₹5,999, while custom business websites in India commonly fall around ₹25,000–₹55,000 depending on pages, design and features, and e-commerce usually costs more. Our [website cost guide](/blog/website-cost-kolhapur) explains what you are paying for at each level so quotes can be compared fairly."
     ],
     [
       "How long does a website take to build?",

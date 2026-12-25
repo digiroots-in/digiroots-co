@@ -19,8 +19,8 @@ interface Logo3DCarouselProps {
 export function Logo3DCarousel({
   items,
   speed = 42,
-  maxBlur = 3.5,
-  height = 124,
+  maxBlur = 1.2,
+  height = 112,
 }: Logo3DCarouselProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const itemRefs = useRef<Array<HTMLAnchorElement | null>>([]);
@@ -59,8 +59,8 @@ export function Logo3DCarousel({
       const w = container.clientWidth || window.innerWidth;
       const center = w / 2;
 
-      const minScale = 0.78;
-      const maxScale = 1.24;
+      const minScale = 0.88;
+      const maxScale = 1.12;
       const avgScale = (minScale + maxScale) / 2;
       const scaleConstant = (maxScale - minScale) / 2;
       const piDivCenter = Math.PI / Math.max(1, center);
@@ -95,8 +95,8 @@ export function Logo3DCarousel({
 
         const drawX = center + warpedX - slotWidth / 2;
         const normalizedDist = Math.min(1, Math.abs(distFromCenter) / Math.max(1, center));
-        const blurAmt = normalizedDist > 0.45 ? ((normalizedDist - 0.45) / 0.55) * maxBlur : 0;
-        const alpha = Math.max(0.18, 1 - normalizedDist * 0.72);
+        const blurAmt = normalizedDist > 0.68 ? ((normalizedDist - 0.68) / 0.32) * maxBlur : 0;
+        const alpha = Math.max(0.5, 1 - normalizedDist * 0.48);
 
         el.style.transform = `translate3d(${drawX.toFixed(1)}px, 0, 0) scale(${finalScale.toFixed(3)})`;
         el.style.opacity = alpha.toFixed(3);
@@ -131,35 +131,32 @@ export function Logo3DCarousel({
           style={{ width: "220px", height: `${height}px` }}
           className="absolute top-0 left-0 flex flex-col items-center justify-center gap-1.5 px-3 will-change-transform"
         >
-          {item.logoSrc ? (
-            <>
+          {/* One fixed-height logo box for every brand, so avatars, wide
+              wordmarks and text fallbacks share an optical size. */}
+          <span className="flex h-[56px] w-full items-center justify-center">
+            {item.logoSrc ? (
               <Image
                 src={item.logoSrc}
                 alt={item.name}
-                width={item.isAvatar ? 56 : 52}
-                height={item.isAvatar ? 56 : 52}
+                width={item.isAvatar ? 112 : 336}
+                height={item.isAvatar ? 112 : 88}
                 className={
                   item.isAvatar
-                    ? "h-[56px] w-[56px] rounded-full object-cover"
-                    : "h-[52px] w-auto max-w-[160px] object-contain"
+                    ? "h-[52px] w-[52px] rounded-full object-cover"
+                    : "max-h-[42px] w-auto max-w-[168px] object-contain"
                 }
                 style={{ objectFit: item.isAvatar ? "cover" : "contain" }}
               />
-              <span className="text-[11px] font-semibold uppercase tracking-[-0.3px] text-[#08330d]">
+            ) : (
+              <span className="font-display text-[26px] leading-none uppercase text-[#08330d] inline-flex items-baseline gap-1 whitespace-nowrap">
                 {item.shortName}
+                <span className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[#7ae559]" />
               </span>
-            </>
-          ) : (
-            <>
-              <span className="font-display text-[28px] leading-none uppercase text-[#08330d] inline-flex items-baseline gap-1">
-                {item.shortName}
-                <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#7ae559]" />
-              </span>
-              <span className="text-[10px] font-semibold uppercase tracking-[-0.3px] text-[#2f332f]">
-                {item.category}
-              </span>
-            </>
-          )}
+            )}
+          </span>
+          <span className="max-w-full truncate whitespace-nowrap text-[11px] font-semibold uppercase tracking-[-0.3px] text-[#08330d]">
+            {item.logoSrc ? item.shortName : item.category}
+          </span>
         </a>
       ))}
     </div>

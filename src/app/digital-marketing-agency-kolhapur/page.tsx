@@ -94,7 +94,7 @@ export default function Page() {
   "faqs": [
     [
       "How much does digital marketing cost in Kolhapur?",
-      "It depends on scope: content volume, ad management, website work and shoots. Small businesses usually budget separately for agency fees and ad spend, and cheaper packages mean fewer deliverables. See /pricing for how Digiroots structures plans, and /blog/digital-marketing-cost-kolhapur for what drives cost before comparing quotes."
+      "It depends on scope: content volume, ad management, website work and shoots. Small businesses usually budget separately for agency fees and ad spend, and cheaper packages mean fewer deliverables. See [our pricing](/pricing) for how Digiroots structures plans, and [our digital marketing cost guide](/blog/digital-marketing-cost-kolhapur) for what drives cost before comparing quotes."
     ],
     [
       "How soon will we see results?",

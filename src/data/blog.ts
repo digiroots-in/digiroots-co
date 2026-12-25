@@ -59,7 +59,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "answer": "Published Kolhapur pricing in December 2026 gives a useful starting point, not a fixed rate card. AY Digital Tech lists all-in-one packages at ₹9,999–₹24,999 per month, Zoom Digital lists local plans from ₹14,999 per month, and Lenoretech describes a wider local range of ₹10,000–₹1,50,000 depending on services included.",
         "paragraphs": [
           "Those three figures explain why quotes in Kolhapur vary so much. A ₹9,999 package for a single shop posting on Instagram is not the same work as a ₹75,000 programme covering Meta Ads, Google Ads, SEO, reels, landing pages and reporting for a hotel, institute or jewellery brand selling across Maharashtra.",
-          "Use published packages to shortlist, then compare inclusions: posts, reels, ad management, copy, design, shoots, website changes, reporting and ad-account ownership. If quotes differ by ₹30,000, scope almost always differs. See /blog/how-to-choose-digital-marketing-agency-kolhapur."
+          "Use published packages to shortlist, then compare inclusions: posts, reels, ad management, copy, design, shoots, website changes, reporting and ad-account ownership. If quotes differ by ₹30,000, scope almost always differs. See [our guide to choosing a digital marketing agency in Kolhapur](/blog/how-to-choose-digital-marketing-agency-kolhapur)."
         ]
       },
       {
@@ -67,7 +67,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "answer": "Across India, small and medium businesses typically pay ₹25,000–₹75,000 per month in agency fees for multi-channel digital marketing, plus ad spend and 18% GST where applicable. A single channel, such as only social media or only paid ads management, more commonly falls around ₹8,000–₹25,000 per month before media spend.",
         "paragraphs": [
           "Kolhapur often sits at the lower end of national pricing, as overheads can be lower than in Pune or Mumbai. Check seniority, turnaround and whether strategy is included or only posting.",
-          "If you are expanding from Kolhapur into Pune or selling online across India, budget closer to the national SME range. Competition for searches and ad clicks is higher there, and creative needs to work harder. See /digital-marketing-agency-kolhapur for the services Digiroots offers locally, and /pricing for how to request a scoped quote."
+          "If you are expanding from Kolhapur into Pune or selling online across India, budget closer to the national SME range. Competition for searches and ad clicks is higher there, and creative needs to work harder. See [the services Digiroots offers locally](/digital-marketing-agency-kolhapur), and [our pricing](/pricing) for how to request a scoped quote."
         ],
         "table": {
           "headers": [
@@ -131,7 +131,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "heading": "What hidden extras should you budget for?",
         "answer": "Budget separately for photo and video shoots, models or locations, stock assets, landing pages, website fixes, tools, and WhatsApp or CRM software. These are legitimate costs when agreed upfront, but they become friction when discovered later. Ask for a monthly estimate of extras before you approve any package.",
         "paragraphs": [
-          "A half-day shoot at your shop, hotel or factory can transform reels, but needs planning and editing. A fast landing page matters too; see /blog/website-cost-kolhapur.",
+          "A half-day shoot at your shop, hotel or factory can transform reels, but needs planning and editing. A fast landing page matters too; see [our website cost guide](/blog/website-cost-kolhapur).",
           "Tools are smaller but real: design, scheduling, call tracking and WhatsApp platforms. A transparent agency states which tools are included, which you should own, and what happens to your data if you leave."
         ]
       },
@@ -140,7 +140,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "answer": "Be cautious if a package promises guaranteed rankings, guaranteed sales, unlimited everything at a very low price, or refuses account access and written scope. Too-cheap pricing often means templated posts, no strategy, no optimisation, or ad spend quietly absorbed into the fee. Value is scope plus accountability, not the lowest number.",
         "paragraphs": [
           "To get an exact quote, share your business type, locations, current website and social links, monthly ad budget comfort, and one clear goal: calls, WhatsApp enquiries, store visits, admissions, bookings or online sales. Mention seasonality too, such as festival jewellery demand, Mahalakshmi temple tourism peaks, or admission cycles.",
-          "Digiroots works with Kolhapur and Pune businesses on websites, social media and reels, Meta Ads and branding, and scopes pricing to that work rather than publishing a one-size package here. Start at /contact or /digital-marketing-agency-kolhapur with your goal and budget range, and ask for a written breakdown of fee, ad spend, GST, deliverables and reporting."
+          "Digiroots works with Kolhapur and Pune businesses on websites, social media and reels, Meta Ads and branding, and scopes pricing to that work rather than publishing a one-size package here. [Contact us](/contact) or see [our digital marketing services in Kolhapur](/digital-marketing-agency-kolhapur) with your goal and budget range, and ask for a written breakdown of fee, ad spend, GST, deliverables and reporting."
         ]
       }
     ],
@@ -174,7 +174,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "label": "Digital Marketing Agency in Kolhapur",
       "href": "/digital-marketing-agency-kolhapur"
     },
-    "coverAlt": "Cover graphic: How much does digital marketing cost in Kolhapur per month? — Digiroots guide",
+    "coverAlt": "Cover graphic: Digital marketing cost in Kolhapur — Digiroots guide",
     "datePublished": "2026-12-25",
     "dateModified": "2026-12-25",
     "author": "Digiroots"
@@ -196,8 +196,8 @@ export const BLOG_POSTS: BlogPost[] = [
         "heading": "What should your Kolhapur agency checklist include?",
         "answer": "Your checklist should cover services, real examples of work, reviews, team, process, pricing breakdown, account ownership, reporting and contract terms. The best agency for a Kolhapur jewellery store may differ from the best for a foundry, hotel or institute, so judge fit for your buyers, budget and sales cycle.",
         "paragraphs": [
-          "Start with basics: does the agency offer what you actually need — websites, social media and reels, Meta Ads, Google Ads, SEO or branding — or are they pushing a fixed package? Digiroots, for example, focuses on websites, social/reels, Meta Ads and branding for Kolhapur and Pune businesses; compare that scope honestly with others at /digital-marketing-agency-kolhapur.",
-          "Then check verifiable proof: live social pages, websites built, ad creative quality, and whether content fits Kolhapur customers or looks templated. See /blog/digital-marketing-cost-kolhapur for pricing context."
+          "Start with basics: does the agency offer what you actually need — websites, social media and reels, Meta Ads, Google Ads, SEO or branding — or are they pushing a fixed package? Digiroots, for example, focuses on websites, social/reels, Meta Ads and branding for Kolhapur and Pune businesses; compare that scope honestly with others against [our digital marketing services in Kolhapur](/digital-marketing-agency-kolhapur).",
+          "Then check verifiable proof: live social pages, websites built, ad creative quality, and whether content fits Kolhapur customers or looks templated. See [our digital marketing cost guide](/blog/digital-marketing-cost-kolhapur) for pricing context."
         ],
         "list": [
           "Clear services and monthly deliverables in writing",
@@ -287,7 +287,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "answer": "Your agreement should state scope, deliverables, fees, ad spend, GST, payment terms, ownership, notice period and reporting. In 30 days expect setup and first campaigns, by 60 days testing and optimisation, and by 90 days clear data on cost per enquiry and what to scale, fix or stop.",
         "paragraphs": [
           "Avoid long lock-ins before trust is built. A short initial term with a clear notice period lets both sides prove fit. Ensure creatives, audiences, website files, domain and ad accounts belong to your business, and that passwords are shared through proper access, not held by one individual.",
-          "Judge the first 90 days on learning and pipeline, not only final sales. Are enquiries tracked? Is cost per lead improving? Is content getting saved, shared and acted on? If reporting is clear and follow-up is fast on your side, you can decide with data. To discuss fit, start at /contact with your goal, budget range and current links."
+          "Judge the first 90 days on learning and pipeline, not only final sales. Are enquiries tracked? Is cost per lead improving? Is content getting saved, shared and acted on? If reporting is clear and follow-up is fast on your side, you can decide with data. To discuss fit, [contact us](/contact) with your goal, budget range and current links."
         ]
       }
     ],
@@ -321,7 +321,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "label": "Digital Marketing Agency in Kolhapur",
       "href": "/digital-marketing-agency-kolhapur"
     },
-    "coverAlt": "Cover graphic: How to choose the best digital marketing agency in Kolhapur — Digiroots guide",
+    "coverAlt": "Cover graphic: Choosing an agency in Kolhapur — Digiroots guide",
     "datePublished": "2026-12-25",
     "dateModified": "2026-12-25",
     "author": "Digiroots"
@@ -344,7 +344,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "answer": "AY Digital Tech's published Kolhapur ladder in December 2026 lists a one-page website at ₹5,999, three pages at ₹9,999, five pages at ₹14,999, eight to ten pages at ₹19,999, and e-commerce from ₹29,999. Treat this as a local market reference; inclusions such as content, hosting and support vary by provider.",
         "paragraphs": [
           "A one-page site can suit a new shop, clinic, cafe or service provider that mainly needs calls and WhatsApp enquiries. A five-page site usually covers home, about, services, gallery or work, and contact. Hotels, institutes, jewellery stores and manufacturers often need more pages for rooms, courses, collections, facilities or product categories.",
-          "Before comparing prices, ask what each package includes: domain, hosting, SSL, copywriting, photos, Google Maps, enquiry forms, WhatsApp button, basic SEO, training and revisions. A cheap quote that excludes content and setup can end up costing more in time and add-ons. See /website-development-kolhapur for Digiroots' website services."
+          "Before comparing prices, ask what each package includes: domain, hosting, SSL, copywriting, photos, Google Maps, enquiry forms, WhatsApp button, basic SEO, training and revisions. A cheap quote that excludes content and setup can end up costing more in time and add-ons. See [Digiroots' website development services in Kolhapur](/website-development-kolhapur)."
         ],
         "table": {
           "headers": [
@@ -398,7 +398,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "answer": "Across India, small-business websites commonly fall around ₹15,000–₹50,000, custom websites around ₹25,000–₹55,000, and fuller e-commerce builds around ₹60,000–₹1,40,000. Kolhapur template pricing can be lower, which suits many local businesses, provided ownership, speed, mobile design and basic search setup are not sacrificed.",
         "paragraphs": [
           "The gap reflects design time, content help, custom features and support. A chappal or jaggery brand selling across India needs product pages, shipping and payments; a foundry needs capability pages and enquiry quality.",
-          "Budget for the outcome: enquiries, bookings, admissions or orders. If ads will send traffic to the site, landing-page clarity and loading speed directly affect cost per lead. Our guide at /blog/digital-marketing-cost-kolhapur explains how website quality connects with monthly marketing spend."
+          "Budget for the outcome: enquiries, bookings, admissions or orders. If ads will send traffic to the site, landing-page clarity and loading speed directly affect cost per lead. Our [digital marketing cost guide](/blog/digital-marketing-cost-kolhapur) explains how website quality connects with monthly marketing spend."
         ]
       },
       {
@@ -438,7 +438,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "answer": "Before paying, confirm total cost, inclusions, timeline, revisions, payment stages, yearly renewals, training and support. You should own the domain, website, content, analytics and business profiles, with developer access granted by you. Get this ownership checklist in writing before the advance is paid.",
         "paragraphs": [
           "Pay in stages linked to milestones rather than everything upfront, and test the site on mobile before final payment: call buttons, WhatsApp, forms, maps, page speed and spelling. Check that enquiry emails actually reach you and that you know how to update basic text, photos and offers yourself.",
-          "Digiroots builds websites for Kolhapur and Pune businesses as part of its wider work across social media, Meta Ads and branding, and scopes each site to pages, features and content needed. Start at /contact or /pricing with your business type and must-have features, and ask for a written breakdown including yearly costs."
+          "Digiroots builds websites for Kolhapur and Pune businesses as part of its wider work across social media, Meta Ads and branding, and scopes each site to pages, features and content needed. [Contact us](/contact) or see [our pricing](/pricing) with your business type and must-have features, and ask for a written breakdown including yearly costs."
         ],
         "list": [
           "Domain and hosting in your business name",
@@ -480,7 +480,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "label": "Website Development in Kolhapur",
       "href": "/website-development-kolhapur"
     },
-    "coverAlt": "Cover graphic: How much does a website cost in Kolhapur? — Digiroots guide",
+    "coverAlt": "Cover graphic: Website cost in Kolhapur — Digiroots guide",
     "datePublished": "2026-12-25",
     "dateModified": "2026-12-25",
     "author": "Digiroots"

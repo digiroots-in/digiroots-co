@@ -9,10 +9,14 @@ import type { CreativeSlide } from "@/data/digiroots";
  *
  * The original WebGL Splay shader (Splay.js, settings in
  * SplayCarouselClient) warps a cylindrical sheet: cards are flat and
- * sharp at the centre and, toward the edges, stretch taller
- * (flare 62%, curve 1.7), compress horizontally (magnify 40%) and
- * blur (14). Stage: tall #f2f7f2, 280x360 cards, 48px gap, 6px
- * radius, #e5efe5 fill, no captions.
+ * sharp at the centre and bend toward the edges. The bend here is
+ * a moderated version of that look (visual QA: the full-strength
+ * flare read over-bent and ragged): max rotateY ~22deg, scaleY
+ * flare ~1.28, blur <=2px, mild scaleX compression, transform
+ * origin at card centre so tops/baselines stay in rhythm.
+ * Stage: #f2f7f2, 280x360 cards, 48px gap, 6px radius, #e5efe5
+ * fill, no captions. Stage height fits the flared card height
+ * (360 x 1.28 = 461px) so cards are never cropped by the stage.
  *
  * Previous attempt applied that bend from an IntersectionObserver +
  * rAF loop measuring getBoundingClientRect; on the preview it never
@@ -46,16 +50,16 @@ function bendStyle(dx: number, half: number) {
     1,
     Math.max(0, (Math.abs(dx) - half * 0.12) / (half * 0.88)),
   );
-  const stretch = 1 + 0.62 * Math.pow(t, 1.7); // original flare/curve
-  const compress = 1 - 0.18 * Math.pow(t, 1.6); // magnify, per-card
-  const rotateY = dir * 42 * Math.pow(t, 1.1);
-  const depth = -110 * t * t;
-  const blur = 6 * t * t;
-  const brightness = 1 - 0.08 * t;
+  const stretch = 1 + 0.28 * Math.pow(t, 1.7); // moderated flare (max 1.28)
+  const compress = 1 - 0.1 * Math.pow(t, 1.6); // mild magnify, per-card
+  const rotateY = dir * 22 * Math.pow(t, 1.1);
+  const depth = -60 * t * t;
+  const blur = 2 * t * t;
+  const brightness = 1 - 0.05 * t;
   return {
     t,
     transform:
-      `perspective(1200px) translateZ(${depth.toFixed(1)}px) ` +
+      `perspective(1400px) translateZ(${depth.toFixed(1)}px) ` +
       `rotateY(${rotateY.toFixed(2)}deg) ` +
       `scale(${compress.toFixed(3)}, ${stretch.toFixed(3)})`,
     filter:
@@ -94,7 +98,7 @@ function SlideList({
               tabIndex={duplicate ? -1 : undefined}
               aria-label={`${slide.client} on Instagram`}
               data-splay-card
-              className="splay-card block w-[280px] will-change-transform"
+              className="splay-card block w-[280px] origin-center will-change-transform"
               style={
                 {
                   transform: bend.transform,
@@ -227,7 +231,7 @@ export function HeroMarquee({ slides }: { slides: CreativeSlide[] }) {
   return (
     <div
       ref={stageRef}
-      className="splay-stage relative w-full overflow-hidden bg-[#f2f7f2] h-[400px] sm:h-[480px] md:h-[560px] xl:h-[640px]"
+      className="splay-stage relative w-full overflow-hidden bg-[#f2f7f2] h-[480px] md:h-[500px] xl:h-[520px]"
       role="region"
       aria-label="Client creatives carousel"
     >

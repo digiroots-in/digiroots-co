@@ -19,7 +19,7 @@ const BUDGETS = [
 ];
 
 const FIELD_CLASS =
-  "w-full h-[52px] bg-[#f2f7f2] border border-transparent px-4 text-[16px] font-normal text-black placeholder:text-[#2f332f]/50 placeholder:uppercase outline-none focus:border-[#08330d] focus:bg-white transition-colors duration-300";
+  "w-full h-[52px] bg-[#f2f7f2] border border-transparent px-4 text-[16px] font-normal text-black placeholder:text-[#3d423d] placeholder:uppercase outline-none focus:border-[#08330d] focus:bg-white transition-colors duration-300";
 
 export function HireUsForm() {
   const [sent, setSent] = useState(false);
@@ -59,19 +59,19 @@ export function HireUsForm() {
   return (
     <section
       id="hire-us"
-      className="w-full bg-white px-[20px] md:px-[30px] pt-[56px] md:pt-[80px] pb-[80px] md:pb-[114px]"
+      className="page-shell w-full bg-white pt-12 md:pt-16 pb-14 md:pb-16"
     >
-      <div className="max-w-[1296px] mx-auto flex flex-col gap-10 md:gap-12">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div className="flex flex-col gap-3">
-            <p className="text-[13px] md:text-[14px] font-semibold leading-[22px] md:leading-[23.8px] tracking-[-0.5px] uppercase text-[#08330d]">
+      <div className="page-container flex flex-col gap-8 md:gap-10">
+        <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
+          <div className="flex min-w-0 flex-col gap-3">
+            <p className="m-0 text-[13px] md:text-[14px] font-semibold leading-[22px] md:leading-[23.8px] tracking-[-0.5px] uppercase text-[#08330d]">
               [ START A PROJECT ]
             </p>
-            <h2 className="font-display text-[40px] md:text-[48px] xl:text-[92px] leading-[1] tracking-[normal] md:tracking-[-1px] xl:tracking-[-2px] uppercase text-black">
+            <h2 className="m-0 font-display text-[40px] md:text-[48px] xl:text-[92px] leading-[1] tracking-[normal] md:tracking-[-1px] xl:tracking-[-2px] uppercase text-black">
               HIRE US
             </h2>
           </div>
-          <span className="text-[13px] font-semibold tracking-[-0.4px] uppercase text-[#2f332f] hidden md:inline">
+          <span className="hidden shrink-0 pt-1 text-right text-[13px] font-semibold leading-[22px] tracking-[-0.4px] uppercase text-[#2f332f] md:inline">
             [ TELL US ABOUT YOUR BRAND — WE REPLY WITHIN 24 HOURS ]
           </span>
         </div>
@@ -201,7 +201,7 @@ export function HireUsForm() {
               required
               rows={5}
               placeholder="TELL US ABOUT YOUR GOALS, TIMELINE AND VISION"
-              className="w-full bg-[#f2f7f2] border border-transparent p-4 text-[16px] font-normal text-black placeholder:text-[#2f332f]/50 placeholder:uppercase outline-none focus:border-[#08330d] focus:bg-white transition-colors duration-300 resize-y"
+              className="w-full bg-[#f2f7f2] border border-transparent p-4 text-[16px] font-normal text-black placeholder:text-[#3d423d] placeholder:uppercase outline-none focus:border-[#08330d] focus:bg-white transition-colors duration-300 resize-y"
             />
           </div>
 

@@ -58,8 +58,8 @@ export function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,box-shadow,border-color,backdrop-filter] duration-500 ${
         scrolled
-          ? "bg-white/85 backdrop-blur-xl border-b border-black/[0.06] shadow-[0_12px_32px_-16px_rgba(8,51,13,0.18)]"
-          : "bg-white border-b border-transparent"
+          ? "bg-white/95 backdrop-blur-xl border-b border-black/[0.06] shadow-[0_12px_32px_-16px_rgba(8,51,13,0.18)]"
+          : "bg-white/95 backdrop-blur-xl border-b border-transparent"
       }`}
     >
       <div className="page-shell w-full">
@@ -77,13 +77,13 @@ export function Navbar() {
           <DigirootsLogo variant="dark" size="nav" />
         </Link>
 
-        {/* Desktop Links (>= 1200px) */}
-        <nav className="hidden xl:flex items-center gap-[32px]">
+        {/* Desktop Links (>= 1024px) */}
+        <nav className="hidden lg:flex items-center gap-[20px] xl:gap-[32px]">
           {NAV_LINKS.map((item) => (
             <a
               key={item.label}
               href={item.href}
-              className="nav-underline melyn-link text-[16px] font-medium leading-[27.2px] tracking-[-0.5px] uppercase text-black hover:text-[#08330d]"
+              className="nav-underline melyn-link text-[14px] xl:text-[16px] font-medium leading-[27.2px] tracking-[-0.5px] uppercase text-black hover:text-[#08330d] whitespace-nowrap"
             >
               {item.label}
             </a>
@@ -92,7 +92,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setDrawerOpen((prev) => !prev)}
-            className="nav-underline melyn-link inline-flex items-center gap-1 text-[16px] font-medium leading-[27.2px] tracking-[-0.5px] uppercase text-black hover:text-[#08330d] cursor-pointer"
+            className="nav-underline melyn-link inline-flex items-center gap-1 text-[14px] xl:text-[16px] font-medium leading-[27.2px] tracking-[-0.5px] uppercase text-black hover:text-[#08330d] whitespace-nowrap cursor-pointer"
             aria-expanded={drawerOpen}
           >
             INDEX{" "}
@@ -111,7 +111,7 @@ export function Navbar() {
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.96 }}
             transition={{ type: "spring", stiffness: 400, damping: 22 }}
-            className="group w-[129px] h-[44px] bg-[#08330d] text-white px-[22px] inline-flex items-center justify-center gap-[6px] text-[16px] font-medium tracking-[-0.5px] uppercase hover:bg-[#7ae559] hover:text-black transition-colors duration-300"
+            className="group h-[44px] bg-[#08330d] text-white px-[16px] xl:w-[129px] xl:px-[22px] inline-flex items-center justify-center gap-[6px] text-[14px] xl:text-[16px] font-medium tracking-[-0.5px] uppercase whitespace-nowrap hover:bg-[#7ae559] hover:text-black transition-colors duration-300"
           >
             HIRE US
             <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -122,7 +122,7 @@ export function Navbar() {
             onClick={() => setDrawerOpen((prev) => !prev)}
             aria-label={drawerOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={drawerOpen}
-            className="xl:hidden w-[48px] h-[48px] bg-[#f2f7f2] text-black flex items-center justify-center hover:bg-[#e5efe5] transition-colors cursor-pointer"
+            className="lg:hidden w-[48px] h-[48px] bg-[#f2f7f2] text-black flex items-center justify-center hover:bg-[#e5efe5] transition-colors cursor-pointer"
           >
             <AnimatePresence mode="wait" initial={false}>
               {drawerOpen ? (

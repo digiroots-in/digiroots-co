@@ -5,25 +5,42 @@ import { ArrowUpRight } from "lucide-react";
 import { DigirootsLogo } from "./DigirootsLogo";
 import { LazyFooterGame } from "./LazyBelowFold";
 
+const EYEBROW_CLASS =
+  "mb-1 block text-[13px] font-semibold uppercase tracking-[0.08em] text-[#7ae559]";
+const LINK_CLASS =
+  "melyn-link text-[15px] font-medium uppercase tracking-[-0.5px] text-white hover:text-[#7ae559]";
+const LINK_ICON_CLASS = `${LINK_CLASS} inline-flex items-center gap-1`;
+
 export function Footer() {
   return (
     <footer
       id="contact"
       data-cursor-theme="dark"
-      className="page-shell relative overflow-hidden w-full bg-[#08330d] text-white pt-[56px] md:pt-[72px] pb-[48px]"
+      className="page-shell relative overflow-hidden w-full bg-[#08330d] text-white pt-12 md:pt-14 pb-10"
     >
-      <div className="page-container flex flex-col justify-between gap-14">
-        {/* Fruit Ninja HUD + Full-Bleed Footer Canvas */}
-        <LazyFooterGame />
+      <div className="page-container flex flex-col gap-12">
+        {/*
+          Fruit Ninja stays, but as a dimmed background layer: the canvas
+          is forced behind the content (z-0 vs z-20 below), softened so
+          fruit never visually covers the wordmark or links, and it never
+          takes pointer events. The HUD toggle stays clickable.
+        */}
+        <div className="pointer-events-none [&_canvas]:z-0 [&_canvas]:opacity-45 [&_button]:pointer-events-auto">
+          <LazyFooterGame />
+        </div>
 
-        {/* Top Row: Oversized Logo + CTA Block */}
-        <div className="relative z-20 flex flex-col lg:flex-row lg:items-end justify-between gap-10">
-          <div>
+        {/* Top Row: Oversized Logo + location line + CTA Block */}
+        <div className="relative z-20 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <div className="shrink-0">
             <DigirootsLogo variant="light" size="footer" />
           </div>
 
-          <div className="flex flex-col items-start lg:items-end gap-5">
-            <h3 className="font-display text-[36px] md:text-[40px] lg:text-[48px] leading-[1.15] tracking-[-0.5px] uppercase text-white lg:text-right max-w-[460px]">
+          <p className="m-0 hidden pb-3 text-center text-[13px] font-semibold uppercase tracking-[-0.4px] text-[#d5ebd3] xl:block">
+            [ KOLHAPUR / PUNE / REMOTE ]
+          </p>
+
+          <div className="flex shrink-0 flex-col items-start gap-5 lg:items-end">
+            <h3 className="m-0 max-w-[460px] font-display text-[36px] md:text-[40px] lg:text-[48px] leading-[1.15] tracking-[-0.5px] uppercase text-white lg:text-right">
               LET’S CREATE SOMETHING BEAUTIFUL
             </h3>
             <a
@@ -35,94 +52,74 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Middle Row: 3 Navigation Columns */}
-        <div className="relative z-20 grid grid-cols-1 sm:grid-cols-3 gap-10 pt-4">
-          <div className="flex flex-col gap-3">
-            <span className="text-[16px] font-normal tracking-[-0.5px] uppercase text-[#d5ebd3]">
-              COMPANY
-            </span>
-            <Link
-              href="/work"
-              className="melyn-link text-[16px] font-medium tracking-[-0.5px] uppercase text-white hover:text-[#7ae559]"
-            >
-              CREATIVES
+        {/* Middle Row: 4 balanced navigation columns */}
+        <div className="relative z-20 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="flex flex-col items-start gap-3">
+            <span className={EYEBROW_CLASS}>COMPANY</span>
+            <Link href="/work" className={LINK_CLASS}>CREATIVES</Link>
+            <Link href="/about" className={LINK_CLASS}>ABOUT US</Link>
+            <Link href="/service" className={LINK_CLASS}>SERVICES</Link>
+            <Link href="/work" className={LINK_CLASS}>SELECTED WORK</Link>
+            <Link href="/blog" className={LINK_CLASS}>BLOG</Link>
+          </div>
+
+          <div className="flex flex-col items-start gap-3">
+            <span className={EYEBROW_CLASS}>SERVICES</span>
+            <Link href="/digital-marketing-agency-kolhapur" className={LINK_CLASS}>
+              DIGITAL MARKETING — KOLHAPUR
             </Link>
-            <Link
-              href="/about"
-              className="melyn-link text-[16px] font-medium tracking-[-0.5px] uppercase text-white hover:text-[#7ae559]"
-            >
-              ABOUT US
+            <Link href="/website-development-kolhapur" className={LINK_CLASS}>
+              WEBSITE DEVELOPMENT — KOLHAPUR
             </Link>
-            <Link
-              href="/service"
-              className="melyn-link text-[16px] font-medium tracking-[-0.5px] uppercase text-white hover:text-[#7ae559]"
-            >
-              SERVICES
+            <Link href="/social-media-marketing-kolhapur" className={LINK_CLASS}>
+              SOCIAL MEDIA — KOLHAPUR
             </Link>
-            <Link
-              href="/work"
-              className="melyn-link text-[16px] font-medium tracking-[-0.5px] uppercase text-white hover:text-[#7ae559]"
-            >
-              SELECTED WORK
-            </Link>
-            <Link
-              href="/blog"
-              className="melyn-link text-[16px] font-medium tracking-[-0.5px] uppercase text-white hover:text-[#7ae559]"
-            >
-              BLOG
+            <Link href="/digital-marketing-agency-pune" className={LINK_CLASS}>
+              DIGITAL MARKETING — PUNE
             </Link>
           </div>
 
-          <div className="flex flex-col gap-3">
-            <span className="text-[16px] font-normal tracking-[-0.5px] uppercase text-[#d5ebd3]">
-              FOLLOW US
-            </span>
-            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="melyn-link inline-flex items-center gap-1 text-[16px] font-medium tracking-[-0.5px] uppercase text-white hover:text-[#7ae559]">
-              INSTAGRAM <ArrowUpRight className="w-3.5 h-3.5" />
+          <div className="flex flex-col items-start gap-3">
+            <span className={EYEBROW_CLASS}>FOLLOW US</span>
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className={LINK_ICON_CLASS}>
+              INSTAGRAM <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
-            <a href={`tel:${SITE_PHONE_TEL}`} className="melyn-link text-[16px] font-medium tracking-[-0.5px] uppercase text-white hover:text-[#7ae559]">{SITE_PHONE_DISPLAY}</a>
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="melyn-link inline-flex items-center gap-1 text-[16px] font-medium tracking-[-0.5px] uppercase text-white hover:text-[#7ae559]">
-              WHATSAPP <ArrowUpRight className="w-3.5 h-3.5" />
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={LINK_ICON_CLASS}>
+              WHATSAPP <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
-            <a href={GBP_URL} target="_blank" rel="noopener noreferrer" className="melyn-link inline-flex items-center gap-1 text-[16px] font-medium tracking-[-0.5px] uppercase text-white hover:text-[#7ae559]">
-              REVIEW US ON GOOGLE <ArrowUpRight className="w-3.5 h-3.5" />
+            <a href={GBP_URL} target="_blank" rel="noopener noreferrer" className={LINK_ICON_CLASS}>
+              REVIEW US ON GOOGLE <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
-            <Link href="/contact" className="melyn-link inline-flex items-center gap-1 text-[16px] font-medium tracking-[-0.5px] uppercase text-white hover:text-[#7ae559]">
-              START A PROJECT <ArrowUpRight className="w-3.5 h-3.5" />
-            </Link>
-            <Link href="/digital-marketing-agency-kolhapur" className="melyn-link text-[16px] font-medium tracking-[-0.5px] uppercase text-white hover:text-[#7ae559]">DIGITAL MARKETING — KOLHAPUR</Link>
-            <Link href="/website-development-kolhapur" className="melyn-link text-[16px] font-medium tracking-[-0.5px] uppercase text-white hover:text-[#7ae559]">WEBSITE DEVELOPMENT — KOLHAPUR</Link>
-            <Link href="/social-media-marketing-kolhapur" className="melyn-link text-[16px] font-medium tracking-[-0.5px] uppercase text-white hover:text-[#7ae559]">SOCIAL MEDIA — KOLHAPUR</Link>
-            <Link href="/digital-marketing-agency-pune" className="melyn-link text-[16px] font-medium tracking-[-0.5px] uppercase text-white hover:text-[#7ae559]">DIGITAL MARKETING — PUNE</Link>
             <a
               href="https://apstranslines.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="melyn-link inline-flex items-center gap-1 text-[16px] font-medium tracking-[-0.5px] uppercase text-white hover:text-[#7ae559]"
+              className={LINK_ICON_CLASS}
             >
-              CLIENT SHOWCASE <ArrowUpRight className="w-3.5 h-3.5" />
+              CLIENT SHOWCASE <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           </div>
 
-          <div className="flex flex-col gap-3">
-            <span className="text-[16px] font-normal tracking-[-0.5px] uppercase text-[#d5ebd3]">
-              CONTACT US
-            </span>
-            <a
-              href="mailto:hello@digiroots.co"
-              className="melyn-link text-[16px] font-medium tracking-[-0.5px] uppercase text-white hover:text-[#7ae559]"
-            >
+          <div className="flex flex-col items-start gap-3">
+            <span className={EYEBROW_CLASS}>CONTACT US</span>
+            <a href="mailto:hello@digiroots.co" className={LINK_CLASS}>
               HELLO@DIGIROOTS.CO
             </a>
-            <span className="text-[14px] font-normal tracking-[-0.5px] uppercase text-[#d5ebd3]">
+            <a href={`tel:${SITE_PHONE_TEL}`} className={LINK_CLASS}>
+              {SITE_PHONE_DISPLAY}
+            </a>
+            <Link href="/contact" className={LINK_ICON_CLASS}>
+              START A PROJECT <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+            <span className="text-[14px] font-normal uppercase tracking-[-0.5px] text-[#d5ebd3]">
               KOLHAPUR / PUNE / REMOTE
             </span>
           </div>
         </div>
 
         {/* Bottom Copyright */}
-        <div className="relative z-20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-4 text-[13px] font-medium uppercase tracking-[-0.4px] text-[#d5ebd3]">
-          <span>© {new Date().getFullYear()} DIGIROOTS. ALL RIGHTS RESERVED.</span>
+        <div className="relative z-20 flex flex-col gap-3 border-t border-white/15 pt-6 text-[13px] font-medium uppercase tracking-[-0.4px] text-[#d5ebd3] sm:flex-row sm:items-center sm:justify-between">
+          <span>{`© ${new Date().getFullYear()} DIGIROOTS. ALL RIGHTS RESERVED.`}</span>
           <span>BUILT WITH PRECISION &amp; MOTION</span>
         </div>
       </div>
