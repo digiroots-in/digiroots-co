@@ -49,9 +49,9 @@ export function FeatureRibbonCards({ items }: FeatureRibbonCardsProps) {
               {/* Background Image */}
               <Image
                 src={item.image}
-                alt={item.title}
+                alt={`${item.title} — Digiroots service`}
                 fill
-                sizes="100vw"
+                sizes="(max-width: 768px) 100vw, 55vw"
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out"
                 style={{
                   transform: isActive ? "scale(1.04)" : "scale(1)",
@@ -107,7 +107,7 @@ export function FeatureRibbonCards({ items }: FeatureRibbonCardsProps) {
                   }`}
                 >
                   <p
-                    className="text-white/90 text-[15px] leading-[1.6] tracking-[-0.3px] uppercase mb-3 max-w-[460px]"
+                    className="text-white/90 text-[15px] leading-[1.6] tracking-[-0.2px] mb-3 max-w-[460px]"
                     style={{ fontFamily: "var(--font-inter), sans-serif" }}
                   >
                     {item.description}
@@ -119,7 +119,7 @@ export function FeatureRibbonCards({ items }: FeatureRibbonCardsProps) {
                     className="inline-flex items-center gap-1.5 text-white text-[14px] font-medium uppercase tracking-[-0.3px] hover:opacity-75 transition-opacity"
                     style={{ fontFamily: "var(--font-inter), sans-serif" }}
                   >
-                    EXPLORE <ArrowUpRight className="w-4 h-4" />
+                    See this service <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                   </a>
                 </div>
               </div>

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ArticleSchema, BreadcrumbSchema, FaqSchema } from "@/components/StructuredData";
 import { pageMetadata, SITE_URL, WHATSAPP_URL } from "@/lib/seo";
-import { BLOG_POSTS, getBlogPost } from "@/data/blog";
+import { BLOG_POSTS, blogCoverPath, getBlogPost } from "@/data/blog";
 
 export function generateStaticParams() {
   return BLOG_POSTS.map((post) => ({ slug: post.slug }));
@@ -23,6 +24,8 @@ export async function generateMetadata({
     title: `${post.title} | Digiroots`,
     description: post.description,
     path: `/blog/${post.slug}`,
+    image: blogCoverPath(post.slug),
+    imageAlt: post.coverAlt,
   });
   return {
     ...base,
@@ -82,10 +85,21 @@ export default async function BlogDetailPage({
             </nav>
             <span className="inline-block bg-[#7ae559] text-[#08330d] text-[13px] font-bold tracking-wide uppercase px-3 py-1 mb-6">{post.category}</span>
             <h1 className="font-display text-[52px] md:text-[84px] leading-[0.98] tracking-[-1px] uppercase mb-6">{post.title}</h1>
-            <p className="text-[15px] font-semibold uppercase text-[#2f332f] mb-10">
+            <p className="text-[15px] font-semibold uppercase text-[#2f332f] mb-8">
               By Digiroots · {formatDate(post.datePublished)}
               {post.dateModified !== post.datePublished && <> · Updated {formatDate(post.dateModified)}</>}
             </p>
+            <figure className="m-0 mb-12">
+              <Image
+                src={blogCoverPath(post.slug)}
+                alt={post.coverAlt}
+                width={1200}
+                height={630}
+                sizes="(max-width: 900px) 100vw, 860px"
+                priority
+                className="w-full h-auto aspect-[1200/630] object-cover bg-[#08330d]"
+              />
+            </figure>
             <p className="text-[20px] leading-[33px] font-medium border-l-4 border-[#7ae559] pl-6 mb-12">{renderInline(post.intro)}</p>
 
             {post.sections.map((section) => (
@@ -155,10 +169,15 @@ export default async function BlogDetailPage({
             {related.length > 0 && (
               <section>
                 <h2 className="font-display text-[32px] uppercase mb-4">Keep reading</h2>
-                <ul className="flex flex-col gap-2">
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-6 list-none m-0 p-0">
                   {related.map((p) => (
                     <li key={p.slug}>
-                      <Link href={`/blog/${p.slug}`} className="font-semibold text-[16px] underline decoration-[#7ae559] decoration-4 underline-offset-4">{p.title}</Link>
+                      <Link href={`/blog/${p.slug}`} className="group flex flex-col gap-3">
+                        <span className="relative block aspect-[1200/630] overflow-hidden bg-[#08330d]">
+                          <Image src={blogCoverPath(p.slug)} alt={p.coverAlt} width={1200} height={630} sizes="(max-width: 640px) 100vw, 50vw" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                        </span>
+                        <span className="font-semibold text-[16px] leading-[24px] group-hover:underline decoration-[#7ae559] decoration-4 underline-offset-4">{p.title}</span>
+                      </Link>
                     </li>
                   ))}
                 </ul>
@@ -174,6 +193,7 @@ export default async function BlogDetailPage({
         path={`/blog/${post.slug}`}
         datePublished={post.datePublished}
         dateModified={post.dateModified}
+        image={blogCoverPath(post.slug)}
       />
       <FaqSchema faqs={post.faqs.map(([q, a]) => ({ q, a }))} />
       <BreadcrumbSchema items={[

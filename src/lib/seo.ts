@@ -16,8 +16,13 @@ export function pageMetadata(opts: {
   title: string;
   description: string;
   path: string;
+  /** Optional 1200x630 social/cover image path (defaults to site OG image). */
+  image?: string;
+  imageAlt?: string;
 }): Metadata {
   const url = `${SITE_URL}${opts.path}`;
+  const image = opts.image ?? OG_IMAGE;
+  const imageAlt = opts.imageAlt ?? "Digiroots — digital marketing agency in Kolhapur & Pune";
   return {
     title: { absolute: opts.title },
     description: opts.description,
@@ -29,9 +34,9 @@ export function pageMetadata(opts: {
       url,
       title: { absolute: opts.title },
       description: opts.description,
-      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "Digiroots — digital marketing agency in Kolhapur & Pune" }],
+      images: [{ url: image, width: 1200, height: 630, alt: imageAlt }],
     },
-    twitter: { card: "summary_large_image", title: opts.title, description: opts.description, images: [OG_IMAGE] },
+    twitter: { card: "summary_large_image", title: opts.title, description: opts.description, images: [image] },
     robots: { index: true, follow: true },
   };
 }

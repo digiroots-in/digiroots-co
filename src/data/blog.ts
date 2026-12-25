@@ -30,6 +30,13 @@ export interface BlogPost {
   sections: BlogSection[];
   faqs: [string, string][];
   relatedLanding: { label: string; href: string };
+  /** Alt text for the generated branded cover (also the post OG image). */
+  coverAlt: string;
+}
+
+/** Branded cover generated per post at /blog/<slug>/opengraph-image. */
+export function blogCoverPath(slug: string) {
+  return `/blog/${slug}/opengraph-image`;
 }
 
 export const BLOG_POSTS: BlogPost[] = [
@@ -167,6 +174,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "label": "Digital Marketing Agency in Kolhapur",
       "href": "/digital-marketing-agency-kolhapur"
     },
+    "coverAlt": "Cover graphic: How much does digital marketing cost in Kolhapur per month? — Digiroots guide",
     "datePublished": "2026-12-25",
     "dateModified": "2026-12-25",
     "author": "Digiroots"
@@ -313,6 +321,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "label": "Digital Marketing Agency in Kolhapur",
       "href": "/digital-marketing-agency-kolhapur"
     },
+    "coverAlt": "Cover graphic: How to choose the best digital marketing agency in Kolhapur — Digiroots guide",
     "datePublished": "2026-12-25",
     "dateModified": "2026-12-25",
     "author": "Digiroots"
@@ -471,6 +480,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "label": "Website Development in Kolhapur",
       "href": "/website-development-kolhapur"
     },
+    "coverAlt": "Cover graphic: How much does a website cost in Kolhapur? — Digiroots guide",
     "datePublished": "2026-12-25",
     "dateModified": "2026-12-25",
     "author": "Digiroots"
