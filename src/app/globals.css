@@ -113,3 +113,37 @@ html {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* UI/UX + performance pass (2026-12-25) */
+html { scroll-behavior: smooth; }
+section[id], div[id="hire-us"] { scroll-margin-top: 88px; }
+
+/* Auto horizontal-scroll marquee (hero creatives + client logos).
+   Pure CSS transform animation: no JS interval, no layout shift.
+   Pauses on hover, focus-within and touch (:active). */
+@keyframes marquee-x {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.marquee { overflow: hidden; }
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-x var(--marquee-duration, 42s) linear infinite;
+  will-change: transform;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track,
+.marquee:active .marquee-track { animation-play-state: paused; }
+.marquee-fade {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  /* Marquees become manually scrollable strips instead of moving. */
+  .marquee { overflow-x: auto; scrollbar-width: thin; }
+  .marquee-track { animation: none !important; }
+  .marquee-fade { -webkit-mask-image: none; mask-image: none; }
+}

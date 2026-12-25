@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Bebas_Neue, Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import { CursorDotTrail } from "@/components/framer/CursorDotTrail";
-import { SmoothScroll } from "@/components/SmoothScroll";
+import { DeferredEffects } from "@/components/DeferredEffects";
 import { StructuredData } from "@/components/StructuredData";
 import { GoogleTagManager, GoogleTagManagerNoScript } from "@/components/seo/GoogleTagManager";
 import { MobileCtaBar } from "@/components/seo/MobileCtaBar";
@@ -27,6 +26,7 @@ const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-logo",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -66,14 +66,7 @@ export default function RootLayout({
         <GoogleTagManagerNoScript />
         <GoogleTagManager />
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-[#7ae559] focus:text-black focus:px-4 focus:py-2 font-semibold">Skip to content</a>
-        <SmoothScroll />
-        <CursorDotTrail
-          color="#000000"
-          colorInverted="#ffffff"
-          size={10}
-          hoverSize={42}
-          borderWidth={1.5}
-        />
+        <DeferredEffects />
         <StructuredData>{children}</StructuredData>
         <MobileCtaBar />
       </body>

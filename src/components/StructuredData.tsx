@@ -116,8 +116,8 @@ export function ServiceSchema({ name, description, path, areaServed }: {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
 }
 
-export function ArticleSchema({ title, description, path, datePublished, dateModified }: {
-  title: string; description: string; path: string; datePublished: string; dateModified: string;
+export function ArticleSchema({ title, description, path, datePublished, dateModified, image }: {
+  title: string; description: string; path: string; datePublished: string; dateModified: string; image?: string;
 }) {
   const data = {
     "@context": "https://schema.org",
@@ -126,7 +126,7 @@ export function ArticleSchema({ title, description, path, datePublished, dateMod
     headline: title,
     description,
     url: `${SITE_URL}${path}`,
-    image: `${SITE_URL}/opengraph-image`,
+    image: `${SITE_URL}${image ?? "/opengraph-image"}`,
     datePublished,
     dateModified,
     inLanguage: "en-IN",

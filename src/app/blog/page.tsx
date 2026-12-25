@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { BLOG_POSTS } from "@/data/blog";
+import { BLOG_POSTS, blogCoverPath } from "@/data/blog";
 
 export const metadata: Metadata = pageMetadata({ title: "Blog — Digital Marketing Tips for Local Businesses | Digiroots", description: "Digital marketing, website and social media guides for local businesses in Kolhapur & Pune: costs, how to choose an agency, and what actually brings enquiries.", path: "/blog" });
 
@@ -19,13 +20,13 @@ export default function BlogPage() {
     <div id="top" className="min-h-screen bg-white text-black">
       <Navbar />
       <main id="main">
-        <section className="w-full px-[20px] md:px-[30px] pt-[140px] xl:pt-[194px] pb-[147px] flex flex-col gap-20">
+        <section className="w-full px-[20px] md:px-[30px] pt-[132px] md:pt-[152px] pb-[96px] flex flex-col gap-14">
           <div className="px-[20px] md:px-[30px] max-w-[1296px] w-full mx-auto flex flex-col gap-4">
             <p className="text-[14px] font-semibold leading-[23.8px] tracking-[-0.5px] uppercase text-[#08330d]">
               [ Latest articles ]
             </p>
-            <h1 className="font-display text-[80px] md:text-[160px] xl:text-[250px] leading-[0.95] tracking-[-2px] uppercase text-black m-0">
-              Latest articles
+            <h1 className="font-display text-[64px] md:text-[120px] xl:text-[160px] leading-[0.95] tracking-[-2px] uppercase text-black m-0">
+              Guides for local businesses
             </h1>
             <p className="text-[18px] leading-[30px] max-w-[720px]">
               Straight answers for Kolhapur and Pune business owners: what digital marketing and websites really cost, how to choose an agency, and how local customers actually find you.
@@ -35,9 +36,17 @@ export default function BlogPage() {
             {posts.map((post) => (
               <article key={post.slug} className="flex flex-col gap-4">
                 <Link href={`/blog/${post.slug}`} className="group flex flex-col gap-4">
-                  <div className="relative h-[128px] md:h-[183px] overflow-hidden bg-[#08330d] mb-4 flex items-end p-6">
-                    <span className="font-display text-[36px] leading-none uppercase text-[#7ae559]">{post.category}</span>
-                  </div>
+                  <span className="relative block aspect-[1200/630] overflow-hidden bg-[#08330d] mb-2">
+                    <Image
+                      src={blogCoverPath(post.slug)}
+                      alt={post.coverAlt}
+                      width={1200}
+                      height={630}
+                      sizes="(max-width: 1024px) 100vw, 33vw"
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  </span>
                   <span className="text-[14px] font-semibold tracking-[-0.5px] uppercase text-[#2f332f]">
                     {formatDate(post.datePublished)} · {post.category}
                   </span>
