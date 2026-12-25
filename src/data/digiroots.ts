@@ -253,10 +253,10 @@ export const SERVICES_RIBBON = [
     description:
       "HIGH-SPEED NEXT.JS & REACT PLATFORMS ENGINEERED FOR CONVERSION, ACCESSIBILITY, AND SCALE.",
     cta: "WEB & UI",
-    href: "#web-projects",
+    href: "/website-development-kolhapur",
     accent: "#7ae559",
     image:
-      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=85",
+      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80",
   },
   {
     id: "service-social",
@@ -265,10 +265,10 @@ export const SERVICES_RIBBON = [
     description:
       "SCROLL-STOPPING GRAPHIC DESIGN, REELS PRODUCTION, AND INSTAGRAM BRAND SYSTEMS THAT BUILD LOYALTY.",
     cta: "CREATIVES",
-    href: "#creatives",
+    href: "/social-media-marketing-kolhapur",
     accent: "#d5ebd3",
     image:
-      "https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=1200&q=85",
+      "https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=900&q=80",
   },
   {
     id: "service-growth",
@@ -277,10 +277,10 @@ export const SERVICES_RIBBON = [
     description:
       "FULL-FUNNEL PERFORMANCE CAMPAIGNS, SEO, AND VISUAL IDENTITIES THAT TURN ATTENTION INTO REVENUE.",
     cta: "GROWTH",
-    href: "#contact",
+    href: "/digital-marketing-agency-kolhapur",
     accent: "#7ae559",
     image:
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85",
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80",
   },
 ];
 

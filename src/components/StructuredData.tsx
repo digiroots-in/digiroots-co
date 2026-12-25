@@ -12,7 +12,8 @@ export function StructuredData({ children, breadcrumb }: {
     "@id": `${SITE_URL}/#business`,
     name: "Digiroots",
     url: SITE_URL,
-    image: `${SITE_URL}/og-image.png`,
+    image: `${SITE_URL}/opengraph-image`,
+    logo: `${SITE_URL}/icon.svg`,
     email: SITE_EMAIL,
     telephone: SITE_PHONE_TEL,
     sameAs: [INSTAGRAM_URL, GBP_URL],
@@ -80,6 +81,58 @@ export function FaqSchema({ faqs }: { faqs: { q: string; a: string }[] }) {
       "@type": "Question", name: f.q,
       acceptedAnswer: { "@type": "Answer", text: f.a },
     })),
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+}
+
+
+export function BreadcrumbSchema({ items }: { items: { name: string; url: string }[] }) {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((b, i) => ({
+      "@type": "ListItem", position: i + 1, name: b.name, item: b.url,
+    })),
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+}
+
+// Service schema for landing pages. No offers/priceRange/rating until pricing
+// and review facts are confirmed by the business.
+export function ServiceSchema({ name, description, path, areaServed }: {
+  name: string; description: string; path: string; areaServed: string;
+}) {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${SITE_URL}${path}#service`,
+    name,
+    description,
+    url: `${SITE_URL}${path}`,
+    serviceType: name,
+    provider: { "@id": `${SITE_URL}/#business` },
+    areaServed: { "@type": "City", name: areaServed },
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+}
+
+export function ArticleSchema({ title, description, path, datePublished, dateModified }: {
+  title: string; description: string; path: string; datePublished: string; dateModified: string;
+}) {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${SITE_URL}${path}#article`,
+    headline: title,
+    description,
+    url: `${SITE_URL}${path}`,
+    image: `${SITE_URL}/opengraph-image`,
+    datePublished,
+    dateModified,
+    inLanguage: "en-IN",
+    author: { "@id": `${SITE_URL}/#business` },
+    publisher: { "@id": `${SITE_URL}/#business` },
+    mainEntityOfPage: `${SITE_URL}${path}`,
   };
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
 }
