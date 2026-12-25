@@ -147,3 +147,14 @@ section[id], div[id="hire-us"] { scroll-margin-top: 88px; }
   .marquee-track { animation: none !important; }
   .marquee-fade { -webkit-mask-image: none; mask-image: none; }
 }
+
+/* Hero entrance: CSS-only so hero is never shipped invisible in SSR HTML.
+   Runs without JS/hydration and always ends visible (fill-mode both).
+   Reduced-motion block above collapses duration to ~0. */
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(36px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-rise {
+  animation: hero-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
