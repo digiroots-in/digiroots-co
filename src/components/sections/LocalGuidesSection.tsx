@@ -19,7 +19,7 @@ export function LocalGuidesSection() {
   const reduce = useReducedMotion();
   const posts = [...BLOG_POSTS].sort((a, b) => b.datePublished.localeCompare(a.datePublished)).slice(0, 3);
   return (
-    <section className="page-shell w-full bg-[#f2f7f2] pt-10 md:pt-12 pb-10 md:pb-12">
+    <section className="page-shell w-full bg-[#f2f7f2] pt-7 md:pt-9 pb-7 md:pb-9">
       <div className="page-container flex flex-col gap-8 md:gap-10">
         <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-8 lg:gap-12">
           <Reveal className="flex min-w-0 flex-col gap-3">

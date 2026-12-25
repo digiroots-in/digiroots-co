@@ -114,7 +114,7 @@ export function Logo3DCarousel({
     <div
       ref={containerRef}
       style={{ height: `${height}px` }}
-      className="relative w-full overflow-hidden select-none bg-transparent"
+      className="relative w-full overflow-hidden select-none bg-transparent [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       aria-label="Digiroots Client 3D Logo Carousel"
@@ -142,13 +142,17 @@ export function Logo3DCarousel({
                 height={item.isAvatar ? 112 : 88}
                 className={
                   item.isAvatar
-                    ? "h-[44px] w-[44px] rounded-full object-cover"
-                    : "max-h-[36px] w-auto max-w-[140px] object-contain"
+                    ? `h-[44px] w-[44px] rounded-full object-cover ${item.name === "HOTEL MAI MARATHI" ? "contrast-125 saturate-150 brightness-95" : ""}`
+                    : item.name === "LUCKY FURNISHING"
+                      ? "h-[34px] w-[34px] object-contain"
+                      : item.name === "AMBAAI INFRA" || item.name === "APS TRANSLINES"
+                        ? "max-h-[46px] w-auto max-w-[152px] object-contain"
+                        : "max-h-[38px] w-auto max-w-[144px] object-contain"
                 }
                 style={{ objectFit: item.isAvatar ? "cover" : "contain" }}
               />
             ) : (
-              <span className="font-display text-[26px] leading-none uppercase text-[#08330d] inline-flex items-baseline gap-1 whitespace-nowrap">
+              <span className="font-display text-[22px] leading-none uppercase text-[#08330d] inline-flex items-baseline gap-1 whitespace-nowrap">
                 {item.shortName}
                 <span className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[#7ae559]" />
               </span>

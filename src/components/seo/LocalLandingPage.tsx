@@ -104,10 +104,13 @@ export function LocalLandingPage({
                 [ {areaServed} ]
               </p>
               <ul className="relative flex flex-col gap-5 list-none m-0 p-0">
-                {services.map(([title]) => (
-                  <li key={title} className="flex items-baseline gap-3">
-                    <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 translate-y-[-2px] bg-[#7ae559]" />
-                    <span className="font-display text-[34px] leading-none uppercase">{title}</span>
+                {services.map(([title, text]) => (
+                  <li key={title} className="flex items-start gap-3">
+                    <span aria-hidden="true" className="mt-2 h-2.5 w-2.5 shrink-0 bg-[#7ae559]" />
+                    <span>
+                      <span className="block font-display text-[34px] leading-none uppercase">{title}</span>
+                      <span className="mt-1.5 block text-[14px] leading-[21px] text-[#d5ebd3] line-clamp-2">{text.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")}</span>
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -131,7 +134,7 @@ export function LocalLandingPage({
             reading, related services) filling the container instead of
             a centred prose column with a large empty right side. */}
         <section className="page-shell w-full pb-[56px]">
-          <div className="page-container grid lg:grid-cols-[minmax(0,780px)_320px] gap-10 xl:gap-12 justify-center items-start">
+          <div className="page-container grid lg:grid-cols-[minmax(0,1fr)_320px] gap-10 xl:gap-12 items-start">
             <div className="min-w-0 flex flex-col gap-12">
               {sections.map((section) => (
                 <article key={section.heading}>

@@ -36,7 +36,7 @@ export function HeroSection() {
 
           <h1
             {...rise("0.05s")}
-            className={`${riseClass}font-display text-[clamp(72px,18.5vw,330px)] leading-[0.85] tracking-[-0.01em] uppercase whitespace-nowrap text-black m-0`}
+            className={`${riseClass}font-display text-[clamp(64px,25vw,460px)] leading-[0.85] tracking-[-0.01em] uppercase whitespace-nowrap text-black m-0`}
           >
             DIGIROOTS
           </h1>

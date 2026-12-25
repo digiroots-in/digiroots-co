@@ -23,7 +23,7 @@ function HeartMark() {
 export function TestimonialsSection() {
   const reduce = useReducedMotion();
   return (
-    <section className="page-shell w-full bg-white pt-10 md:pt-12 pb-10 md:pb-12">
+    <section className="page-shell w-full bg-white pt-7 md:pt-9 pb-7 md:pb-9">
       <div className="page-container flex flex-col gap-6 md:gap-8">
         <Reveal>
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">

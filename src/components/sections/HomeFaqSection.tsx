@@ -24,7 +24,7 @@ export const HOME_FAQS: { q: string; a: string }[] = [
 
 export function HomeFaqSection() {
   return (
-    <section aria-label="Frequently asked questions" className="page-shell w-full bg-white pt-10 md:pt-12 pb-10 md:pb-12">
+    <section aria-label="Frequently asked questions" className="page-shell w-full bg-white pt-7 md:pt-9 pb-7 md:pb-9">
       <div className="page-container grid grid-cols-1 items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
         <div className="flex flex-col gap-5 lg:sticky lg:top-28">
           <Reveal className="flex flex-col gap-3">

@@ -16,7 +16,7 @@ export function Footer() {
     <footer
       id="contact"
       data-cursor-theme="dark"
-      className="page-shell relative overflow-hidden w-full bg-[#08330d] text-white pt-10 md:pt-12 pb-8"
+      className="page-shell relative overflow-hidden w-full bg-[#08330d] text-white pt-8 md:pt-10 pb-7"
     >
       <div className="page-container flex flex-col gap-10">
         {/*
@@ -25,7 +25,7 @@ export function Footer() {
           fruit never visually covers the wordmark or links, and it never
           takes pointer events. The HUD toggle stays clickable.
         */}
-        <div className="pointer-events-none [&_canvas]:z-0 [&_canvas]:opacity-[0.16] [&_canvas]:saturate-50 [&_button]:pointer-events-auto">
+        <div className="pointer-events-none [&_canvas]:z-0 [&_canvas]:!top-auto [&_canvas]:!bottom-0 [&_canvas]:!h-[180px] [&_canvas]:opacity-[0.10] [&_canvas]:saturate-50 [mask-image:linear-gradient(to_bottom,transparent,black_55%)] [&_button]:pointer-events-auto">
           <LazyFooterGame />
         </div>
 

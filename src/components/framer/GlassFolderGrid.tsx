@@ -47,7 +47,7 @@ function cellClass(index: number, total: number) {
 
 export function GlassFolderGrid() {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-6 gap-x-6 xl:gap-x-8 gap-y-8 md:gap-y-10">
+    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-6 gap-x-6 xl:gap-x-8 gap-y-6 md:gap-y-8 items-start">
       {WEB_PROJECTS.map((project, index) => (
         <div key={project.slug} className={cellClass(index, WEB_PROJECTS.length)}>
           <GlassFolder
@@ -73,10 +73,10 @@ export function GlassFolderGrid() {
               radius: 6,
               /* Sharper, less washed-out glass: blur 16 -> 6 and a much
                  lighter sage tint so the preview keeps its contrast. */
-              blur: 2,
-              tint: "rgba(213, 235, 211, 0.05)",
+              blur: 0,
+              tint: "rgba(213, 235, 211, 0.02)",
               cardRatio: 0.62,
-              spread: 0.6,
+              spread: 0.35,
             }}
             spring={{ stiffness: 260, damping: 28, stagger: 38 }}
             customColors

@@ -113,7 +113,7 @@ export function FeatureRibbonCards({ items }: FeatureRibbonCardsProps) {
                   className={`transition-all duration-400 overflow-hidden ${
                     isActive
                       ? "max-h-40 opacity-100 translate-y-0"
-                      : "max-h-24 md:max-h-0 md:opacity-0 md:translate-y-2"
+                      : "max-h-24 md:max-h-40 md:opacity-0 md:translate-y-2 md:invisible"
                   }`}
                 >
                   <p

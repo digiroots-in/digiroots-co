@@ -104,7 +104,7 @@ export default async function BlogDetailPage({
       <Navbar />
       <main id="main">
         <article className="page-shell w-full pt-[108px] md:pt-[116px] pb-[56px]">
-          <div className="page-container max-w-[1280px]">
+          <div className="page-container">
             <nav aria-label="Breadcrumb" className="text-[14px] font-semibold uppercase mb-5">
               <Link href="/" className="hover:underline">Home</Link>
               <span aria-hidden="true"> / </span>
@@ -136,12 +136,12 @@ export default async function BlogDetailPage({
                   height={630}
                   sizes="(max-width: 1024px) 100vw, 540px"
                   priority
-                  className="w-full h-auto aspect-[16/10] object-cover bg-[#08330d]"
+                  className="w-full h-auto aspect-[1200/630] object-contain bg-[#08330d]"
                 />
               </figure>
             </header>
             {/* Body: reading column + right rail filling the container. */}
-            <div className="grid lg:grid-cols-[minmax(0,780px)_320px] gap-10 xl:gap-12 justify-center items-start">
+            <div className="grid lg:grid-cols-[minmax(0,1fr)_320px] gap-10 xl:gap-12 items-start">
             <div className="min-w-0">
             {post.sections.map((section) => (
               <section key={section.heading} className="mb-10">

@@ -19,7 +19,7 @@ export function WhatsAppFloat() {
   useEffect(() => {
     const targets = Array.from(
       document.querySelectorAll<HTMLElement>(
-        "footer, #hire-us, #contact, [data-hide-whatsapp]",
+        "footer, #hire-us",
       ),
     );
     if (targets.length === 0) return;
@@ -49,7 +49,7 @@ export function WhatsAppFloat() {
       aria-label="Chat with Digiroots on WhatsApp"
       aria-hidden={hidden || undefined}
       tabIndex={hidden ? -1 : undefined}
-      className={`group fixed bottom-6 right-6 z-40 hidden lg:inline-flex items-center gap-0 rounded-full bg-[#25d366] text-white shadow-[0_10px_30px_rgba(8,51,13,0.35)] transition-[opacity,transform,box-shadow] duration-300 hover:shadow-[0_14px_38px_rgba(8,51,13,0.45)] ${
+      className={`group fixed bottom-5 right-5 z-40 hidden lg:inline-flex items-center gap-0 rounded-full bg-[#25d366] text-white shadow-[0_10px_30px_rgba(8,51,13,0.35)] transition-[opacity,transform,box-shadow] duration-300 hover:shadow-[0_14px_38px_rgba(8,51,13,0.45)] ${
         hidden
           ? "pointer-events-none translate-y-2 opacity-0"
           : "translate-y-0 opacity-100"
