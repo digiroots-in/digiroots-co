@@ -55,13 +55,12 @@ export function FaqAccordion({
                 </span>
                 <span
                   aria-hidden="true"
-                  className={`flex h-9 w-9 shrink-0 items-center justify-center border-2 text-black transition-all duration-300 group-hover:bg-[#7ae559] ${
-                    isOpen
-                      ? "rotate-45 border-[#08330d] bg-[#7ae559]"
-                      : "border-black"
-                  }`}
+                  className="flex h-9 w-9 shrink-0 items-center justify-center border-2 border-[#08330d] bg-[#e5efe5] text-[#08330d] transition-colors duration-300 group-hover:bg-[#7ae559]"
                 >
-                  <Plus className="h-4 w-4" strokeWidth={2.4} />
+                  <Plus
+                    className={`h-4 w-4 transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`}
+                    strokeWidth={2.4}
+                  />
                 </span>
               </button>
             </h3>

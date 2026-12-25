@@ -5,8 +5,8 @@ import { Reveal } from "@/components/framer/Reveal";
 
 export function WebProjectsSection() {
   return (
-    <section id="web-projects" className="page-shell w-full bg-white pt-12 md:pt-16 pb-10 md:pb-12">
-      <div className="page-container flex flex-col gap-8 md:gap-10">
+    <section id="web-projects" className="page-shell w-full bg-white pt-8 md:pt-10 pb-8 md:pb-10">
+      <div className="page-container flex flex-col gap-6 md:gap-8">
         <Reveal>
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
             <div className="flex min-w-0 flex-col gap-3">

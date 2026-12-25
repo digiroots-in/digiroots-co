@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { motion, AnimatePresence, useScroll, useSpring } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
 import { Menu, X, ArrowUpRight, ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { DigirootsLogo } from "./DigirootsLogo";
@@ -31,12 +31,6 @@ export function Navbar() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 28,
-    restDelta: 0.001,
-  });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -199,13 +193,6 @@ export function Navbar() {
         )}
       </AnimatePresence>
 
-      {/* Scroll Progress Bar */}
-      <motion.div
-        style={{ scaleX: progress }}
-        className={`absolute bottom-0 left-0 right-0 h-[2px] bg-[#7ae559] origin-left transition-opacity duration-500 ${
-          scrolled ? "opacity-100" : "opacity-0"
-        }`}
-      />
     </header>
   );
 }

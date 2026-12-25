@@ -14,20 +14,20 @@ export default function ServicePage() {
       <Navbar />
 
       <main>
-        <section className="page-shell w-full pt-[124px] md:pt-[140px] pb-[72px] flex flex-col gap-12">
+        <section className="page-shell w-full pt-[112px] md:pt-[124px] pb-[56px] flex flex-col gap-10">
           {/* Hero spans the container: heading left, supporting copy and
               CTAs right, so neither side is a blank band. */}
-          <div className="page-container grid lg:grid-cols-[minmax(0,1fr)_360px] gap-8 lg:gap-16 lg:items-end">
+          <div className="page-container grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] gap-8 lg:gap-12 lg:items-center">
             <div className="flex flex-col gap-4">
               <p className="text-[14px] font-semibold leading-[23.8px] tracking-[-0.5px] uppercase text-[#08330d]">
                 [ SERVICES ]
               </p>
-              <h1 className="font-display text-[clamp(72px,13.5vw,210px)] leading-[0.95] tracking-[-2px] uppercase text-black m-0">
+              <h1 className="font-display text-[clamp(72px,11vw,190px)] leading-[0.95] tracking-[-2px] uppercase text-black m-0">
                 OUR SERVICES
               </h1>
             </div>
-            <div className="flex flex-col gap-6">
-              <p className="text-[18px] leading-[30px]">
+            <div className="flex flex-col gap-6 bg-[#f2f7f2] border-l-4 border-[#7ae559] p-7 md:p-8">
+              <p className="text-[18px] leading-[30px] m-0">
                 Digiroots services in Kolhapur &amp; Pune: website development, social media management &amp; reels, graphic design, branding, Meta Ads and AI solutions.
               </p>
               <div className="flex flex-wrap gap-4">

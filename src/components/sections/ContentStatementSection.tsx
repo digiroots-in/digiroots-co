@@ -4,7 +4,7 @@ import { TextRevealOnScroll } from "@/components/framer/TextRevealOnScroll";
 
 export function ContentStatementSection() {
   return (
-    <section id="about" className="page-shell w-full bg-white py-10 md:py-12">
+    <section id="about" className="page-shell w-full bg-white py-8 md:py-10">
       <div className="page-container">
         <TextRevealOnScroll
           text="[ WE BLEND CREATIVITY, STRATEGY AND TECHNOLOGY TO HELP BRANDS GROW ONLINE ]"

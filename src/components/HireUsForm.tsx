@@ -59,9 +59,9 @@ export function HireUsForm() {
   return (
     <section
       id="hire-us"
-      className="page-shell w-full bg-white pt-12 md:pt-16 pb-14 md:pb-16"
+      className="page-shell w-full bg-white pt-10 md:pt-12 pb-10 md:pb-12"
     >
-      <div className="page-container flex flex-col gap-8 md:gap-10">
+      <div className="page-container flex flex-col gap-6 md:gap-8">
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
           <div className="flex min-w-0 flex-col gap-3">
             <p className="m-0 text-[13px] md:text-[14px] font-semibold leading-[22px] md:leading-[23.8px] tracking-[-0.5px] uppercase text-[#08330d]">

@@ -18,7 +18,7 @@ const MAGICEYE_FALLBACK =
   encodeURIComponent(
     `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520">` +
       `<rect width="800" height="520" fill="#08330d"/>` +
-      `<circle cx="660" cy="96" r="150" fill="#7ae559" opacity="0.28"/>` +
+      `<rect x="48" y="48" width="704" height="424" fill="none" stroke="#7ae559" stroke-width="3" opacity="0.55"/><circle cx="660" cy="96" r="150" fill="#7ae559" opacity="0.22"/>` +
       `<circle cx="120" cy="440" r="110" fill="#d5ebd3" opacity="0.18"/>` +
       `<circle cx="400" cy="196" r="54" fill="none" stroke="#7ae559" stroke-width="10"/>` +
       `<circle cx="400" cy="196" r="16" fill="#7ae559"/>` +
@@ -37,7 +37,7 @@ function projectImage(slug: string, image: string) {
  * card stranded against an empty column.
  */
 function cellClass(index: number, total: number) {
-  const base = "relative h-[300px] sm:h-[330px] md:h-[350px]";
+  const base = "relative h-[300px] sm:h-[330px] md:h-[350px] overflow-hidden";
   if (total !== 5) return base;
   if (index === 4)
     return `${base} sm:col-span-2 sm:mx-auto sm:w-full sm:max-w-[520px] xl:col-span-2 xl:col-start-4 xl:mx-0 xl:max-w-none`;
@@ -69,16 +69,16 @@ export function GlassFolderGrid() {
               },
             ]}
             folder={{
-              scale: 0.97,
+              scale: 0.99,
               radius: 6,
               /* Sharper, less washed-out glass: blur 16 -> 6 and a much
                  lighter sage tint so the preview keeps its contrast. */
-              blur: 6,
-              tint: "rgba(213, 235, 211, 0.12)",
+              blur: 2,
+              tint: "rgba(213, 235, 211, 0.05)",
               cardRatio: 0.62,
-              spread: 1,
+              spread: 0.6,
             }}
-            spring={{ stiffness: 320, damping: 24, stagger: 38 }}
+            spring={{ stiffness: 260, damping: 28, stagger: 38 }}
             customColors
             colors={{
               text: "#08330d",

@@ -103,8 +103,8 @@ export default async function BlogDetailPage({
     <div id="top" className="min-h-screen bg-white text-black">
       <Navbar />
       <main id="main">
-        <article className="page-shell w-full pt-[116px] md:pt-[124px] pb-[72px]">
-          <div className="page-container">
+        <article className="page-shell w-full pt-[108px] md:pt-[116px] pb-[56px]">
+          <div className="page-container max-w-[1280px]">
             <nav aria-label="Breadcrumb" className="text-[14px] font-semibold uppercase mb-5">
               <Link href="/" className="hover:underline">Home</Link>
               <span aria-hidden="true"> / </span>
@@ -116,12 +116,12 @@ export default async function BlogDetailPage({
                 fold on desktop and the row spans the full container edge
                 (same 30px gutter as the nav) instead of a centred prose
                 column with empty space on both sides. */}
-            <header className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,540px)] gap-8 lg:gap-14 lg:items-center mb-12 lg:mb-16">
+            <header className="grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] gap-8 lg:gap-12 lg:items-center mb-10 lg:mb-12">
               <div>
                 <p className="text-[14px] font-semibold leading-[23.8px] tracking-[-0.5px] uppercase text-[#08330d] mb-4">
                   [ {post.category} ]
                 </p>
-                <h1 className="font-display text-[48px] md:text-[68px] xl:text-[76px] leading-[0.98] tracking-[-1px] uppercase mb-5">{post.title}</h1>
+                <h1 className="font-display text-[44px] md:text-[60px] xl:text-[68px] leading-[0.98] tracking-[-1px] uppercase mb-5">{post.title}</h1>
                 <p className="text-[15px] font-semibold uppercase text-[#2f332f] mb-6">
                   By Digiroots · {formatDate(post.datePublished)}
                   {post.dateModified !== post.datePublished && <> · Updated {formatDate(post.dateModified)}</>}
@@ -136,12 +136,12 @@ export default async function BlogDetailPage({
                   height={630}
                   sizes="(max-width: 1024px) 100vw, 540px"
                   priority
-                  className="w-full h-auto aspect-[1200/630] object-cover bg-[#08330d]"
+                  className="w-full h-auto aspect-[16/10] object-cover bg-[#08330d]"
                 />
               </figure>
             </header>
             {/* Body: reading column + right rail filling the container. */}
-            <div className="grid lg:grid-cols-[minmax(0,860px)_300px] gap-12 xl:gap-16 justify-between items-start">
+            <div className="grid lg:grid-cols-[minmax(0,780px)_320px] gap-10 xl:gap-12 justify-center items-start">
             <div className="min-w-0">
             {post.sections.map((section) => (
               <section key={section.heading} className="mb-10">
@@ -205,7 +205,7 @@ export default async function BlogDetailPage({
             </section>
 
             </div>
-            <aside className="flex flex-col gap-6 lg:sticky lg:top-[116px]">
+            <aside data-hide-whatsapp className="flex flex-col gap-6 lg:sticky lg:top-[100px]">
               <section className="bg-[#08330d] text-white p-7">
                 <p className="text-[14px] font-semibold leading-[23.8px] tracking-[-0.5px] uppercase text-[#7ae559] mb-3">
                   [ Talk to us ]

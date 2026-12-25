@@ -35,7 +35,7 @@ import type { CreativeSlide } from "@/data/digiroots";
  *    becomes a manually scrollable strip (bend still applied).
  */
 const CARD_W = 280;
-const GAP = 48;
+const GAP = 32;
 const PITCH = CARD_W + GAP;
 const SPEED = 55; // px per second
 const ASSUMED_HALF = 960; // SSR bend reference (desktop stage half)
@@ -48,14 +48,14 @@ function bendStyle(dx: number, half: number) {
   // shader flatZone was 48%, which reads flat on wide screens.
   const t = Math.min(
     1,
-    Math.max(0, (Math.abs(dx) - half * 0.12) / (half * 0.88)),
+    Math.max(0, (Math.abs(dx) - half * 0.25) / (half * 0.75)),
   );
-  const stretch = 1 + 0.28 * Math.pow(t, 1.7); // moderated flare (max 1.28)
-  const compress = 1 - 0.1 * Math.pow(t, 1.6); // mild magnify, per-card
-  const rotateY = dir * 22 * Math.pow(t, 1.1);
-  const depth = -60 * t * t;
-  const blur = 2 * t * t;
-  const brightness = 1 - 0.05 * t;
+  const stretch = 1 + 0.15 * Math.pow(t, 1.7); // gentle flare (max 1.15)
+  const compress = 1 - 0.04 * Math.pow(t, 1.6); // mild magnify, per-card
+  const rotateY = dir * 13 * Math.pow(t, 1.1);
+  const depth = -28 * t * t;
+  const blur = 1 * t * t;
+  const brightness = 1 - 0.02 * t;
   return {
     t,
     transform:
@@ -81,7 +81,7 @@ function SlideList({
   return (
     <ul
       aria-hidden={duplicate || undefined}
-      className={`flex shrink-0 items-center gap-[48px] pr-[48px] list-none m-0 p-0 ${
+      className={`flex shrink-0 items-center gap-[32px] pr-[32px] list-none m-0 p-0 ${
         duplicate ? "marquee-duplicate" : ""
       }`}
     >
@@ -107,14 +107,15 @@ function SlideList({
                 } as React.CSSProperties
               }
             >
-              <span className="splay-card-face relative block h-[360px] w-[280px] overflow-hidden rounded-[6px] bg-[#e5efe5]">
+              <span className="splay-card-face relative block h-[360px] w-[280px] overflow-hidden rounded-[6px] bg-[#dfe9df]">
                 <Image
                   src={slide.image}
                   alt={`${slide.client} — ${slide.title.toLowerCase()}`}
                   width={560}
                   height={720}
                   sizes="280px"
-                  loading="lazy"
+                  loading={setIndex === 1 && i < 6 ? "eager" : "lazy"}
+                  fetchPriority={setIndex === 1 && i < 3 ? "high" : undefined}
                   className="h-full w-full object-cover"
                 />
               </span>
@@ -231,7 +232,7 @@ export function HeroMarquee({ slides }: { slides: CreativeSlide[] }) {
   return (
     <div
       ref={stageRef}
-      className="splay-stage relative w-full overflow-hidden bg-[#f2f7f2] h-[480px] md:h-[500px] xl:h-[520px]"
+      className="splay-stage relative w-full overflow-hidden bg-[#f2f7f2] h-[432px] md:h-[448px] xl:h-[464px]"
       role="region"
       aria-label="Client creatives carousel"
     >

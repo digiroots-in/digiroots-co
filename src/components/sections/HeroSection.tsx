@@ -26,17 +26,17 @@ export function HeroSection() {
   return (
     <section
       id="creatives"
-      className="w-full pt-[112px] md:pt-[124px] xl:pt-[128px] pb-[24px] md:pb-[32px] flex flex-col gap-[16px] md:gap-[20px]"
+      className="w-full pt-[104px] md:pt-[112px] pb-[16px] md:pb-[20px] flex flex-col gap-[10px] md:gap-[12px]"
     >
       <div className="page-shell">
-        <div className="page-container flex flex-col items-center text-center gap-2 md:gap-3">
+        <div className="page-container flex flex-col items-center text-center gap-1 md:gap-1.5">
           <p {...rise("0s")} className={`${riseClass}eyebrow`}>
             [ DIGITAL MARKETING AGENCY IN KOLHAPUR &amp; PUNE ]
           </p>
 
           <h1
             {...rise("0.05s")}
-            className={`${riseClass}font-display text-[clamp(64px,13.5vw,230px)] leading-[0.9] tracking-[-0.01em] uppercase whitespace-nowrap text-black m-0`}
+            className={`${riseClass}font-display text-[clamp(72px,18.5vw,330px)] leading-[0.85] tracking-[-0.01em] uppercase whitespace-nowrap text-black m-0`}
           >
             DIGIROOTS
           </h1>

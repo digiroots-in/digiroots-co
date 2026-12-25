@@ -16,16 +16,16 @@ export function Footer() {
     <footer
       id="contact"
       data-cursor-theme="dark"
-      className="page-shell relative overflow-hidden w-full bg-[#08330d] text-white pt-12 md:pt-14 pb-10"
+      className="page-shell relative overflow-hidden w-full bg-[#08330d] text-white pt-10 md:pt-12 pb-8"
     >
-      <div className="page-container flex flex-col gap-12">
+      <div className="page-container flex flex-col gap-10">
         {/*
           Fruit Ninja stays, but as a dimmed background layer: the canvas
           is forced behind the content (z-0 vs z-20 below), softened so
           fruit never visually covers the wordmark or links, and it never
           takes pointer events. The HUD toggle stays clickable.
         */}
-        <div className="pointer-events-none [&_canvas]:z-0 [&_canvas]:opacity-45 [&_button]:pointer-events-auto">
+        <div className="pointer-events-none [&_canvas]:z-0 [&_canvas]:opacity-[0.16] [&_canvas]:saturate-50 [&_button]:pointer-events-auto">
           <LazyFooterGame />
         </div>
 

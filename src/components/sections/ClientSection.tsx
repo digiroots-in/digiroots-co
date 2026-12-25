@@ -13,7 +13,7 @@ export function ClientSection() {
   );
 
   return (
-    <section id="clients" className="w-full bg-white py-10 md:py-12">
+    <section id="clients" className="w-full bg-white py-8 md:py-10">
       <div className="page-shell">
         <Reveal className="page-container mb-5">
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
@@ -27,7 +27,7 @@ export function ClientSection() {
         </Reveal>
       </div>
 
-      <Logo3DCarousel items={CLIENT_WORKS} speed={44} maxBlur={1.2} height={112} />
+      <Logo3DCarousel items={CLIENT_WORKS} speed={40} maxBlur={0.6} height={96} />
 
       <div className="page-shell">
         <div className="page-container mt-5 flex flex-wrap gap-2">

@@ -81,12 +81,12 @@ export function LocalLandingPage({
       <main id="main">
         {/* Hero spans the container: heading/intro/CTAs left, branded
             service panel right — no empty right quarter. */}
-        <section className="page-shell w-full pt-[124px] md:pt-[140px] pb-[56px]">
-          <div className="page-container grid lg:grid-cols-[minmax(0,1fr)_380px] gap-10 lg:gap-16 lg:items-stretch">
+        <section className="page-shell w-full pt-[112px] md:pt-[124px] pb-[44px]">
+          <div className="page-container grid lg:grid-cols-[minmax(0,1fr)_420px] gap-8 lg:gap-12 lg:items-stretch">
             <div>
               <p className="text-[14px] font-semibold leading-[23.8px] tracking-[-0.5px] uppercase text-[#08330d] mb-4">{eyebrow}</p>
-              <h1 className="font-display text-[56px] md:text-[84px] xl:text-[92px] leading-[0.95] tracking-[-1px] uppercase">{h1}</h1>
-              <p className="text-[18px] md:text-[20px] leading-[32px] max-w-[820px] mt-7">{renderInline(intro)}</p>
+              <h1 className="font-display text-[52px] md:text-[76px] xl:text-[88px] leading-[0.95] tracking-[-1px] uppercase">{h1}</h1>
+              <p className="text-[18px] md:text-[20px] leading-[32px] max-w-[760px] mt-6">{renderInline(intro)}</p>
               <div className="flex flex-wrap gap-4 mt-9">
                 <Link href="/contact" className="bg-black text-white px-7 h-[48px] inline-flex items-center font-semibold uppercase text-[15px] hover:bg-[#08330d]">Start a project ↗</Link>
                 <Link href="/pricing" className="border-2 border-black px-7 h-[48px] inline-flex items-center font-semibold uppercase text-[15px] hover:bg-[#7ae559]">See pricing</Link>
@@ -117,7 +117,7 @@ export function LocalLandingPage({
             </aside>
           </div>
         </section>
-        <section className="page-shell w-full pb-[56px]">
+        <section className="page-shell w-full pb-[44px]">
           <div className="page-container grid md:grid-cols-3 gap-6">
             {services.map(([title, text]) => (
               <article key={title} className="flex h-full flex-col bg-[#f3f7f6] p-8">
@@ -130,9 +130,9 @@ export function LocalLandingPage({
         {/* Body: reading column + sticky right rail (CTA, related
             reading, related services) filling the container instead of
             a centred prose column with a large empty right side. */}
-        <section className="page-shell w-full pb-[72px]">
-          <div className="page-container grid lg:grid-cols-[minmax(0,860px)_300px] gap-12 xl:gap-16 justify-between items-start">
-            <div className="min-w-0 flex flex-col gap-14">
+        <section className="page-shell w-full pb-[56px]">
+          <div className="page-container grid lg:grid-cols-[minmax(0,780px)_320px] gap-10 xl:gap-12 justify-center items-start">
+            <div className="min-w-0 flex flex-col gap-12">
               {sections.map((section) => (
                 <article key={section.heading}>
                   <h2 className="font-display text-[40px] md:text-[48px] leading-[1] uppercase mb-5">{section.heading}</h2>
@@ -180,7 +180,7 @@ export function LocalLandingPage({
                 <FaqAccordion faqs={faqs.map(([q, a]) => ({ q, a: renderInline(a) }))} />
               </div>
             </div>
-            <aside className="flex flex-col gap-6 lg:sticky lg:top-[116px]">
+            <aside data-hide-whatsapp className="flex flex-col gap-6 lg:sticky lg:top-[100px]">
               <section className="bg-[#08330d] text-white p-7">
                 <p className="text-[14px] font-semibold leading-[23.8px] tracking-[-0.5px] uppercase text-[#7ae559] mb-3">
                   [ Talk to us ]

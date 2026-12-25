@@ -19,8 +19,8 @@ export function LocalGuidesSection() {
   const reduce = useReducedMotion();
   const posts = [...BLOG_POSTS].sort((a, b) => b.datePublished.localeCompare(a.datePublished)).slice(0, 3);
   return (
-    <section className="page-shell w-full bg-[#f2f7f2] pt-12 md:pt-16 pb-14 md:pb-16">
-      <div className="page-container flex flex-col gap-10 md:gap-12">
+    <section className="page-shell w-full bg-[#f2f7f2] pt-10 md:pt-12 pb-10 md:pb-12">
+      <div className="page-container flex flex-col gap-8 md:gap-10">
         <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-8 lg:gap-12">
           <Reveal className="flex min-w-0 flex-col gap-3">
             <p className="m-0 text-[13px] md:text-[14px] font-semibold leading-[22px] md:leading-[23.8px] tracking-[-0.5px] uppercase text-[#08330d]">
@@ -56,7 +56,7 @@ export function LocalGuidesSection() {
               key={post.slug}
               initial={false}
               whileHover={reduce ? undefined : { y: -6 }}
-              className="bg-white hover:shadow-[0_24px_44px_-24px_rgba(8,51,13,0.4)] transition-shadow duration-300"
+              className="h-full bg-white hover:shadow-[0_24px_44px_-24px_rgba(8,51,13,0.4)] transition-shadow duration-300"
             >
               <Link href={`/blog/${post.slug}`} className="group flex flex-col h-full">
                 <span className="relative block aspect-[1200/630] overflow-hidden bg-[#08330d]">
@@ -71,11 +71,11 @@ export function LocalGuidesSection() {
                   />
                 </span>
                 <span className="flex flex-col gap-3 p-6 grow">
-                  <span className="text-[12px] font-bold uppercase tracking-[0.04em] text-[#08330d]">{post.category}</span>
-                  <span className="font-display text-[30px] leading-[1.05] uppercase text-black group-hover:underline decoration-[#7ae559] decoration-4 underline-offset-4">
+                  <span className="block min-h-[18px] text-[12px] font-bold uppercase tracking-[0.04em] text-[#08330d]">{post.category}</span>
+                  <span className="font-display text-[30px] leading-[1.05] uppercase text-black min-h-[95px] line-clamp-3 group-hover:underline decoration-[#7ae559] decoration-4 underline-offset-4">
                     {post.title}
                   </span>
-                  <span className="text-[15px] leading-[25px] text-[#2f332f]">{post.description}</span>
+                  <span className="text-[15px] leading-[25px] text-[#2f332f] min-h-[75px] line-clamp-3">{post.description}</span>
                   <span className="mt-auto pt-2 text-[14px] font-semibold uppercase tracking-[-0.3px] text-[#08330d]">READ THE GUIDE →</span>
                 </span>
               </Link>

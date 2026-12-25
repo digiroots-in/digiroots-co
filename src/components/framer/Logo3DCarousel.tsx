@@ -45,7 +45,7 @@ export function Logo3DCarousel({
     let offset = 0;
     let lastTime = performance.now();
 
-    const slotWidth = 220;
+    const slotWidth = 176;
     const cycleWidth = items.length * slotWidth;
 
     const tick = (now: number) => {
@@ -59,8 +59,8 @@ export function Logo3DCarousel({
       const w = container.clientWidth || window.innerWidth;
       const center = w / 2;
 
-      const minScale = 0.88;
-      const maxScale = 1.12;
+      const minScale = 0.94;
+      const maxScale = 1.06;
       const avgScale = (minScale + maxScale) / 2;
       const scaleConstant = (maxScale - minScale) / 2;
       const piDivCenter = Math.PI / Math.max(1, center);
@@ -96,7 +96,7 @@ export function Logo3DCarousel({
         const drawX = center + warpedX - slotWidth / 2;
         const normalizedDist = Math.min(1, Math.abs(distFromCenter) / Math.max(1, center));
         const blurAmt = normalizedDist > 0.68 ? ((normalizedDist - 0.68) / 0.32) * maxBlur : 0;
-        const alpha = Math.max(0.5, 1 - normalizedDist * 0.48);
+        const alpha = Math.max(0.82, 1 - normalizedDist * 0.18);
 
         el.style.transform = `translate3d(${drawX.toFixed(1)}px, 0, 0) scale(${finalScale.toFixed(3)})`;
         el.style.opacity = alpha.toFixed(3);
@@ -128,12 +128,12 @@ export function Logo3DCarousel({
           href={item.instagramUrl}
           target="_blank"
           rel="noopener noreferrer"
-          style={{ width: "220px", height: `${height}px` }}
+          style={{ width: "176px", height: `${height}px` }}
           className="absolute top-0 left-0 flex flex-col items-center justify-center gap-1.5 px-3 will-change-transform"
         >
           {/* One fixed-height logo box for every brand, so avatars, wide
               wordmarks and text fallbacks share an optical size. */}
-          <span className="flex h-[56px] w-full items-center justify-center">
+          <span className="flex h-[48px] w-full items-center justify-center">
             {item.logoSrc ? (
               <Image
                 src={item.logoSrc}
@@ -142,8 +142,8 @@ export function Logo3DCarousel({
                 height={item.isAvatar ? 112 : 88}
                 className={
                   item.isAvatar
-                    ? "h-[52px] w-[52px] rounded-full object-cover"
-                    : "max-h-[42px] w-auto max-w-[168px] object-contain"
+                    ? "h-[44px] w-[44px] rounded-full object-cover"
+                    : "max-h-[36px] w-auto max-w-[140px] object-contain"
                 }
                 style={{ objectFit: item.isAvatar ? "cover" : "contain" }}
               />

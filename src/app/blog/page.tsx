@@ -20,15 +20,15 @@ export default function BlogPage() {
     <div id="top" className="min-h-screen bg-white text-black">
       <Navbar />
       <main id="main">
-        <section className="page-shell w-full pt-[124px] md:pt-[140px] pb-[72px] flex flex-col gap-12">
+        <section className="page-shell w-full pt-[112px] md:pt-[124px] pb-[56px] flex flex-col gap-10">
           {/* Hero spans the container: heading/intro left, start-here
               rail right, so the right side is not empty. */}
-          <div className="page-container grid lg:grid-cols-[minmax(0,1fr)_340px] gap-10 lg:gap-16 lg:items-end">
+          <div className="page-container grid lg:grid-cols-[minmax(0,1fr)_360px] gap-8 lg:gap-12 lg:items-center">
             <div className="flex flex-col gap-4">
               <p className="text-[14px] font-semibold leading-[23.8px] tracking-[-0.5px] uppercase text-[#08330d]">
                 [ Latest articles ]
               </p>
-              <h1 className="font-display text-[64px] md:text-[110px] xl:text-[140px] leading-[0.95] tracking-[-2px] uppercase text-black m-0">
+              <h1 className="font-display text-[56px] md:text-[84px] xl:text-[104px] leading-[0.95] max-w-[900px] tracking-[-2px] uppercase text-black m-0">
                 Guides for local businesses
               </h1>
               <p className="text-[18px] leading-[30px] max-w-[760px]">
@@ -63,13 +63,13 @@ export default function BlogPage() {
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                   </span>
-                  <span className="text-[14px] font-semibold tracking-[-0.5px] uppercase text-[#2f332f]">
+                  <span className="block min-h-[44px] text-[14px] font-semibold leading-[22px] tracking-[-0.5px] uppercase text-[#2f332f]">
                     {formatDate(post.datePublished)} · {post.category}
                   </span>
-                  <h2 className="font-display text-[40px] md:text-[34px] leading-[1.1] tracking-[-0.5px] uppercase text-black m-0 lg:min-h-[112px] group-hover:underline decoration-[#7ae559] decoration-4 underline-offset-4">
+                  <h2 className="font-display text-[36px] md:text-[32px] leading-[1.05] tracking-[-0.5px] uppercase text-black m-0 min-h-[101px] line-clamp-3 group-hover:underline decoration-[#7ae559] decoration-4 underline-offset-4">
                     {post.title}
                   </h2>
-                  <p className="text-[16px] font-normal leading-[27.2px] tracking-[-0.5px] text-[#2f332f]">
+                  <p className="text-[16px] font-normal leading-[27.2px] tracking-[-0.5px] text-[#2f332f] min-h-[82px] line-clamp-3">
                     {post.description}
                   </p>
                   <span className="mt-auto pt-2 font-semibold uppercase text-[14px] underline decoration-[#7ae559] decoration-4 underline-offset-4">Read the guide</span>

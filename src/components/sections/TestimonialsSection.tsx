@@ -23,10 +23,11 @@ function HeartMark() {
 export function TestimonialsSection() {
   const reduce = useReducedMotion();
   return (
-    <section className="page-shell w-full bg-white pt-12 md:pt-16 pb-12 md:pb-14">
-      <div className="page-container flex flex-col gap-8 md:gap-10">
+    <section className="page-shell w-full bg-white pt-10 md:pt-12 pb-10 md:pb-12">
+      <div className="page-container flex flex-col gap-6 md:gap-8">
         <Reveal>
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
+            <div className="flex min-w-0 flex-col gap-3">
             <p className="m-0 inline-flex items-center gap-2 text-[13px] md:text-[14px] font-semibold leading-[22px] md:leading-[23.8px] tracking-[-0.5px] uppercase text-[#08330d]">
               <HeartMark />
               [ LOVED BY ]
@@ -34,6 +35,10 @@ export function TestimonialsSection() {
             <h2 className="m-0 font-display text-[40px] md:text-[48px] xl:text-[92px] leading-[1] tracking-[normal] md:tracking-[-1px] xl:tracking-[-2px] uppercase text-black">
               50K+ CREATORS &amp; BRANDS
             </h2>
+            </div>
+            <span className="hidden shrink-0 pt-1 text-right text-[13px] font-semibold leading-[22px] tracking-[-0.4px] uppercase text-[#2f332f] md:inline">
+              [ REAL WORDS FROM REAL CLIENTS ]
+            </span>
           </div>
         </Reveal>
 
