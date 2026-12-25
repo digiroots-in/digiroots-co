@@ -9,7 +9,8 @@ export const SITE_PHONE_TEL = "+917028469067";
 export const WHATSAPP_URL = "https://wa.me/917028469067";
 export const INSTAGRAM_URL = "https://www.instagram.com/digiroots.co/";
 export const GBP_URL = "https://share.google/DhVs9N3ayMMfvgvhK";
-export const OG_IMAGE = "/og-image.png";
+// Generated 1200x630 PNG via src/app/opengraph-image.tsx (next/og).
+export const OG_IMAGE = "/opengraph-image";
 
 export function pageMetadata(opts: {
   title: string;

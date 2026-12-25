@@ -1,8 +1,14 @@
 import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { FaqSchema } from "@/components/StructuredData";
-import { SITE_PHONE_TEL, WHATSAPP_URL, GBP_URL } from "@/lib/seo";
+import { BreadcrumbSchema, FaqSchema, ServiceSchema } from "@/components/StructuredData";
+import { SITE_PHONE_TEL, SITE_URL, WHATSAPP_URL, GBP_URL } from "@/lib/seo";
+
+export interface LandingSection {
+  heading: string;
+  paragraphs: string[];
+  list?: string[];
+}
 
 export interface LandingProps {
   eyebrow: string;
@@ -11,9 +17,21 @@ export interface LandingProps {
   services: [string, string][];
   faqs: [string, string][];
   related: [string, string][];
+  /** Path of this page, e.g. "/digital-marketing-agency-kolhapur" (enables Service + Breadcrumb schema). */
+  path?: string;
+  serviceName?: string;
+  areaServed?: string;
+  sections?: LandingSection[];
+  process?: [string, string][];
+  industries?: string[];
+  relatedReading?: [string, string][];
 }
 
-export function LocalLandingPage({ eyebrow, h1, intro, services, faqs, related }: LandingProps) {
+export function LocalLandingPage({
+  eyebrow, h1, intro, services, faqs, related,
+  path, serviceName, areaServed = "Kolhapur",
+  sections = [], process = [], industries = [], relatedReading = [],
+}: LandingProps) {
   return (
     <div id="top" className="min-h-screen bg-white text-black">
       <Navbar />
@@ -42,6 +60,58 @@ export function LocalLandingPage({ eyebrow, h1, intro, services, faqs, related }
             ))}
           </div>
         </section>
+        {sections.length > 0 && (
+          <section className="w-full px-[20px] md:px-[30px] pb-[72px]">
+            <div className="max-w-[860px] mx-auto flex flex-col gap-12">
+              {sections.map((section) => (
+                <article key={section.heading}>
+                  <h2 className="font-display text-[40px] md:text-[48px] leading-[1] uppercase mb-5">{section.heading}</h2>
+                  {section.paragraphs.map((paragraph) => (
+                    <p key={paragraph.slice(0, 48)} className="text-[17px] leading-[29px] text-[#2f2e31] mb-4">{paragraph}</p>
+                  ))}
+                  {section.list && (
+                    <ul className="mt-2 flex flex-col gap-2">
+                      {section.list.map((item) => (
+                        <li key={item} className="text-[16px] leading-[26px] text-[#2f2e31] pl-6 relative">
+                          <span aria-hidden="true" className="absolute left-0 top-[10px] w-2.5 h-2.5 bg-[#7ae559]" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+        {process.length > 0 && (
+          <section className="w-full px-[20px] md:px-[30px] pb-[72px]">
+            <div className="max-w-[1296px] mx-auto">
+              <h2 className="font-display text-[44px] uppercase mb-8">How we work</h2>
+              <ol className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {process.map(([title, text], i) => (
+                  <li key={title} className="border-t-4 border-[#7ae559] bg-[#f3f7f6] p-8">
+                    <span className="text-[13px] font-bold tracking-wide uppercase text-[#08330d]">Step {i + 1}</span>
+                    <h3 className="font-display text-[28px] leading-none uppercase mt-2 mb-3">{title}</h3>
+                    <p className="text-[16px] leading-[26px]">{text}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
+        )}
+        {industries.length > 0 && (
+          <section className="w-full px-[20px] md:px-[30px] pb-[72px]">
+            <div className="max-w-[860px] mx-auto">
+              <h2 className="font-display text-[44px] uppercase mb-6">Who this is for in {areaServed}</h2>
+              <ul className="flex flex-wrap gap-3">
+                {industries.map((industry) => (
+                  <li key={industry} className="border-2 border-black px-4 py-2 font-semibold uppercase text-[14px]">{industry}</li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
         <section className="w-full px-[20px] md:px-[30px] pb-[96px]">
           <div className="max-w-[860px] mx-auto">
             <h2 className="font-display text-[44px] uppercase mb-8">Frequently asked questions</h2>
@@ -51,6 +121,18 @@ export function LocalLandingPage({ eyebrow, h1, intro, services, faqs, related }
                 <p className="text-[16px] leading-[27px] text-[#2f2e31]">{a}</p>
               </div>
             ))}
+            {relatedReading.length > 0 && (
+              <div className="mt-10">
+                <h2 className="font-display text-[32px] uppercase mb-4">Related reading</h2>
+                <ul className="flex flex-col gap-2">
+                  {relatedReading.map(([label, href]) => (
+                    <li key={href}>
+                      <Link href={href} className="font-semibold text-[16px] underline decoration-[#7ae559] decoration-4 underline-offset-4">{label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             <nav aria-label="Related services" className="mt-10 flex flex-wrap gap-x-6 gap-y-2">
               {related.map(([label, href]) => (
                 <Link key={href} href={href} className="font-semibold uppercase text-[14px] underline decoration-[#7ae559] decoration-4 underline-offset-4">{label}</Link>
@@ -61,6 +143,15 @@ export function LocalLandingPage({ eyebrow, h1, intro, services, faqs, related }
       </main>
       <Footer />
       <FaqSchema faqs={faqs.map(([q, a]) => ({ q, a }))} />
+      {path && serviceName && (
+        <>
+          <ServiceSchema name={serviceName} description={intro} path={path} areaServed={areaServed} />
+          <BreadcrumbSchema items={[
+            { name: "Home", url: `${SITE_URL}/` },
+            { name: h1, url: `${SITE_URL}${path}` },
+          ]} />
+        </>
+      )}
     </div>
   );
 }
