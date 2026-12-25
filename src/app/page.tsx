@@ -4,11 +4,11 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { LazyHireUsForm } from "@/components/LazyBelowFold";
 import { HeroSection } from "@/components/sections/HeroSection";
-import { ClientSection } from "@/components/sections/ClientSection";
-import { ServicesSection } from "@/components/sections/ServicesSection";
 import { WebProjectsSection } from "@/components/sections/WebProjectsSection";
-import { ContentStatementSection } from "@/components/sections/ContentStatementSection";
+import { ClientSection } from "@/components/sections/ClientSection";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
+import { ContentStatementSection } from "@/components/sections/ContentStatementSection";
+import { ServicesSection } from "@/components/sections/ServicesSection";
 import { LocalGuidesSection } from "@/components/sections/LocalGuidesSection";
 import { HomeFaqSection, HOME_FAQS } from "@/components/sections/HomeFaqSection";
 import { FaqSchema } from "@/components/StructuredData";
@@ -22,11 +22,11 @@ export default function HomePage() {
 
       <main id="main">
         <HeroSection />
-        <ClientSection />
-        <ServicesSection />
         <WebProjectsSection />
-        <ContentStatementSection />
+        <ClientSection />
         <TestimonialsSection />
+        <ContentStatementSection />
+        <ServicesSection />
         <LocalGuidesSection />
         <HomeFaqSection />
         <LazyHireUsForm />

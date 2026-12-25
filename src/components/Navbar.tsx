@@ -1,237 +1,206 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import React, { useEffect, useState } from "react";
+import { motion, AnimatePresence, useScroll, useSpring } from "motion/react";
 import { Menu, X, ArrowUpRight, ChevronDown } from "lucide-react";
+import Link from "next/link";
 import { DigirootsLogo } from "./DigirootsLogo";
-import { WHATSAPP_URL } from "@/lib/seo";
-
-const SERVICE_LINKS = [
-  { label: "Digital marketing in Kolhapur", href: "/digital-marketing-agency-kolhapur", note: "Social, ads, SEO & strategy" },
-  { label: "Website development in Kolhapur", href: "/website-development-kolhapur", note: "Fast sites that bring enquiries" },
-  { label: "Social media in Kolhapur", href: "/social-media-marketing-kolhapur", note: "Posts, reels & brand systems" },
-  { label: "Digital marketing in Pune", href: "/digital-marketing-agency-pune", note: "For Pune & growing brands" },
-  { label: "All services", href: "/service", note: "Everything we do, in one place" },
-];
 
 const NAV_LINKS = [
-  { label: "Work", href: "/work" },
-  { label: "Pricing", href: "/pricing" },
-  { label: "Guides", href: "/blog" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  { label: "CREATIVES", href: "/#creatives" },
+  { label: "ABOUT US", href: "/#about" },
+  { label: "SERVICES", href: "/#services" },
+  { label: "WORK", href: "/#web-projects" },
+  { label: "CLIENTS", href: "/#clients" },
 ];
 
-function isActive(pathname: string, href: string) {
-  return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
-}
+const DRAWER_ROUTES = [
+  { num: "01", label: "HOME", href: "/", active: true },
+  { num: "02", label: "CREATIVES", href: "/#creatives", active: false },
+  { num: "03", label: "CLIENTS", href: "/#clients", active: false },
+  { num: "04", label: "ABOUT US", href: "/#about", active: false },
+  { num: "05", label: "SERVICES", href: "/#services", active: false },
+  { num: "06", label: "WORK", href: "/#web-projects", active: false },
+  { num: "07", label: "CONTACT", href: "/#hire-us", active: false },
+  { num: "08", label: "BLOG", href: "/blog", active: false },
+];
+
+const EASE = [0.44, 0, 0.56, 1] as const;
 
 export function Navbar() {
-  const pathname = usePathname() ?? "/";
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const progressRef = useRef<HTMLDivElement | null>(null);
-  const servicesActive = SERVICE_LINKS.some((l) => isActive(pathname, l.href));
 
-  // Close menus whenever the route changes.
-  useEffect(() => {
-    setMenuOpen(false);
-    setServicesOpen(false);
-  }, [pathname]);
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
-    let ticking = false;
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        ticking = false;
-        const y = window.scrollY;
-        setScrolled(y > 24);
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        if (progressRef.current) {
-          progressRef.current.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
-        }
-      });
-    };
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    if (!menuOpen && !servicesOpen) return;
+    if (!drawerOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setMenuOpen(false);
-        setServicesOpen(false);
-      }
+      if (e.key === "Escape") setDrawerOpen(false);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [menuOpen, servicesOpen]);
-
-  const linkClass = (active: boolean) =>
-    `nav-underline melyn-link relative text-[15px] font-semibold tracking-[-0.3px] uppercase py-2 ${
-      active ? "text-[#08330d] after:!scale-x-100" : "text-black hover:text-[#08330d]"
-    }`;
+  }, [drawerOpen]);
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,box-shadow,border-color] duration-300 ${
-        scrolled || menuOpen
-          ? "bg-white/90 backdrop-blur-xl border-b border-black/[0.06] shadow-[0_12px_32px_-16px_rgba(8,51,13,0.18)]"
+      className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,box-shadow,border-color,backdrop-filter] duration-500 ${
+        scrolled
+          ? "bg-white/85 backdrop-blur-xl border-b border-black/[0.06] shadow-[0_12px_32px_-16px_rgba(8,51,13,0.18)]"
           : "bg-white border-b border-transparent"
       }`}
     >
       <div
-        className={`w-full max-w-[1440px] mx-auto px-[20px] lg:px-[30px] flex items-center justify-between gap-[20px] transition-[height] duration-300 ${
-          scrolled ? "h-[68px]" : "h-[88px] md:h-[96px]"
+        className={`w-full px-[20px] lg:px-[30px] flex items-center justify-between gap-[20px] transition-[height] duration-500 ${
+          scrolled ? "h-[72px]" : "h-[96px]"
         }`}
       >
-        <Link href="/" aria-label="Digiroots — home" className="inline-flex items-center shrink-0 transition-opacity duration-300 hover:opacity-70">
+        {/* Left: Brand Wordmark */}
+        <Link
+          href="/"
+          aria-label="Digiroots — home"
+          className="inline-flex items-center shrink-0 transition-opacity duration-300 hover:opacity-70"
+        >
           <DigirootsLogo variant="dark" size="nav" />
         </Link>
 
-        <nav aria-label="Primary" className="hidden xl:flex items-center gap-[30px]">
-          <div
-            className="relative"
-            onMouseEnter={() => setServicesOpen(true)}
-            onMouseLeave={() => setServicesOpen(false)}
-          >
-            <button
-              type="button"
-              aria-expanded={servicesOpen}
-              aria-haspopup="true"
-              onClick={() => setServicesOpen((v) => !v)}
-              onFocus={() => setServicesOpen(true)}
-              className={`${linkClass(servicesActive)} inline-flex items-center gap-1 cursor-pointer uppercase`}
-            >
-              Services
-              <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${servicesOpen ? "rotate-180" : ""}`} aria-hidden="true" />
-            </button>
-            <div
-              className={`absolute left-1/2 -translate-x-1/2 top-full pt-3 transition-all duration-200 ${
-                servicesOpen ? "opacity-100 visible translate-y-0" : "opacity-0 invisible translate-y-1 pointer-events-none"
-              }`}
-            >
-              <div className="w-[360px] bg-white border border-black/10 shadow-[0_24px_48px_-20px_rgba(8,51,13,0.35)] p-2">
-                {SERVICE_LINKS.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    aria-current={isActive(pathname, item.href) ? "page" : undefined}
-                    className="group flex items-start justify-between gap-3 px-4 py-3 hover:bg-[#f2f7f2] focus-visible:bg-[#f2f7f2]"
-                  >
-                    <span>
-                      <span className="block text-[15px] font-semibold tracking-[-0.3px] text-black group-hover:text-[#08330d]">{item.label}</span>
-                      <span className="block text-[13px] text-[#2f332f] mt-0.5">{item.note}</span>
-                    </span>
-                    <ArrowUpRight className="w-4 h-4 mt-1 shrink-0 text-[#08330d] opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true" />
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-
+        {/* Desktop Links (>= 1200px) */}
+        <nav className="hidden xl:flex items-center gap-[32px]">
           {NAV_LINKS.map((item) => (
-            <Link
-              key={item.href}
+            <a
+              key={item.label}
               href={item.href}
-              aria-current={isActive(pathname, item.href) ? "page" : undefined}
-              className={linkClass(isActive(pathname, item.href))}
+              className="nav-underline melyn-link text-[16px] font-medium leading-[27.2px] tracking-[-0.5px] uppercase text-black hover:text-[#08330d]"
             >
               {item.label}
-            </Link>
+            </a>
           ))}
-        </nav>
 
-        <div className="flex items-center gap-2.5 shrink-0">
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden md:inline-flex h-[44px] items-center px-4 border-2 border-[#08330d] text-[#08330d] text-[14px] font-semibold uppercase tracking-[-0.3px] hover:bg-[#7ae559] hover:border-[#7ae559] hover:text-[#08330d] transition-colors duration-300"
-          >
-            WhatsApp
-          </a>
-          <Link
-            href="/contact"
-            className="group h-[44px] bg-[#08330d] text-white px-[18px] inline-flex items-center justify-center gap-[6px] text-[14px] md:text-[15px] font-semibold tracking-[-0.3px] uppercase hover:bg-[#7ae559] hover:text-[#08330d] transition-colors duration-300"
-          >
-            Start a project
-            <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
-          </Link>
           <button
             type="button"
-            onClick={() => setMenuOpen((v) => !v)}
-            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-nav"
+            onClick={() => setDrawerOpen((prev) => !prev)}
+            className="nav-underline melyn-link inline-flex items-center gap-1 text-[16px] font-medium leading-[27.2px] tracking-[-0.5px] uppercase text-black hover:text-[#08330d] cursor-pointer"
+            aria-expanded={drawerOpen}
+          >
+            INDEX{" "}
+            <ChevronDown
+              className={`w-4 h-4 transition-transform duration-300 ${
+                drawerOpen ? "rotate-180" : ""
+              }`}
+            />
+          </button>
+        </nav>
+
+        {/* Right: Primary CTA + Mobile/Tablet Hamburger */}
+        <div className="flex items-center gap-3 shrink-0">
+          <motion.a
+            href="/#hire-us"
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.96 }}
+            transition={{ type: "spring", stiffness: 400, damping: 22 }}
+            className="group w-[129px] h-[44px] bg-[#08330d] text-white px-[22px] inline-flex items-center justify-center gap-[6px] text-[16px] font-medium tracking-[-0.5px] uppercase hover:bg-[#7ae559] hover:text-black transition-colors duration-300"
+          >
+            HIRE US
+            <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </motion.a>
+
+          <button
+            type="button"
+            onClick={() => setDrawerOpen((prev) => !prev)}
+            aria-label={drawerOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={drawerOpen}
             className="xl:hidden w-[48px] h-[48px] bg-[#f2f7f2] text-black flex items-center justify-center hover:bg-[#e5efe5] transition-colors cursor-pointer"
           >
-            {menuOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
+            <AnimatePresence mode="wait" initial={false}>
+              {drawerOpen ? (
+                <motion.span
+                  key="close"
+                  initial={{ rotate: -90, opacity: 0 }}
+                  animate={{ rotate: 0, opacity: 1 }}
+                  exit={{ rotate: 90, opacity: 0 }}
+                  transition={{ duration: 0.25, ease: EASE }}
+                  className="inline-flex"
+                >
+                  <X className="w-5 h-5" />
+                </motion.span>
+              ) : (
+                <motion.span
+                  key="open"
+                  initial={{ rotate: 90, opacity: 0 }}
+                  animate={{ rotate: 0, opacity: 1 }}
+                  exit={{ rotate: -90, opacity: 0 }}
+                  transition={{ duration: 0.25, ease: EASE }}
+                  className="inline-flex"
+                >
+                  <Menu className="w-5 h-5" />
+                </motion.span>
+              )}
+            </AnimatePresence>
           </button>
         </div>
       </div>
 
-      <div
-        id="mobile-nav"
-        className={`xl:hidden overflow-hidden transition-[max-height,opacity] duration-300 ease-out ${
-          menuOpen ? "max-h-[calc(100dvh-68px)] opacity-100 overflow-y-auto" : "max-h-0 opacity-0"
-        }`}
-      >
-        <nav aria-label="Mobile" className="px-[20px] lg:px-[30px] pb-8 pt-2 bg-white">
-          <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#2f332f] pt-4 pb-2">Services</p>
-          <ul className="flex flex-col">
-            {SERVICE_LINKS.map((item) => (
-              <li key={item.href} className="border-b border-black/[0.07]">
-                <Link
-                  href={item.href}
-                  aria-current={isActive(pathname, item.href) ? "page" : undefined}
-                  className={`flex items-center justify-between py-3.5 text-[17px] font-semibold tracking-[-0.3px] ${
-                    isActive(pathname, item.href) ? "text-[#08330d]" : "text-black"
-                  }`}
-                >
-                  {item.label}
-                  <ArrowUpRight className="w-4 h-4 text-[#08330d]" aria-hidden="true" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <ul className="flex flex-col mt-4">
-            {NAV_LINKS.map((item) => (
-              <li key={item.href} className="border-b border-black/[0.07]">
-                <Link
-                  href={item.href}
-                  aria-current={isActive(pathname, item.href) ? "page" : undefined}
-                  className={`flex items-center justify-between py-3.5 font-display text-[30px] leading-none uppercase tracking-[-0.5px] ${
-                    isActive(pathname, item.href) ? "text-[#08330d]" : "text-black"
-                  }`}
-                >
-                  {item.label}
-                  <ArrowUpRight className="w-5 h-5 text-[#08330d]" aria-hidden="true" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 flex h-[52px] items-center justify-center bg-[#7ae559] text-[#08330d] text-[15px] font-bold uppercase tracking-[-0.3px]"
+      {/* Tablet / Mobile / Index Menu Drawer */}
+      <AnimatePresence>
+        {drawerOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.45, ease: EASE }}
+            className="overflow-hidden w-full bg-white px-[20px] lg:px-[30px] shadow-sm"
           >
-            Chat on WhatsApp
-          </a>
-        </nav>
-      </div>
+            <div className="max-w-[1296px] mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-4 py-8">
+              {DRAWER_ROUTES.map((route, i) => (
+                <motion.a
+                  key={route.num}
+                  href={route.href}
+                  onClick={() => setDrawerOpen(false)}
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 8 }}
+                  transition={{
+                    delay: 0.06 + i * 0.045,
+                    duration: 0.4,
+                    ease: EASE,
+                  }}
+                  className="group flex items-baseline gap-3 py-1"
+                >
+                  <span className="text-[14px] font-medium text-[#2f332f] tracking-[-0.5px]">
+                    {route.num}
+                  </span>
+                  <span
+                    className={`font-display text-[32px] md:text-[42px] xl:text-[48px] leading-[1.1] tracking-[-0.5px] uppercase transition-colors duration-300 ${
+                      route.active
+                        ? "text-[#08330d]"
+                        : "text-black group-hover:text-[#08330d]"
+                    }`}
+                  >
+                    {route.label}
+                  </span>
+                </motion.a>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-      <div
-        ref={progressRef}
-        aria-hidden="true"
-        className={`absolute bottom-0 left-0 right-0 h-[2px] bg-[#7ae559] origin-left scale-x-0 transition-opacity duration-300 ${
+      {/* Scroll Progress Bar */}
+      <motion.div
+        style={{ scaleX: progress }}
+        className={`absolute bottom-0 left-0 right-0 h-[2px] bg-[#7ae559] origin-left transition-opacity duration-500 ${
           scrolled ? "opacity-100" : "opacity-0"
         }`}
       />

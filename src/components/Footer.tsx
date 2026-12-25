@@ -24,29 +24,19 @@ export function Footer() {
 
           <div className="flex flex-col items-start lg:items-end gap-5">
             <h3 className="font-display text-[36px] md:text-[40px] lg:text-[48px] leading-[1.15] tracking-[-0.5px] uppercase text-white lg:text-right max-w-[460px]">
-              Let’s grow your brand online
+              LET’S CREATE SOMETHING BEAUTIFUL
             </h3>
-            <div className="flex flex-wrap gap-3 lg:justify-end">
-              <Link
-                href="/contact"
-                className="h-[48px] bg-[#7ae559] text-[#08330d] px-[22px] inline-flex items-center justify-center gap-[6px] text-[15px] font-bold tracking-[-0.3px] uppercase hover:bg-white transition-colors duration-300"
-              >
-                Start a project <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="h-[48px] border-2 border-white/60 text-white px-[22px] inline-flex items-center justify-center text-[15px] font-semibold tracking-[-0.3px] uppercase hover:border-[#7ae559] hover:text-[#7ae559] transition-colors duration-300"
-              >
-                WhatsApp us
-              </a>
-            </div>
+            <a
+              href="mailto:hello@digiroots.co"
+              className="w-[144px] h-[44px] bg-[#7ae559] text-black px-[22px] inline-flex items-center justify-center gap-[6px] text-[16px] font-semibold tracking-[-0.5px] uppercase hover:bg-white transition-colors duration-300"
+            >
+              HIRE US <ArrowUpRight className="w-4 h-4" />
+            </a>
           </div>
         </div>
 
         {/* Middle Row: 3 Navigation Columns */}
-        <div className="relative z-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pt-4">
+        <div className="relative z-20 grid grid-cols-1 sm:grid-cols-3 gap-10 pt-4">
           <div className="flex flex-col gap-3">
             <span className="text-[16px] font-normal tracking-[-0.5px] uppercase text-[#d5ebd3]">
               COMPANY
@@ -55,7 +45,7 @@ export function Footer() {
               href="/work"
               className="melyn-link text-[16px] font-medium tracking-[-0.5px] uppercase text-white hover:text-[#7ae559]"
             >
-              OUR WORK
+              CREATIVES
             </Link>
             <Link
               href="/about"
@@ -74,6 +64,12 @@ export function Footer() {
               className="melyn-link text-[16px] font-medium tracking-[-0.5px] uppercase text-white hover:text-[#7ae559]"
             >
               SELECTED WORK
+            </Link>
+            <Link
+              href="/blog"
+              className="melyn-link text-[16px] font-medium tracking-[-0.5px] uppercase text-white hover:text-[#7ae559]"
+            >
+              BLOG
             </Link>
           </div>
 
@@ -110,16 +106,6 @@ export function Footer() {
 
           <div className="flex flex-col gap-3">
             <span className="text-[16px] font-normal tracking-[-0.5px] uppercase text-[#d5ebd3]">
-              GUIDES
-            </span>
-            <Link href="/blog" className="melyn-link text-[16px] font-medium tracking-[-0.5px] uppercase text-white hover:text-[#7ae559]">ALL GUIDES</Link>
-            <Link href="/blog/digital-marketing-cost-kolhapur" className="melyn-link text-[16px] font-medium tracking-[-0.5px] uppercase text-white hover:text-[#7ae559]">MARKETING COST IN KOLHAPUR</Link>
-            <Link href="/blog/website-cost-kolhapur" className="melyn-link text-[16px] font-medium tracking-[-0.5px] uppercase text-white hover:text-[#7ae559]">WEBSITE COST IN KOLHAPUR</Link>
-            <Link href="/pricing" className="melyn-link text-[16px] font-medium tracking-[-0.5px] uppercase text-white hover:text-[#7ae559]">PRICING</Link>
-          </div>
-
-          <div className="flex flex-col gap-3">
-            <span className="text-[16px] font-normal tracking-[-0.5px] uppercase text-[#d5ebd3]">
               CONTACT US
             </span>
             <a
@@ -131,16 +117,13 @@ export function Footer() {
             <span className="text-[14px] font-normal tracking-[-0.5px] uppercase text-[#d5ebd3]">
               KOLHAPUR / PUNE / REMOTE
             </span>
-            <span className="text-[14px] font-normal tracking-[-0.5px] uppercase text-[#d5ebd3]">
-              MON–SAT · 10 AM – 6 PM
-            </span>
           </div>
         </div>
 
         {/* Bottom Copyright */}
         <div className="relative z-20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-4 text-[13px] font-medium uppercase tracking-[-0.4px] text-[#d5ebd3]">
           <span>© {new Date().getFullYear()} DIGIROOTS. ALL RIGHTS RESERVED.</span>
-          <a href="#top" className="melyn-link text-white hover:text-[#7ae559]">BACK TO TOP ↑</a>
+          <span>BUILT WITH PRECISION &amp; MOTION</span>
         </div>
       </div>
     </footer>

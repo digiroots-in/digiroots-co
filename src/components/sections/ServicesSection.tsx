@@ -1,33 +1,29 @@
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+"use client";
+
 import { FeatureRibbonCards } from "@/components/framer/FeatureRibbonCards";
+import { Reveal } from "@/components/framer/Reveal";
 import { SERVICES_RIBBON } from "@/data/digiroots";
 
 export function ServicesSection() {
   return (
-    <section id="services" className="w-full bg-white px-[20px] md:px-[30px] py-[64px] md:py-[96px]">
+    <section id="services" className="w-full bg-white px-[20px] md:px-[30px] pt-[48px] pb-[80px] md:pb-[114px]">
       <div className="max-w-[1296px] mx-auto flex flex-col gap-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
-          <div className="flex flex-col gap-3 max-w-[760px]">
-            <p className="text-[13px] md:text-[14px] font-bold tracking-[0.04em] uppercase text-[#08330d] m-0">
-              What we do
+        <Reveal>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="flex flex-col gap-3">
+            <p className="text-[14px] font-semibold leading-[23.8px] tracking-[-0.5px] uppercase text-[#08330d]">
+              TOGETHER, WE TRANSFORM
             </p>
-            <h2 className="font-display text-[44px] md:text-[64px] xl:text-[84px] leading-[0.98] tracking-[-1px] uppercase text-black m-0">
-              Everything your brand needs to be found, remembered &amp; chosen
+            <h2 className="font-display text-[40px] md:text-[48px] xl:text-[92px] leading-[1] tracking-[normal] md:tracking-[-1px] xl:tracking-[-2px] uppercase text-black max-w-[1000px]">
+              OUR SERVICES
             </h2>
-            <p className="text-[16px] md:text-[17px] leading-[28px] text-[#2f332f] m-0">
-              One local team for your website, social media and ads — so your
-              message stays consistent everywhere customers meet you.
-            </p>
           </div>
-          <Link
-            href="/service"
-            className="group inline-flex shrink-0 items-center gap-1.5 text-[15px] font-semibold uppercase tracking-[-0.3px] text-[#08330d] underline decoration-[#7ae559] decoration-4 underline-offset-4"
-          >
-            All services
-            <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
-          </Link>
+          <span className="text-[13px] font-semibold tracking-[-0.4px] uppercase text-[#2f332f] hidden md:inline">
+            [ HOVER OR FOCUS A CARD TO EXPAND ]
+          </span>
         </div>
+
+        </Reveal>
 
         <FeatureRibbonCards items={SERVICES_RIBBON} />
       </div>
