@@ -177,8 +177,23 @@ section[id], div[id="hire-us"] { scroll-margin-top: 88px; }
    horizontally by exactly one slide set, then loops seamlessly.
    Pauses on hover/focus/touch. No JS needed for the movement. */
 @keyframes splay-scroll {
-  from { transform: translate3d(calc(50vw - 140px), -50%, 0); }
-  to { transform: translate3d(calc(50vw - 140px - var(--splay-set, 2296px)), -50%, 0); }
+  /* Start one full set in, so cards fill BOTH sides of centre and
+     the loop point is invisible. */
+  from { transform: translate3d(calc(50vw - 140px - var(--splay-set, 1968px)), -50%, 0); }
+  to { transform: translate3d(calc(50vw - 140px - var(--splay-set, 1968px) * 2), -50%, 0); }
+}
+/* Cylindrical shading on bent edge cards (see HeroMarquee --bend). */
+.splay-card-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg,
+    rgba(4, 40, 10, calc(var(--bend, 0) * 0.22)),
+    transparent 38%,
+    rgba(255, 255, 255, calc(var(--bend, 0) * 0.10)) 55%,
+    transparent 68%,
+    rgba(4, 40, 10, calc(var(--bend, 0) * 0.22)));
 }
 .splay-track {
   position: absolute;
