@@ -6,6 +6,17 @@
 
 This document defines the complete visual language, design tokens, responsive layout rules, component specifications, and motion system extracted from `melyyn.framer.website`, adapted for **Digiroots**. Specific sections and animations will be powered by custom Framer components supplied separately (see [Section 7](#7-custom-framer-component-slots)).
 
+
+> **Colour authority update (2026-12-25):** Roots supplied a fixed
+> 10-colour palette that supersedes the reference-site colours in
+> section 2 below. Use only: `#090D08` ink, `#12260F` pine-950,
+> `#103617` pine-900, `#0D451F` pine-800 (primary), `#437F24`
+> leaf-600 (mid), `#78B828` lime-500 (accent; ink text on it, never
+> paper text), `#AFD883` sage-300, `#E5F7DD` mint-100, `#F0FBE8`
+> mint-50, `#FAFEF3` paper (page background / text on dark).
+> Tokens live in `src/app/globals.css` (`@theme`). Geometry, type
+> scale, layout and motion in this file remain authoritative.
+
 ---
 
 ## 1. Aesthetic Direction & Core Principles

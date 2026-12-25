@@ -74,7 +74,7 @@ function renderInline(text: string) {
     const href = md ? md[2] : part.startsWith("/") ? part : null;
     if (!href) return <span key={i}>{part}</span>;
     return (
-      <Link key={i} href={href} className="font-semibold underline decoration-[#7ae559] decoration-[3px] underline-offset-4">
+      <Link key={i} href={href} className="font-semibold underline decoration-lime-500 decoration-[3px] underline-offset-4">
         {md ? md[1] : (LINK_LABELS[href] ?? "read more")}
       </Link>
     );
@@ -100,10 +100,10 @@ export default async function BlogDetailPage({
   const related = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 2);
 
   return (
-    <div id="top" className="min-h-screen bg-white text-black">
+    <div id="top" className="min-h-screen bg-paper text-ink">
       <Navbar />
       <main id="main">
-        <article className="page-shell w-full pt-[108px] md:pt-[116px] pb-[56px]">
+        <article className="page-shell w-full page-top section-y">
           <div className="page-container">
             <nav aria-label="Breadcrumb" className="text-[14px] font-semibold uppercase mb-5">
               <Link href="/" className="hover:underline">Home</Link>
@@ -118,15 +118,15 @@ export default async function BlogDetailPage({
                 column with empty space on both sides. */}
             <header className="grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] gap-8 lg:gap-12 lg:items-center mb-10 lg:mb-12">
               <div>
-                <p className="text-[14px] font-semibold leading-[23.8px] tracking-[-0.5px] uppercase text-[#08330d] mb-4">
+                <p className="text-[14px] font-semibold leading-[23.8px] tracking-[-0.5px] uppercase text-pine-800 mb-4">
                   [ {post.category} ]
                 </p>
-                <h1 className="font-display text-[44px] md:text-[60px] xl:text-[68px] leading-[0.98] tracking-[-1px] uppercase mb-5">{post.title}</h1>
-                <p className="text-[15px] font-semibold uppercase text-[#2f332f] mb-6">
+                <h1 className="font-display text-[44px] md:text-[60px] xl:text-[68px] leading-[0.98] tracking-[-1px] uppercase mb-5 text-ink">{post.title}</h1>
+                <p className="text-[15px] font-semibold uppercase text-pine-950 mb-6">
                   By Digiroots · {formatDate(post.datePublished)}
                   {post.dateModified !== post.datePublished && <> · Updated {formatDate(post.dateModified)}</>}
                 </p>
-                <p className="text-[19px] leading-[31px] font-medium border-l-4 border-[#7ae559] pl-6">{renderInline(post.intro)}</p>
+                <p className="text-[19px] leading-[31px] font-medium border-l-4 border-lime-500 pl-6">{renderInline(post.intro)}</p>
               </div>
               <figure className="m-0">
                 <Image
@@ -136,25 +136,25 @@ export default async function BlogDetailPage({
                   height={630}
                   sizes="(max-width: 1024px) 100vw, 540px"
                   priority
-                  className="w-full h-auto aspect-[1200/630] object-contain bg-[#08330d]"
+                  className="w-full h-auto aspect-[1200/630] object-cover bg-pine-900"
                 />
               </figure>
             </header>
             {/* Body: reading column + right rail filling the container. */}
             <div className="grid lg:grid-cols-[minmax(0,1fr)_320px] gap-10 xl:gap-12 items-start">
-            <div className="min-w-0">
+            <div className="min-w-0 max-w-[760px]">
             {post.sections.map((section) => (
               <section key={section.heading} className="mb-10">
-                <h2 className="font-display text-[38px] md:text-[46px] leading-[1] uppercase mb-4">{section.heading}</h2>
+                <h2 className="display-3 leading-[1] mb-4">{section.heading}</h2>
                 <p className="text-[17px] leading-[29px] font-medium mb-4">{renderInline(section.answer)}</p>
                 {section.paragraphs.map((paragraph) => (
-                  <p key={paragraph.slice(0, 48)} className="text-[17px] leading-[29px] text-[#2f2e31] mb-4">{renderInline(paragraph)}</p>
+                  <p key={paragraph.slice(0, 48)} className="text-[17px] leading-[29px] text-pine-950 mb-4">{renderInline(paragraph)}</p>
                 ))}
                 {section.list && (
                   <ul className="mt-2 mb-4 flex flex-col gap-2">
                     {section.list.map((item) => (
-                      <li key={item} className="text-[16px] leading-[26px] text-[#2f2e31] pl-6 relative">
-                        <span aria-hidden="true" className="absolute left-0 top-[10px] w-2.5 h-2.5 bg-[#7ae559]" />
+                      <li key={item} className="text-[16px] leading-[26px] text-pine-950 pl-6 relative">
+                        <span aria-hidden="true" className="absolute left-0 top-[10px] w-2.5 h-2.5 bg-lime-500" />
                         {renderInline(item)}
                       </li>
                     ))}
@@ -162,17 +162,17 @@ export default async function BlogDetailPage({
                 )}
                 {section.table && (
                   <div className="overflow-x-auto my-6">
-                    <table className="w-full border-collapse text-left text-[15px] leading-[23px]">
+                    <table className="w-full min-w-[560px] border-collapse text-left text-[15px] leading-[23px]">
                       <thead>
                         <tr>
                           {section.table.headers.map((header) => (
-                            <th key={header} className="bg-[#08330d] text-white font-semibold px-4 py-3">{header}</th>
+                            <th key={header} className="bg-pine-800 text-paper font-semibold px-4 py-3">{header}</th>
                           ))}
                         </tr>
                       </thead>
                       <tbody>
                         {section.table.rows.map((row) => (
-                          <tr key={row.join("|")} className="border-b border-black/15">
+                          <tr key={row.join("|")} className="border-b border-ink/15">
                             {row.map((cell, i) => (
                               <td key={i} className="px-4 py-3 align-top">{renderInline(cell)}</td>
                             ))}
@@ -186,50 +186,50 @@ export default async function BlogDetailPage({
             ))}
 
             <section className="mb-12">
-              <h2 className="font-display text-[38px] md:text-[46px] leading-[1] uppercase mb-6">Frequently asked questions</h2>
+              <h2 className="display-3 leading-[1] mb-6">Frequently asked questions</h2>
               <FaqAccordion
                 faqs={post.faqs.map(([q, a]) => ({ q, a: renderInline(a) }))}
               />
             </section>
 
-            <section className="bg-[#f3f7f6] p-8">
-              <h2 className="font-display text-[36px] leading-none uppercase mb-4">Want an exact quote for your business?</h2>
+            <section className="bg-mint-100 border-t-4 border-leaf-600 p-8 lg:hidden">
+              <h2 className="display-3 leading-none mb-4">Want an exact quote for your business?</h2>
               <p className="text-[16px] leading-[27px] mb-6">
                 Market ranges are a starting point. Tell us your business, city and goal, and we will quote exactly for your scope — no obligation.
               </p>
               <div className="flex flex-wrap gap-4">
-                <Link href={post.relatedLanding.href} className="bg-black text-white px-7 h-[48px] inline-flex items-center font-semibold uppercase text-[15px] hover:bg-[#08330d]">{post.relatedLanding.label}</Link>
-                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="bg-[#08330d] text-white px-7 h-[48px] inline-flex items-center font-semibold uppercase text-[15px] hover:bg-black">WhatsApp us</a>
-                <Link href="/contact" className="border-2 border-black px-7 h-[48px] inline-flex items-center font-semibold uppercase text-[15px] hover:bg-[#7ae559]">Contact</Link>
+                <Link href={post.relatedLanding.href} className="btn btn-ink">{post.relatedLanding.label}</Link>
+                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">WhatsApp us</a>
+                <Link href="/contact" className="btn btn-outline">Contact</Link>
               </div>
             </section>
 
             </div>
             <aside data-hide-whatsapp className="flex flex-col gap-6 lg:sticky lg:top-[100px]">
-              <section className="bg-[#08330d] text-white p-7">
-                <p className="text-[14px] font-semibold leading-[23.8px] tracking-[-0.5px] uppercase text-[#7ae559] mb-3">
+              <section className="hidden lg:block bg-pine-900 text-paper p-7" data-cursor-theme="dark">
+                <p className="text-[14px] font-semibold leading-[23.8px] tracking-[-0.5px] uppercase text-lime-500 mb-3">
                   [ Talk to us ]
                 </p>
-                <h2 className="font-display text-[32px] leading-none uppercase mb-3">Want an exact quote for your business?</h2>
+                <h2 className="display-4 leading-none mb-3">Want an exact quote for your business?</h2>
                 <p className="text-[15px] leading-[25px] mb-6">
                   Tell us your business, city and goal, and we will quote exactly for your scope — no obligation.
                 </p>
                 <div className="flex flex-col gap-3">
-                  <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="bg-[#7ae559] text-[#08330d] px-6 h-[48px] inline-flex items-center justify-center font-semibold uppercase text-[15px] hover:bg-white">WhatsApp us</a>
-                  <Link href={post.relatedLanding.href} className="border-2 border-white px-6 h-[48px] inline-flex items-center justify-center font-semibold uppercase text-[15px] hover:bg-white hover:text-[#08330d]">{post.relatedLanding.label}</Link>
+                  <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn btn-lime w-full">WhatsApp us</a>
+                  <Link href={post.relatedLanding.href} className="btn btn-outline-light w-full">{post.relatedLanding.label}</Link>
                 </div>
               </section>
               {related.length > 0 && (
-                <section className="bg-[#f3f7f6] p-7">
-                  <h2 className="font-display text-[32px] uppercase mb-4">Keep reading</h2>
+                <section className="bg-mint-50 p-7">
+                  <h2 className="display-4 leading-none mb-4">Keep reading</h2>
                   <ul className="flex flex-col gap-5 list-none m-0 p-0">
                     {related.map((p) => (
                       <li key={p.slug}>
                         <Link href={`/blog/${p.slug}`} className="group flex flex-col gap-3">
-                          <span className="relative block aspect-[1200/630] overflow-hidden bg-[#08330d]">
+                          <span className="relative block aspect-[1200/630] overflow-hidden bg-pine-800">
                             <Image src={blogCoverPath(p.slug)} alt={p.coverAlt} width={1200} height={630} sizes="(max-width: 1024px) 100vw, 300px" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
                           </span>
-                          <span className="font-semibold text-[16px] leading-[24px] group-hover:underline decoration-[#7ae559] decoration-4 underline-offset-4">{p.title}</span>
+                          <span className="font-semibold text-[16px] leading-[24px] group-hover:underline decoration-lime-500 decoration-4 underline-offset-4">{p.title}</span>
                         </Link>
                       </li>
                     ))}

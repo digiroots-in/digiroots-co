@@ -55,7 +55,7 @@ function renderInline(text: string) {
     const href = md ? md[2] : part.startsWith("/") ? part : null;
     if (!href) return <span key={i}>{part}</span>;
     return (
-      <Link key={i} href={href} className="font-semibold underline decoration-[#7ae559] decoration-[3px] underline-offset-4">
+      <Link key={i} href={href} className="font-semibold underline decoration-lime-500 decoration-[3px] underline-offset-4">
         {md ? md[1] : (LINK_LABELS[href] ?? "read more")}
       </Link>
     );
@@ -76,55 +76,52 @@ export function LocalLandingPage({
   sections = [], process = [], industries = [], relatedReading = [],
 }: LandingProps) {
   return (
-    <div id="top" className="min-h-screen bg-white text-black">
+    <div id="top" className="min-h-screen bg-paper text-ink">
       <Navbar />
       <main id="main">
         {/* Hero spans the container: heading/intro/CTAs left, branded
             service panel right — no empty right quarter. */}
-        <section className="page-shell w-full pt-[112px] md:pt-[124px] pb-[44px]">
+        <section className="page-shell w-full page-top pb-10 md:pb-12">
           <div className="page-container grid lg:grid-cols-[minmax(0,1fr)_420px] gap-8 lg:gap-12 lg:items-stretch">
             <div>
-              <p className="text-[14px] font-semibold leading-[23.8px] tracking-[-0.5px] uppercase text-[#08330d] mb-4">{eyebrow}</p>
-              <h1 className="font-display text-[52px] md:text-[76px] xl:text-[88px] leading-[0.95] tracking-[-1px] uppercase">{h1}</h1>
+              <p className="text-[14px] font-semibold leading-[23.8px] tracking-[-0.5px] uppercase text-pine-800 mb-4">{eyebrow}</p>
+              <h1 className="font-display text-[52px] md:text-[76px] xl:text-[92px] leading-[0.95] tracking-[-1px] uppercase text-ink">{h1}</h1>
               <p className="text-[18px] md:text-[20px] leading-[32px] max-w-[760px] mt-6">{renderInline(intro)}</p>
               <div className="flex flex-wrap gap-4 mt-9">
-                <Link href="/contact" className="bg-black text-white px-7 h-[48px] inline-flex items-center font-semibold uppercase text-[15px] hover:bg-[#08330d]">Start a project ↗</Link>
-                <Link href="/pricing" className="border-2 border-black px-7 h-[48px] inline-flex items-center font-semibold uppercase text-[15px] hover:bg-[#7ae559]">See pricing</Link>
-                <a href={`tel:${SITE_PHONE_TEL}`} className="border-2 border-black px-7 h-[48px] inline-flex items-center font-semibold uppercase text-[15px] hover:bg-[#7ae559]">Call +91 70284 69067</a>
-                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="bg-[#08330d] text-white px-7 h-[48px] inline-flex items-center font-semibold uppercase text-[15px] hover:bg-black">WhatsApp us</a>
-                <a href={GBP_URL} target="_blank" rel="noopener noreferrer" className="px-2 h-[48px] inline-flex items-center font-semibold uppercase text-[15px] underline decoration-[#7ae559] decoration-4 underline-offset-4">Review us on Google</a>
+                <Link href="/contact" className="btn btn-ink">Start a project ↗</Link>
+                <Link href="/pricing" className="btn btn-outline">See pricing</Link>
+                <a href={`tel:${SITE_PHONE_TEL}`} className="btn btn-outline">Call +91 70284 69067</a>
+                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">WhatsApp us</a>
+                <a href={GBP_URL} target="_blank" rel="noopener noreferrer" className="px-2 h-[48px] inline-flex items-center font-semibold uppercase text-[15px] underline decoration-lime-500 decoration-4 underline-offset-4">Review us on Google</a>
               </div>
             </div>
             {/* Branded header visual (blog-cover style, no stock photo):
                 the page's own services listed on the forest panel. */}
-            <aside aria-label="What we do" className="relative overflow-hidden bg-[#08330d] text-white p-8 flex flex-col">
-              <div aria-hidden="true" className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#7ae559] opacity-20" />
-              <div aria-hidden="true" className="absolute -bottom-32 right-10 h-48 w-48 rounded-full border-[28px] border-[#7ae559] opacity-30" />
-              <p className="relative text-[14px] font-semibold leading-[23.8px] tracking-[-0.5px] uppercase text-[#7ae559] mb-6">
+            <aside aria-label="What we do" className="relative overflow-hidden bg-pine-900 text-paper p-8 flex flex-col" data-cursor-theme="dark">
+              <div aria-hidden="true" className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-lime-500 opacity-20" />
+              <div aria-hidden="true" className="absolute -bottom-32 right-10 h-48 w-48 rounded-full border-[28px] border-sage-300 opacity-30" />
+              <p className="relative text-[14px] font-semibold leading-[23.8px] tracking-[-0.5px] uppercase text-lime-500 mb-6">
                 [ {areaServed} ]
               </p>
               <ul className="relative flex flex-col gap-5 list-none m-0 p-0">
-                {services.map(([title, text]) => (
+                {services.map(([title]) => (
                   <li key={title} className="flex items-start gap-3">
-                    <span aria-hidden="true" className="mt-2 h-2.5 w-2.5 shrink-0 bg-[#7ae559]" />
-                    <span>
-                      <span className="block font-display text-[34px] leading-none uppercase">{title}</span>
-                      <span className="mt-1.5 block text-[14px] leading-[21px] text-[#d5ebd3] line-clamp-2">{text.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")}</span>
-                    </span>
+                    <span aria-hidden="true" className="mt-2 h-2.5 w-2.5 shrink-0 bg-lime-500" />
+                    <span className="block font-display text-[34px] leading-none uppercase">{title}</span>
                   </li>
                 ))}
               </ul>
               <p className="relative mt-auto pt-10 text-[28px] font-bold leading-none tracking-[-1px]">
-                digiroots<span className="text-[#7ae559]">.</span>
+                digiroots<span className="text-lime-500">.</span>
               </p>
             </aside>
           </div>
         </section>
-        <section className="page-shell w-full pb-[44px]">
+        <section className="page-shell w-full pb-10 md:pb-12">
           <div className="page-container grid md:grid-cols-3 gap-6">
             {services.map(([title, text]) => (
-              <article key={title} className="flex h-full flex-col bg-[#f3f7f6] p-8">
-                <h2 className="font-display text-[32px] leading-none uppercase mb-4">{title}</h2>
+              <article key={title} className="flex h-full flex-col bg-mint-50 border-t-4 border-sage-300 p-8">
+                <h2 className="display-4 leading-none mb-4">{title}</h2>
                 <p className="text-[16px] leading-[26px]">{renderInline(text)}</p>
               </article>
             ))}
@@ -133,20 +130,20 @@ export function LocalLandingPage({
         {/* Body: reading column + sticky right rail (CTA, related
             reading, related services) filling the container instead of
             a centred prose column with a large empty right side. */}
-        <section className="page-shell w-full pb-[56px]">
+        <section className="page-shell w-full pb-14 md:pb-[88px]">
           <div className="page-container grid lg:grid-cols-[minmax(0,1fr)_320px] gap-10 xl:gap-12 items-start">
-            <div className="min-w-0 flex flex-col gap-12">
+            <div className="min-w-0 max-w-[760px] flex flex-col gap-12">
               {sections.map((section) => (
                 <article key={section.heading}>
-                  <h2 className="font-display text-[40px] md:text-[48px] leading-[1] uppercase mb-5">{section.heading}</h2>
+                  <h2 className="display-3 leading-[1] mb-5">{section.heading}</h2>
                   {section.paragraphs.map((paragraph) => (
-                    <p key={paragraph.slice(0, 48)} className="text-[17px] leading-[29px] text-[#2f2e31] mb-4">{renderInline(paragraph)}</p>
+                    <p key={paragraph.slice(0, 48)} className="text-[17px] leading-[29px] text-pine-950 mb-4">{renderInline(paragraph)}</p>
                   ))}
                   {section.list && (
                     <ul className="mt-2 flex flex-col gap-2">
                       {section.list.map((item) => (
-                        <li key={item} className="text-[16px] leading-[26px] text-[#2f2e31] pl-6 relative">
-                          <span aria-hidden="true" className="absolute left-0 top-[10px] w-2.5 h-2.5 bg-[#7ae559]" />
+                        <li key={item} className="text-[16px] leading-[26px] text-pine-950 pl-6 relative">
+                          <span aria-hidden="true" className="absolute left-0 top-[10px] w-2.5 h-2.5 bg-lime-500" />
                           {renderInline(item)}
                         </li>
                       ))}
@@ -156,11 +153,11 @@ export function LocalLandingPage({
               ))}
               {process.length > 0 && (
                 <div>
-                  <h2 className="font-display text-[44px] uppercase mb-8">How we work</h2>
+                  <h2 className="display-3 leading-[1] mb-8">How we work</h2>
                   <ol className="grid md:grid-cols-2 gap-6 list-none m-0 p-0">
                     {process.map(([title, text], i) => (
-                      <li key={title} className="flex h-full flex-col border-t-4 border-[#7ae559] bg-[#f3f7f6] p-8">
-                        <span className="text-[13px] font-bold tracking-wide uppercase text-[#08330d]">Step {i + 1}</span>
+                      <li key={title} className="flex h-full flex-col border-t-4 border-leaf-600 bg-mint-100 p-8">
+                        <span className="text-[13px] font-bold tracking-wide uppercase text-pine-800">Step {i + 1}</span>
                         <h3 className="font-display text-[28px] leading-none uppercase mt-2 mb-3">{title}</h3>
                         <p className="text-[16px] leading-[26px]">{renderInline(text)}</p>
                       </li>
@@ -170,51 +167,51 @@ export function LocalLandingPage({
               )}
               {industries.length > 0 && (
                 <div>
-                  <h2 className="font-display text-[44px] uppercase mb-6">Who this is for in {areaServed}</h2>
+                  <h2 className="display-3 leading-[1] mb-6">Who this is for in {areaServed}</h2>
                   <ul className="flex flex-wrap gap-3 list-none m-0 p-0">
                     {industries.map((industry) => (
-                      <li key={industry} className="border-2 border-black px-4 py-2 font-semibold uppercase text-[14px]">{industry}</li>
+                      <li key={industry} className="pill pill-soft !py-2 !px-4 !text-[14px]">{industry}</li>
                     ))}
                   </ul>
                 </div>
               )}
               <div>
-                <h2 className="font-display text-[44px] uppercase mb-8">Frequently asked questions</h2>
+                <h2 className="display-3 leading-[1] mb-8">Frequently asked questions</h2>
                 <FaqAccordion faqs={faqs.map(([q, a]) => ({ q, a: renderInline(a) }))} />
               </div>
             </div>
             <aside data-hide-whatsapp className="flex flex-col gap-6 lg:sticky lg:top-[100px]">
-              <section className="bg-[#08330d] text-white p-7">
-                <p className="text-[14px] font-semibold leading-[23.8px] tracking-[-0.5px] uppercase text-[#7ae559] mb-3">
+              <section className="bg-pine-900 text-paper p-7" data-cursor-theme="dark">
+                <p className="text-[14px] font-semibold leading-[23.8px] tracking-[-0.5px] uppercase text-lime-500 mb-3">
                   [ Talk to us ]
                 </p>
-                <h2 className="font-display text-[32px] leading-none uppercase mb-3">Start a project</h2>
+                <h2 className="display-4 leading-none mb-3">Start a project</h2>
                 <p className="text-[15px] leading-[25px] mb-6">
                   Tell us your business, city and goal, and we will quote exactly for your scope — no obligation.
                 </p>
                 <div className="flex flex-col gap-3">
-                  <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="bg-[#7ae559] text-[#08330d] px-6 h-[48px] inline-flex items-center justify-center font-semibold uppercase text-[15px] hover:bg-white">WhatsApp us</a>
-                  <Link href="/pricing" className="border-2 border-white px-6 h-[48px] inline-flex items-center justify-center font-semibold uppercase text-[15px] hover:bg-white hover:text-[#08330d]">See pricing</Link>
+                  <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn btn-lime w-full">WhatsApp us</a>
+                  <Link href="/pricing" className="btn btn-outline-light w-full">See pricing</Link>
                 </div>
               </section>
               {relatedReading.length > 0 && (
-                <section className="bg-[#f3f7f6] p-7">
-                  <h2 className="font-display text-[32px] uppercase mb-4">Related reading</h2>
+                <section className="bg-mint-50 p-7">
+                  <h2 className="display-4 leading-none mb-4">Related reading</h2>
                   <ul className="flex flex-col gap-3 list-none m-0 p-0">
                     {relatedReading.map(([label, href]) => (
                       <li key={href}>
-                        <Link href={href} className="font-semibold text-[16px] leading-[24px] underline decoration-[#7ae559] decoration-4 underline-offset-4">{label}</Link>
+                        <Link href={href} className="font-semibold text-[16px] leading-[24px] underline decoration-lime-500 decoration-4 underline-offset-4">{label}</Link>
                       </li>
                     ))}
                   </ul>
                 </section>
               )}
-              <nav aria-label="Related services" className="bg-[#f3f7f6] p-7">
-                <h2 className="font-display text-[32px] uppercase mb-4">Related services</h2>
+              <nav aria-label="Related services" className="bg-mint-50 p-7">
+                <h2 className="display-4 leading-none mb-4">Related services</h2>
                 <ul className="flex flex-col gap-3 list-none m-0 p-0">
                   {related.map(([label, href]) => (
                     <li key={href}>
-                      <Link href={href} className="font-semibold uppercase text-[14px] underline decoration-[#7ae559] decoration-4 underline-offset-4">{label}</Link>
+                      <Link href={href} className="font-semibold uppercase text-[14px] underline decoration-lime-500 decoration-4 underline-offset-4">{label}</Link>
                     </li>
                   ))}
                 </ul>

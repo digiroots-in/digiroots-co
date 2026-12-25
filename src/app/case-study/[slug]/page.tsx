@@ -53,10 +53,10 @@ export default async function CaseStudyDetailPage({
 
   if (!cs) {
     return (
-      <div id="top" className="min-h-screen bg-[#08330d] text-white">
+      <div id="top" className="min-h-screen bg-pine-900 text-paper">
         <Navbar />
         <main className="flex items-center justify-center min-h-screen">
-          <p className="text-[20px] uppercase text-[#7ae559]">CASE STUDY NOT FOUND</p>
+          <p className="text-[20px] uppercase text-lime-500">CASE STUDY NOT FOUND</p>
         </main>
         <Footer />
       </div>
@@ -64,30 +64,30 @@ export default async function CaseStudyDetailPage({
   }
 
   return (
-    <div id="top" className="min-h-screen bg-[#08330d] text-white">
+    <div id="top" className="min-h-screen bg-pine-900 text-paper">
       <Navbar />
 
       <main>
-        <section className="w-full px-[20px] md:px-[30px] pt-[140px] pb-[147px]">
-          <div className="max-w-[1296px] mx-auto">
-            <span className="text-[14px] font-semibold tracking-[-0.5px] uppercase text-[#7ae559] mb-4 inline-block">
+        <section className="page-shell w-full page-top section-y">
+          <div className="page-container">
+            <span className="text-[14px] font-semibold tracking-[-0.5px] uppercase text-lime-500 mb-4 inline-block">
               GROWTH CASE STUDY
             </span>
-            <span className="font-display text-[92px] leading-[1] tracking-[-2px] uppercase text-white mb-8">
+            <span className="display-2 text-lime-500 mb-2 block">
               {cs.metric}
             </span>
-            <h1 className="font-display text-[92px] leading-[0.95] tracking-[-2px] uppercase text-white mb-8">
+            <h1 className="display-2 text-paper mb-8">
               {cs.title}
             </h1>
-            <span className="text-[16px] font-normal tracking-[-0.5px] uppercase text-[#d5ebd3] mb-6 inline-block">
+            <span className="text-[16px] font-normal tracking-[-0.5px] uppercase text-mint-100 mb-6 inline-block">
               {cs.subtitle}
             </span>
-            <p className="text-[20px] font-medium leading-[34px] tracking-[-0.5px] uppercase text-white max-w-[720px] mb-12">
+            <p className="text-[20px] font-medium leading-[34px] tracking-[-0.5px] uppercase text-paper max-w-[720px] mb-12">
               {cs.desc}
             </p>
             <Link
               href="/case-study"
-              className="text-[16px] font-medium tracking-[-0.4px] uppercase text-[#7ae559] hover:text-white transition-colors"
+              className="text-[16px] font-medium tracking-[-0.4px] uppercase text-lime-500 hover:text-paper transition-colors"
             >
               ← BACK TO CASE STUDIES
             </Link>

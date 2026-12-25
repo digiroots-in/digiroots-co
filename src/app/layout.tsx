@@ -63,10 +63,10 @@ export default function RootLayout({
       lang="en"
       className={`${bebasNeue.variable} ${inter.variable} ${plusJakarta.variable}`}
     >
-      <body className="bg-white text-black antialiased selection:bg-[#7ae559] selection:text-[#08330d]">
+      <body className="bg-paper text-ink antialiased selection:bg-lime-500 selection:text-pine-800">
         <GoogleTagManagerNoScript />
         <GoogleTagManager />
-        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-[#7ae559] focus:text-black focus:px-4 focus:py-2 font-semibold">Skip to content</a>
+        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-lime-500 focus:text-ink focus:px-4 focus:py-2 font-semibold">Skip to content</a>
         <DeferredEffects />
         <StructuredData>{children}</StructuredData>
         <MobileCtaBar />

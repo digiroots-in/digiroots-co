@@ -7,20 +7,20 @@ export const metadata: Metadata = pageMetadata({ title: "Pricing — Website & D
 
 export default function PricingPage() {
   return (
-    <div id="top" className="min-h-screen bg-white text-black">
+    <div id="top" className="min-h-screen bg-paper text-ink">
       <Navbar />
 
       <main>
-        <section className="w-full px-[20px] md:px-[30px] pt-[140px] xl:pt-[194px] pb-[42px] flex flex-col gap-20">
-          <div className="px-[20px] md:px-[30px] max-w-[1296px] w-full mx-auto flex flex-col gap-4">
-            <p className="text-[14px] font-semibold leading-[23.8px] tracking-[-0.5px] uppercase text-[#08330d]">
+        <section className="page-shell w-full page-top section-y flex flex-col gap-12 md:gap-16">
+          <div className="page-container flex flex-col gap-4">
+            <p className="text-[14px] font-semibold leading-[23.8px] tracking-[-0.5px] uppercase text-pine-800">
               [ PRICING ]
             </p>
-            <h1 className="font-display text-[194px] xl:text-[250px] leading-[0.95] tracking-[-2px] uppercase text-black m-0">
+            <h1 className="display-1 text-ink m-0">
               PRICING
             </h1>
           </div>
-          <div className="px-[20px] md:px-[30px] max-w-[1296px] w-full mx-auto grid grid-cols-1 lg:grid-cols-3 gap-12">
+          <div className="page-container grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
             {[
               {
                 title: "WEB DESIGN & DEVELOPMENT",
@@ -37,23 +37,23 @@ export default function PricingPage() {
                 price: "STARTING AT ₹50,000",
                 desc: "FULL-FUNNEL PERFORMANCE CAMPAIGNS, SEO, AND VISUAL IDENTITIES.",
               },
-            ].map((plan) => (
+            ].map((plan, i) => (
               <div
                 key={plan.title}
-                className="flex flex-col gap-6 p-8 bg-[#f2f7f2] rounded-none border border-transparent"
+                className={`flex flex-col gap-6 p-8 rounded-none border-t-4 transition-colors ${i === 1 ? "bg-pine-900 text-paper border-lime-500" : "bg-mint-50 border-sage-300 hover:border-lime-500"}`} data-cursor-theme={i === 1 ? "dark" : undefined}
               >
-                <h3 className="font-display text-[48px] leading-[1.1] tracking-[-0.5px] uppercase text-black m-0">
+                <h3 className={`display-3 m-0 ${i === 1 ? "text-paper" : "text-ink"}`}>
                   {plan.title}
                 </h3>
-                <p className="text-[20px] font-medium leading-[34px] tracking-[-0.5px] uppercase text-[#08330d]">
+                <p className={`text-[20px] font-medium leading-[34px] tracking-[-0.5px] uppercase ${i === 1 ? "text-lime-500" : "text-pine-800"}`}>
                   {plan.price}
                 </p>
-                <p className="text-[16px] font-normal leading-[27.2px] tracking-[-0.5px] uppercase text-[#2f332f]">
+                <p className={`text-[16px] font-normal leading-[27.2px] tracking-[-0.5px] uppercase ${i === 1 ? "text-mint-100" : "text-pine-950"}`}>
                   {plan.desc}
                 </p>
                 <a
                   href="/contact"
-                  className="w-[190px] h-[52px] bg-[#08330d] text-white px-[22px] inline-flex items-center justify-center gap-[6px] text-[16px] font-medium tracking-[-0.5px] uppercase hover:bg-[#7ae559] hover:text-black transition-colors duration-300"
+                  className="btn btn-primary w-[190px] h-[52px] text-[16px] mt-auto"
                 >
                   GET STARTED
                 </a>

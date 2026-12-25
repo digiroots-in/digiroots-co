@@ -46,7 +46,7 @@ export function FeatureRibbonCards({ items }: FeatureRibbonCardsProps) {
               style={{
                 flexGrow: isActive ? 2.4 : 1,
                 flexBasis: 0,
-                backgroundColor: "#0a0a0a",
+                backgroundColor: "#090D08",
               }}
             >
               {/* Background Image — bright and sharp, only a light grade */}
@@ -69,20 +69,20 @@ export function FeatureRibbonCards({ items }: FeatureRibbonCardsProps) {
                 className="absolute inset-0 pointer-events-none"
                 style={{
                   background:
-                    "linear-gradient(180deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.04) 42%, rgba(0,0,0,0.72) 100%)",
+                    "linear-gradient(180deg, rgba(9,13,8,0.28) 0%, rgba(9,13,8,0.04) 42%, rgba(9,13,8,0.72) 100%)",
                 }}
               />
 
               {/* Top: eyebrow on one line, accent pill beneath it */}
               <div className="relative z-10 flex flex-col items-start gap-2.5">
                 <span
-                  className="whitespace-nowrap text-[11px] xl:text-[12px] font-semibold tracking-[0.02em] text-white uppercase [text-shadow:0_1px_8px_rgba(0,0,0,0.55)]"
+                  className="whitespace-nowrap text-[11px] xl:text-[12px] font-semibold tracking-[0.02em] text-paper uppercase [text-shadow:0_1px_8px_rgba(9,13,8,0.55)]"
                   style={{ fontFamily: "var(--font-inter), sans-serif" }}
                 >
                   {item.eyebrow}
                 </span>
                 <span
-                  className="shrink-0 whitespace-nowrap px-3 py-1.5 text-[12px] font-semibold tracking-[-0.3px] text-black uppercase"
+                  className="shrink-0 whitespace-nowrap px-3 py-1.5 text-[12px] font-semibold tracking-[-0.3px] text-ink uppercase"
                   style={{
                     backgroundColor: item.accent,
                     fontFamily: "var(--font-inter), sans-serif",
@@ -96,7 +96,7 @@ export function FeatureRibbonCards({ items }: FeatureRibbonCardsProps) {
               <div className="relative z-10 flex flex-col gap-3">
                 <div className="flex min-h-[58px] md:min-h-[92px] items-end">
                   <h3
-                    className="m-0 uppercase leading-[1.02] text-white transition-[font-size] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    className="m-0 uppercase leading-[1.02] text-paper transition-[font-size] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
                     style={{
                       fontFamily: "var(--font-bebas), sans-serif",
                       fontSize: isActive
@@ -117,7 +117,7 @@ export function FeatureRibbonCards({ items }: FeatureRibbonCardsProps) {
                   }`}
                 >
                   <p
-                    className="text-white/90 text-[15px] leading-[1.6] tracking-[-0.2px] mb-3 max-w-[460px]"
+                    className="text-paper/90 text-[15px] leading-[1.6] tracking-[-0.2px] mb-3 max-w-[460px]"
                     style={{ fontFamily: "var(--font-inter), sans-serif" }}
                   >
                     {item.description}
@@ -126,7 +126,7 @@ export function FeatureRibbonCards({ items }: FeatureRibbonCardsProps) {
                     href={item.href}
                     target={item.href.startsWith("http") ? "_blank" : undefined}
                     rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                    className="inline-flex items-center gap-1.5 text-white text-[14px] font-medium uppercase tracking-[-0.3px] hover:opacity-75 transition-opacity"
+                    className="inline-flex items-center gap-1.5 text-paper text-[14px] font-medium uppercase tracking-[-0.3px] hover:opacity-75 transition-opacity"
                     style={{ fontFamily: "var(--font-inter), sans-serif" }}
                   >
                     See this service <ArrowUpRight className="w-4 h-4" aria-hidden="true" />

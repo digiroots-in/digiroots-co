@@ -34,13 +34,13 @@ export function FaqAccordion({
     setOpenIndex((prev) => (prev === index ? null : index));
 
   return (
-    <div className="border-b border-black/15">
+    <div className="border-b border-ink/15">
       {faqs.map((faq, i) => {
         const isOpen = openIndex === i;
         const buttonId = `${baseId}-faq-button-${i}`;
         const panelId = `${baseId}-faq-panel-${i}`;
         return (
-          <div key={faq.q} className="border-t border-black/15">
+          <div key={faq.q} className="border-t border-ink/15">
             <h3 className="m-0">
               <button
                 type="button"
@@ -50,12 +50,12 @@ export function FaqAccordion({
                 onClick={() => toggle(i)}
                 className="group flex w-full items-center justify-between gap-6 py-5 text-left cursor-pointer"
               >
-                <span className="text-[18px] font-bold tracking-[-0.3px] text-black transition-colors duration-300 group-hover:text-[#08330d]">
+                <span className="text-[18px] font-bold tracking-[-0.3px] text-ink transition-colors duration-300 group-hover:text-pine-800">
                   {faq.q}
                 </span>
                 <span
                   aria-hidden="true"
-                  className="flex h-9 w-9 shrink-0 items-center justify-center border-2 border-[#08330d] bg-[#e5efe5] text-[#08330d] transition-colors duration-300 group-hover:bg-[#7ae559]"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center border-2 border-leaf-600 bg-mint-100 text-pine-800 transition-colors duration-300 group-hover:bg-lime-500 group-hover:border-lime-500"
                 >
                   <Plus
                     className={`h-4 w-4 transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`}
@@ -76,7 +76,7 @@ export function FaqAccordion({
               }`}
             >
               <div className="min-h-0 overflow-hidden">
-                <div className="pb-6 pr-10 text-[16px] leading-[27px] text-[#2f2e31]">
+                <div className="pb-6 pr-10 text-[16px] leading-[27px] text-pine-900">
                   {faq.a}
                 </div>
               </div>

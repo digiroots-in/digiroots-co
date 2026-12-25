@@ -17,13 +17,13 @@ const MAGICEYE_FALLBACK =
   "data:image/svg+xml," +
   encodeURIComponent(
     `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520">` +
-      `<rect width="800" height="520" fill="#08330d"/>` +
-      `<rect x="48" y="48" width="704" height="424" fill="none" stroke="#7ae559" stroke-width="3" opacity="0.55"/><circle cx="660" cy="96" r="150" fill="#7ae559" opacity="0.22"/>` +
-      `<circle cx="120" cy="440" r="110" fill="#d5ebd3" opacity="0.18"/>` +
-      `<circle cx="400" cy="196" r="54" fill="none" stroke="#7ae559" stroke-width="10"/>` +
-      `<circle cx="400" cy="196" r="16" fill="#7ae559"/>` +
-      `<text x="400" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-size="58" font-weight="700" letter-spacing="2" fill="#ffffff">MAGICEYE 3D</text>` +
-      `<text x="400" y="378" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="600" letter-spacing="4" fill="#d5ebd3">INTERACTIVE 3D VISUALIZATION</text>` +
+      `<rect width="800" height="520" fill="#0D451F"/>` +
+      `<rect x="48" y="48" width="704" height="424" fill="none" stroke="#78B828" stroke-width="3" opacity="0.55"/><circle cx="660" cy="96" r="150" fill="#78B828" opacity="0.22"/>` +
+      `<circle cx="120" cy="440" r="110" fill="#E5F7DD" opacity="0.18"/>` +
+      `<circle cx="400" cy="196" r="54" fill="none" stroke="#78B828" stroke-width="10"/>` +
+      `<circle cx="400" cy="196" r="16" fill="#78B828"/>` +
+      `<text x="400" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-size="58" font-weight="700" letter-spacing="2" fill="#FAFEF3">MAGICEYE 3D</text>` +
+      `<text x="400" y="378" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="600" letter-spacing="4" fill="#E5F7DD">INTERACTIVE 3D VISUALIZATION</text>` +
       `</svg>`
   );
 
@@ -81,10 +81,10 @@ export function GlassFolderGrid() {
             spring={{ stiffness: 260, damping: 28, stagger: 38 }}
             customColors
             colors={{
-              text: "#08330d",
-              muted: "#2f332f",
-              button: "#08330d",
-              icon: "#ffffff",
+              text: "#0D451F",
+              muted: "#12260F",
+              button: "#0D451F",
+              icon: "#FAFEF3",
             }}
           />
         </div>

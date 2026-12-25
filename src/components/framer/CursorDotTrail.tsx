@@ -29,8 +29,8 @@ interface TrailPoint {
  * / editable text and while text is selected. Fine-pointer only.
  */
 export function CursorDotTrail({
-  color = "#000000",
-  colorInverted = "#ffffff",
+  color = "#090D08",
+  colorInverted = "#FAFEF3",
   size = 8,
   hoverSize = 18,
   borderWidth = 1,

@@ -38,7 +38,7 @@ function RevealWord({ word, progress, range, mutedColor, primaryColor, isLast }:
 export function TextRevealOnScroll({
   text,
   mutedColor = "rgba(47, 46, 49, 0.22)",
-  primaryColor = "#000000",
+  primaryColor = "#090D08",
   className = "",
   style,
 }: TextRevealOnScrollProps) {

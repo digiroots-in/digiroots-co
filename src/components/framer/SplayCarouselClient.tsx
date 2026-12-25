@@ -6,8 +6,8 @@ import type { CreativeSlide } from "@/data/digiroots";
 const SplayDynamic = dynamic(() => import("@/components/framer/Splay"), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-[400px] sm:h-[480px] md:h-[560px] xl:h-[640px] bg-[#f2f7f2] flex items-center justify-center">
-      <span className="text-[14px] font-semibold uppercase tracking-[-0.5px] text-[#08330d]">
+    <div className="w-full h-[400px] sm:h-[480px] md:h-[560px] xl:h-[640px] bg-mint-50 flex items-center justify-center">
+      <span className="text-[14px] font-semibold uppercase tracking-[-0.5px] text-pine-800">
         LOADING CREATIVES...
       </span>
     </div>
@@ -25,7 +25,7 @@ export function SplayCarouselClient({ slides }: { slides: CreativeSlide[] }) {
     <div className="relative w-full h-[400px] sm:h-[480px] md:h-[560px] xl:h-[640px]">
       <SplayDynamic
         items={items}
-        background="#f2f7f2"
+        background="#F0FBE8"
         cardRadius={6}
         sheet={{
           width: 280,
@@ -33,7 +33,7 @@ export function SplayCarouselClient({ slides }: { slides: CreativeSlide[] }) {
           gap: 48,
           centerY: 50,
           fit: "fill",
-          fill: "#e5efe5",
+          fill: "#E5F7DD",
         }}
         bend={{
           flatZone: 48,
