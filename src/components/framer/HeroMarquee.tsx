@@ -5,67 +5,45 @@ import Image from "next/image";
 import type { CreativeSlide } from "@/data/digiroots";
 
 /**
- * Hero creative carousel — original Splay style, obviously present.
- *
- * The original WebGL Splay shader (Splay.js, settings in
- * SplayCarouselClient) warps a cylindrical sheet: cards are flat and
- * sharp at the centre and bend toward the edges. The bend here is
- * a moderated version of that look (visual QA: the full-strength
- * flare read over-bent and ragged): max rotateY ~22deg, scaleY
- * flare ~1.28, blur <=2px, mild scaleX compression, transform
- * origin at card centre so tops/baselines stay in rhythm.
- * Stage: #f2f7f2, 280x360 cards, 48px gap, 6px radius, #e5efe5
- * fill, no captions. Stage height fits the flared card height
- * (360 x 1.28 = 461px) so cards are never cropped by the stage.
- *
- * Previous attempt applied that bend from an IntersectionObserver +
- * rAF loop measuring getBoundingClientRect; on the preview it never
- * visibly applied and cards rendered flat. This version cannot fail
- * that way:
- *  - SSR ships every card PRE-BENT (inline transform computed from
- *    its slot), so the style is present in a static screenshot and
- *    with no JS at all, while the CSS track animation keeps it
- *    moving as a fallback.
- *  - On mount JS takes over BOTH the scroll and the bend in one rAF
- *    loop started unconditionally (no observer gate), computing
- *    each card's transform from its logical position — centre cards
- *    flat/sharp, edge cards rotateY-bent, taller, compressed,
- *    blurred and shaded, updated every frame as they travel.
- *  - Pauses on hover/focus/touch and offscreen; reduced-motion
- *    becomes a manually scrollable strip (bend still applied).
+ * Hero creative carousel — Framer "Splay" original, recreated in DOM.
+ * Source: https://framer.com/m/Splay-hCMXTwykOy7K.js@gAZ7qYjJgENYa907iOIe
+ * (vendored WebGL version in Splay.js; parameters below are the
+ * component defaults + this site's sheet settings from
+ * SplayCarouselClient). Shader math translated 1:1:
+ *  - sheet: 280x360 cards, 48px gap, 6px radius, #e5efe5 fill,
+ *    #f2f7f2 stage, centre Y 50%
+ *  - bend: flatZone 48% of half-width, flare 62% (vertical stretch
+ *    1 + 0.62*t^curve), curve 1.7, magnify 40% (horizontal
+ *    compression 1 / (1 + 0.40*t^1.6)), edge blur 14*t^2.2
+ *  - pace: autoplay step every 3.5s, slide time 0.6s easeSwing,
+ *    speed spread 30% (zoom while moving), speed lean 8%
+ * SSR ships cards pre-bent and CSS keeps a fallback scroll, so the
+ * style is present and moving even before/without JS; JS then drives
+ * the original step autoplay + bend together. Pauses on
+ * hover/focus/touch/offscreen; reduced-motion = manual strip.
  */
 const CARD_W = 280;
-const GAP = 32;
+const GAP = 48;
 const PITCH = CARD_W + GAP;
-const SPEED = 55; // px per second
+const STEP_INTERVAL = 3500; // autoplay interval (Framer pace.interval 3.5s)
+const STEP_DURATION = 600; // slide time (pace.duration 0.6s)
 const ASSUMED_HALF = 960; // SSR bend reference (desktop stage half)
 
-/** Splay bend for a card whose centre is dx px from stage centre. */
-function bendStyle(dx: number, half: number) {
-  const dir = dx === 0 ? 0 : Math.sign(dx);
-  // Small flat zone (12% of half-width) so the bend is obvious on
-  // every non-centre card, not only at the extreme edges. Original
-  // shader flatZone was 48%, which reads flat on wide screens.
-  const t = Math.min(
-    1,
-    Math.max(0, (Math.abs(dx) - half * 0.25) / (half * 0.75)),
-  );
-  const stretch = 1 + 0.15 * Math.pow(t, 1.7); // gentle flare (max 1.15)
-  const compress = 1 - 0.04 * Math.pow(t, 1.6); // mild magnify, per-card
-  const rotateY = dir * 13 * Math.pow(t, 1.1);
-  const depth = -28 * t * t;
-  const blur = 1 * t * t;
-  const brightness = 1 - 0.02 * t;
+/** Framer Splay bend for a card whose centre is dx px from stage centre.
+ *  t = edgeT from the shader: 0 inside flatZone (48% of half-width),
+ *  1 at the stage edge. speed/heading add spread+lean while stepping. */
+function bendStyle(dx: number, half: number, speed = 0, heading = 1) {
+  const flat = half * (0.48 + 0.52 * 0.18 * speed); // edgeStart()
+  const t = Math.min(1, Math.max(0, (Math.abs(dx) - flat) / Math.max(half - flat, 1)));
+  const stretch =
+    (1 + 0.62 * Math.pow(t, 1.7)) * // flare 62%, curve 1.7
+    (1 - 0.08 * speed * heading * (dx / Math.max(half, 1))); // lean 8%
+  const compress = 1 / (1 + 0.4 * Math.pow(t, 1.6)); // magnify 40%
+  const blur = 14 * Math.pow(t, 2.2); // edge blur 14
   return {
     t,
-    transform:
-      `perspective(1400px) translateZ(${depth.toFixed(1)}px) ` +
-      `rotateY(${rotateY.toFixed(2)}deg) ` +
-      `scale(${compress.toFixed(3)}, ${stretch.toFixed(3)})`,
-    filter:
-      blur > 0.1
-        ? `blur(${blur.toFixed(2)}px) brightness(${brightness.toFixed(3)})`
-        : `brightness(${brightness.toFixed(3)})`,
+    transform: `scale(${compress.toFixed(3)}, ${stretch.toFixed(3)})`,
+    filter: blur > 0.1 ? `blur(${blur.toFixed(2)}px)` : "none",
   };
 }
 
@@ -81,7 +59,7 @@ function SlideList({
   return (
     <ul
       aria-hidden={duplicate || undefined}
-      className={`flex shrink-0 items-center gap-[32px] pr-[32px] list-none m-0 p-0 ${
+      className={`flex shrink-0 items-center gap-[48px] pr-[48px] list-none m-0 p-0 ${
         duplicate ? "marquee-duplicate" : ""
       }`}
     >
@@ -143,13 +121,13 @@ export function HeroMarquee({ slides }: { slides: CreativeSlide[] }) {
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
-    const applyBend = (offset: number) => {
+    const applyBend = (offset: number, speed = 0) => {
       const half = stage.clientWidth / 2;
       cards.forEach((card, idx) => {
         // Card centre relative to stage centre: track starts with
         // the middle set's first card centred at offset=setWidth.
         const dx = idx * PITCH - offset;
-        const bend = bendStyle(dx, half);
+        const bend = bendStyle(dx, half, speed, 1);
         card.style.transform = bend.transform;
         card.style.filter = bend.filter;
         card.style.setProperty("--bend", bend.t.toFixed(3));
@@ -172,23 +150,42 @@ export function HeroMarquee({ slides }: { slides: CreativeSlide[] }) {
     track.style.animation = "none";
     let offset = setWidth;
     let raf = 0;
-    let last = performance.now();
     let paused = false;
     let onScreen = true;
+    let stepStart = 0;
+    let stepFrom = offset;
+    let nextStepAt = performance.now() + STEP_INTERVAL;
+    const easeSwing = (t: number) =>
+      t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
     const frame = (now: number) => {
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
+      let speed = 0;
       if (!paused && onScreen) {
-        offset += SPEED * dt;
-        if (offset >= setWidth * 2) offset -= setWidth;
+        if (stepStart === 0 && now >= nextStepAt) {
+          stepStart = now;
+          stepFrom = offset;
+        }
+        if (stepStart !== 0) {
+          const t = Math.min(1, (now - stepStart) / STEP_DURATION);
+          offset = stepFrom + PITCH * easeSwing(t);
+          // Normalised slide speed for spread/lean (shader uSpeed).
+          speed = Math.min(1, (t < 0.5 ? 12 * t * t : 3 * Math.pow(-2 * t + 2, 2)) / 3);
+          if (t >= 1) {
+            stepStart = 0;
+            nextStepAt = now + STEP_INTERVAL;
+            if (offset >= setWidth * 2) offset -= setWidth;
+          }
+        }
+      } else {
+        nextStepAt = now + STEP_INTERVAL;
+        if (stepStart !== 0) { stepStart = 0; offset = stepFrom; }
       }
+      const zoom = 1 + 0.3 * speed; // spread 30% while moving
       track.style.transform =
-        `translate3d(${stage.clientWidth / 2 - CARD_W / 2 - offset}px, -50%, 0)`;
-      applyBend(offset);
+        `translate3d(${stage.clientWidth / 2 - CARD_W / 2 - offset * zoom}px, -50%, 0) scaleX(${zoom.toFixed(3)})`;
+      applyBend(offset, speed);
       raf = requestAnimationFrame(frame);
     };
-    // Paint the bent state synchronously before the first frame.
     track.style.transform =
       `translate3d(${stage.clientWidth / 2 - CARD_W / 2 - offset}px, -50%, 0)`;
     applyBend(offset);
@@ -199,7 +196,6 @@ export function HeroMarquee({ slides }: { slides: CreativeSlide[] }) {
     };
     const resume = () => {
       paused = false;
-      last = performance.now();
     };
     stage.addEventListener("pointerenter", pause);
     stage.addEventListener("pointerleave", resume);
@@ -211,7 +207,6 @@ export function HeroMarquee({ slides }: { slides: CreativeSlide[] }) {
     const io = new IntersectionObserver(
       (entries) => {
         onScreen = entries.some((e) => e.isIntersecting);
-        last = performance.now();
       },
       { threshold: 0 },
     );
@@ -232,7 +227,7 @@ export function HeroMarquee({ slides }: { slides: CreativeSlide[] }) {
   return (
     <div
       ref={stageRef}
-      className="splay-stage relative w-full overflow-hidden bg-[#f2f7f2] h-[432px] md:h-[448px] xl:h-[464px]"
+      className="splay-stage relative w-full overflow-hidden bg-[#f2f7f2] h-[520px] md:h-[600px] xl:h-[640px]"
       role="region"
       aria-label="Client creatives carousel"
     >
@@ -242,7 +237,7 @@ export function HeroMarquee({ slides }: { slides: CreativeSlide[] }) {
         style={
           {
             "--splay-set": `${slides.length * PITCH}px`,
-            "--splay-duration": `${(slides.length * PITCH) / SPEED}s`,
+            "--splay-duration": `${slides.length * (STEP_INTERVAL / 1000)}s`,
           } as React.CSSProperties
         }
       >
