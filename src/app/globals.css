@@ -21,7 +21,7 @@
   --accent-mint: #b8e8a8;
 
   /* Layout */
-  --container-max: 1296px;
+  --container-max: 1440px;
   --gutter-desktop: 30px;
   --gutter-mobile: 20px;
   --nav-height: 96px;
@@ -116,7 +116,7 @@ html {
 
 /* UI/UX + performance pass (2026-12-25) */
 html { scroll-behavior: smooth; }
-section[id], div[id="hire-us"] { scroll-margin-top: 88px; }
+section[id], div[id], h1[id], h2[id], h3[id], h4[id], h5[id], h6[id] { scroll-margin-top: 96px; }
 
 /* Auto horizontal-scroll marquee (hero creatives + client logos).
    Pure CSS transform animation: no JS interval, no layout shift.
@@ -146,4 +146,121 @@ section[id], div[id="hire-us"] { scroll-margin-top: 88px; }
   .marquee { overflow-x: auto; scrollbar-width: thin; }
   .marquee-track { animation: none !important; }
   .marquee-fade { -webkit-mask-image: none; mask-image: none; }
+}
+
+/* Hero entrance: CSS-only so hero is never shipped invisible in SSR HTML.
+   Runs without JS/hydration and always ends visible (fill-mode both).
+   Reduced-motion block above collapses duration to ~0. */
+@keyframes hero-rise {
+  from { transform: translateY(10px); }
+  to { transform: translateY(0); }
+}
+.hero-rise {
+  animation: hero-rise 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Eyebrow standard: bracket labels above headings / hero lines. */
+.eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+  color: var(--accent-forest);
+  margin: 0;
+}
+@media (min-width: 768px) {
+  .eyebrow { font-size: 14px; line-height: 23.8px; }
+}
+
+/* Consistent horizontal margin standard (blog, services, landings,
+   footer, nav): one gutter scale + one container width everywhere.
+   .page-shell = outer gutter, .page-container = centred content edge,
+   .page-prose = reading width CENTRED in the container, so margins
+   balance on both sides instead of a lopsided left column with a
+   large empty right side. */
+.page-shell { padding-inline: var(--gutter-mobile); }
+@media (min-width: 768px) {
+  .page-shell { padding-inline: var(--gutter-desktop); }
+}
+.page-container { width: 100%; max-width: var(--container-max); margin-inline: auto; }
+.page-prose { width: 100%; max-width: 860px; margin-inline: auto; }
+
+/* Original Splay hero carousel, CSS motion (see HeroMarquee.tsx).
+   Track starts with the first 280px card centred, auto-scrolls
+   horizontally by exactly one slide set, then loops seamlessly.
+   Pauses on hover/focus/touch. No JS needed for the movement. */
+@keyframes splay-scroll {
+  /* Start one full set in, so cards fill BOTH sides of centre and
+     the loop point is invisible. */
+  from { transform: translate3d(calc(50vw - 140px - var(--splay-set, 1968px)), -50%, 0); }
+  to { transform: translate3d(calc(50vw - 140px - var(--splay-set, 1968px) * 2), -50%, 0); }
+}
+/* Cylindrical shading on bent edge cards (see HeroMarquee --bend). */
+.splay-card-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg,
+    rgba(4, 40, 10, calc(var(--bend, 0) * 0.14)),
+    transparent 38%,
+    rgba(255, 255, 255, calc(var(--bend, 0) * 0.06)) 55%,
+    transparent 68%,
+    rgba(4, 40, 10, calc(var(--bend, 0) * 0.14)));
+}
+.splay-card { transform-origin: center; }
+.splay-track {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  display: flex;
+  width: max-content;
+  animation: splay-scroll var(--splay-duration, 42s) linear infinite;
+  will-change: transform;
+}
+.splay-stage:hover .splay-track,
+.splay-stage:focus-within .splay-track,
+.splay-stage:active .splay-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  /* Manual strip: no auto-scroll, each slide shown once. */
+  .splay-stage { overflow-x: auto; scrollbar-width: thin; }
+  .splay-track {
+    position: static;
+    animation: none !important;
+    transform: none;
+    height: 100%;
+    align-items: center;
+    padding-inline: var(--gutter-mobile);
+  }
+}
+
+/* Floating WhatsApp button entrance (desktop, see WhatsAppFloat).
+   Fill-mode both ends fully visible; reduced-motion collapses it. */
+@keyframes whatsapp-rise {
+  from { transform: translateY(8px); }
+  to { transform: translateY(0); }
+}
+.whatsapp-float {
+  animation: whatsapp-rise 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Safe scroll-reveal (see Reveal.tsx): pending state is only ever
+   added by JS to below-viewport elements after mount; SSR HTML and
+   no-JS rendering are always fully visible. */
+.reveal-pending {
+  opacity: 0;
+  transform: translateY(var(--reveal-y, 28px));
+}
+.reveal-in {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-pending { opacity: 1; transform: none; }
+  .reveal-in { transition: none; }
+  /* Manual-scroll marquee: show each slide once, not the loop copy. */
+  .marquee-duplicate { display: none; }
 }

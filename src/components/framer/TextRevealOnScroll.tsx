@@ -19,11 +19,13 @@ interface WordProps {
   primaryColor: string;
 }
 
-function RevealWord({ word, progress, range, mutedColor, primaryColor }: WordProps) {
+function RevealWord({ word, progress, range, mutedColor, primaryColor, isLast }: WordProps & { isLast?: boolean }) {
   const color = useTransform(progress, range, [mutedColor, primaryColor]);
 
   return (
-    <motion.span style={{ color, display: "inline-block", marginRight: "0.28em" }}>
+    <motion.span
+      style={{ color, display: "inline-block", marginRight: isLast ? 0 : "0.28em" }}
+    >
       {word}
     </motion.span>
   );
@@ -61,6 +63,7 @@ export function TextRevealOnScroll({
             range={[start, end]}
             mutedColor={mutedColor}
             primaryColor={primaryColor}
+            isLast={index === words.length - 1}
           />
         );
       })}

@@ -12,6 +12,17 @@ export function generateStaticParams() {
   return BLOG_POSTS.map((post) => ({ slug: post.slug }));
 }
 
+/**
+ * Short cover titles (not the full H1): few words at large type stay
+ * legible at blog-card size (~400px wide, a third of the 1200px cover)
+ * and do not duplicate the post heading verbatim above the fold.
+ */
+const COVER_TITLES: Record<string, string> = {
+  "digital-marketing-cost-kolhapur": "Digital marketing cost in Kolhapur",
+  "how-to-choose-digital-marketing-agency-kolhapur": "Choosing an agency in Kolhapur",
+  "website-cost-kolhapur": "Website cost in Kolhapur",
+};
+
 const ACCENTS: Record<string, string> = {
   "Digital Marketing": "#7ae559",
   "Agency Guide": "#b8e8a8",
@@ -25,7 +36,7 @@ export default async function BlogCoverImage({
 }) {
   const { slug } = await params;
   const post = getBlogPost(slug);
-  const title = post?.title ?? "Digiroots Guides";
+  const title = COVER_TITLES[slug] ?? post?.category ?? "Digiroots Guides";
   const category = post?.category ?? "Guides";
   const accent = ACCENTS[category] ?? "#7ae559";
 
@@ -40,7 +51,7 @@ export default async function BlogCoverImage({
           justifyContent: "space-between",
           backgroundColor: "#08330d",
           color: "#ffffff",
-          padding: "64px 72px",
+          padding: "72px 80px",
           fontFamily: "sans-serif",
           position: "relative",
         }}
@@ -72,35 +83,32 @@ export default async function BlogCoverImage({
           }}
         />
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <div style={{ display: "flex", alignItems: "baseline", fontSize: 44, fontWeight: 700, letterSpacing: -1.5 }}>
+          <div style={{ display: "flex", alignItems: "baseline", fontSize: 56, fontWeight: 700, letterSpacing: -1.5 }}>
             <span>digiroots</span>
-            <span style={{ width: 13, height: 13, borderRadius: 9999, backgroundColor: "#7ae559", marginLeft: 5, display: "flex" }} />
+            <span style={{ width: 16, height: 16, borderRadius: 9999, backgroundColor: "#7ae559", marginLeft: 5, display: "flex" }} />
           </div>
           <div
             style={{
               display: "flex",
               backgroundColor: accent,
               color: "#08330d",
-              fontSize: 24,
+              fontSize: 32,
               fontWeight: 700,
               letterSpacing: 1,
               textTransform: "uppercase",
-              padding: "10px 18px",
+              padding: "14px 24px",
             }}
           >
             {category}
           </div>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 22, maxWidth: 980 }}>
-          <div style={{ display: "flex", width: 96, height: 10, backgroundColor: accent }} />
-          <div style={{ fontSize: title.length > 58 ? 62 : 72, fontWeight: 700, lineHeight: 1.08, letterSpacing: -1 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 28, maxWidth: 1020 }}>
+          <div style={{ display: "flex", width: 128, height: 14, backgroundColor: accent }} />
+          <div style={{ fontSize: title.length > 34 ? 88 : 104, fontWeight: 700, lineHeight: 1.04, letterSpacing: -1 }}>
             {title}
           </div>
         </div>
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, color: "#b8e8a8" }}>
-          <span>Guide for Kolhapur &amp; Pune businesses</span>
-          <span>digiroots.co/blog</span>
-        </div>
+        <div style={{ display: "flex", width: "100%", height: 14, backgroundColor: accent }} />
       </div>
     ),
     { ...size },

@@ -140,7 +140,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     slug: "bespoke-brand-campaigns",
     title: "SOCIAL & BRAND SUITE",
-    subtitle: "SOCIAL & BRAND CAMPAIGNS FOR REGIONAL BRANDS",
+    subtitle: "HIGH-CONVERTING CAMPAIGNS FOR 6+ REGIONAL LEADERS",
     url: "https://www.instagram.com/bespoke.design_/",
     tags: ["SOCIAL MEDIA", "CONTENT", "GROWTH"],
     accent: "#d5ebd3",
@@ -248,11 +248,11 @@ export const CLIENT_WORKS: ClientWork[] = [
 export const SERVICES_RIBBON = [
   {
     id: "service-web",
-    eyebrow: "01 / Websites",
-    title: "Web design & development",
+    eyebrow: "01 / WEB ENGINEERING",
+    title: "WEB DESIGN & DEVELOPMENT",
     description:
-      "Fast, clear websites that load quickly on any phone and turn visitors into calls and WhatsApp enquiries.",
-    cta: "Websites",
+      "HIGH-SPEED NEXT.JS & REACT PLATFORMS ENGINEERED FOR CONVERSION, ACCESSIBILITY, AND SCALE.",
+    cta: "WEB & UI",
     href: "/website-development-kolhapur",
     accent: "#7ae559",
     image:
@@ -260,11 +260,11 @@ export const SERVICES_RIBBON = [
   },
   {
     id: "service-social",
-    eyebrow: "02 / Social & creatives",
-    title: "Social media & reels",
+    eyebrow: "02 / GRAPHIC & SOCIAL STUDIO",
+    title: "SOCIAL MEDIA & CREATIVES",
     description:
-      "Posts, reels and Instagram brand systems your customers actually stop for — planned and published consistently.",
-    cta: "Social",
+      "SCROLL-STOPPING GRAPHIC DESIGN, REELS PRODUCTION, AND INSTAGRAM BRAND SYSTEMS THAT BUILD LOYALTY.",
+    cta: "CREATIVES",
     href: "/social-media-marketing-kolhapur",
     accent: "#d5ebd3",
     image:
@@ -272,11 +272,11 @@ export const SERVICES_RIBBON = [
   },
   {
     id: "service-growth",
-    eyebrow: "03 / Branding & ads",
-    title: "Branding, SEO & ads",
+    eyebrow: "03 / STRATEGY & PERFORMANCE",
+    title: "BRANDING & GROWTH",
     description:
-      "Identities, Google visibility and Meta/Google ad campaigns that turn attention into enquiries you can measure.",
-    cta: "Growth",
+      "FULL-FUNNEL PERFORMANCE CAMPAIGNS, SEO, AND VISUAL IDENTITIES THAT TURN ATTENTION INTO REVENUE.",
+    cta: "GROWTH",
     href: "/digital-marketing-agency-kolhapur",
     accent: "#7ae559",
     image:

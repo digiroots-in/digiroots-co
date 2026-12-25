@@ -22,6 +22,9 @@ interface FeatureRibbonCardsProps {
 /**
  * Ported from Framer module FeatureRibbonCards-MIh7kP.js
  * Expanding flex-ribbon horizontal cards on desktop/tablet, stacked on mobile.
+ * Collapsed cards keep a single-line eyebrow with the accent pill stacked
+ * beneath it (never overlapping), and titles sit in a fixed-height,
+ * bottom-aligned slot so every card shares the same baseline.
  */
 export function FeatureRibbonCards({ items }: FeatureRibbonCardsProps) {
   const [activeIndex, setActiveIndex] = useState<number>(0);
@@ -39,44 +42,47 @@ export function FeatureRibbonCards({ items }: FeatureRibbonCardsProps) {
               tabIndex={0}
               role="button"
               aria-expanded={isActive}
-              className="relative overflow-hidden cursor-pointer outline-none flex flex-col justify-between p-6 md:p-8 min-h-[260px] md:min-h-0 transition-[flex-grow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              className="relative overflow-hidden cursor-pointer outline-none flex flex-col justify-between p-5 md:p-6 xl:p-8 min-h-[260px] md:min-h-0 transition-[flex-grow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
               style={{
                 flexGrow: isActive ? 2.4 : 1,
                 flexBasis: 0,
                 backgroundColor: "#0a0a0a",
               }}
             >
-              {/* Background Image */}
+              {/* Background Image — bright and sharp, only a light grade */}
               <Image
                 src={item.image}
                 alt={`${item.title} — Digiroots service`}
                 fill
-                sizes="(max-width: 768px) 100vw, 55vw"
+                sizes="(max-width: 768px) 100vw, 60vw"
+                quality={85}
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out"
                 style={{
-                  transform: isActive ? "scale(1.04)" : "scale(1)",
-                  filter: isActive ? "brightness(0.55)" : "brightness(0.38)",
+                  transform: isActive ? "scale(1.03)" : "scale(1)",
+                  filter: isActive
+                    ? "brightness(0.86) saturate(1.06)"
+                    : "brightness(0.72) saturate(1.02)",
                 }}
               />
-              {/* Scrim */}
+              {/* Scrim — just enough at the foot for the title to read */}
               <div
                 className="absolute inset-0 pointer-events-none"
                 style={{
                   background:
-                    "linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.15) 45%, rgba(0,0,0,0.82) 100%)",
+                    "linear-gradient(180deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.04) 42%, rgba(0,0,0,0.72) 100%)",
                 }}
               />
 
-              {/* Top Row: Eyebrow + Accent Tag */}
-              <div className="relative z-10 flex items-center justify-between gap-3">
+              {/* Top: eyebrow on one line, accent pill beneath it */}
+              <div className="relative z-10 flex flex-col items-start gap-2.5">
                 <span
-                  className="text-[13px] font-semibold tracking-[-0.5px] text-white/85 uppercase"
+                  className="whitespace-nowrap text-[11px] xl:text-[12px] font-semibold tracking-[0.02em] text-white uppercase [text-shadow:0_1px_8px_rgba(0,0,0,0.55)]"
                   style={{ fontFamily: "var(--font-inter), sans-serif" }}
                 >
                   {item.eyebrow}
                 </span>
                 <span
-                  className="px-3 py-1.5 text-[12px] font-semibold tracking-[-0.3px] text-black uppercase"
+                  className="shrink-0 whitespace-nowrap px-3 py-1.5 text-[12px] font-semibold tracking-[-0.3px] text-black uppercase"
                   style={{
                     backgroundColor: item.accent,
                     fontFamily: "var(--font-inter), sans-serif",
@@ -86,24 +92,28 @@ export function FeatureRibbonCards({ items }: FeatureRibbonCardsProps) {
                 </span>
               </div>
 
-              {/* Bottom Row: Title + Expandable Description */}
+              {/* Bottom: title in a fixed slot so baselines align */}
               <div className="relative z-10 flex flex-col gap-3">
-                <h3
-                  className="text-white uppercase m-0 leading-[1.05]"
-                  style={{
-                    fontFamily: "var(--font-bebas), sans-serif",
-                    fontSize: "clamp(32px, 3.2vw, 48px)",
-                    letterSpacing: "-0.5px",
-                  }}
-                >
-                  {item.title}
-                </h3>
+                <div className="flex min-h-[58px] md:min-h-[92px] items-end">
+                  <h3
+                    className="m-0 uppercase leading-[1.02] text-white transition-[font-size] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    style={{
+                      fontFamily: "var(--font-bebas), sans-serif",
+                      fontSize: isActive
+                        ? "clamp(36px, 3.4vw, 48px)"
+                        : "clamp(28px, 2.2vw, 34px)",
+                      letterSpacing: "-0.5px",
+                    }}
+                  >
+                    {item.title}
+                  </h3>
+                </div>
 
                 <div
                   className={`transition-all duration-400 overflow-hidden ${
                     isActive
                       ? "max-h-40 opacity-100 translate-y-0"
-                      : "max-h-24 md:max-h-0 md:opacity-0 md:translate-y-2"
+                      : "max-h-24 md:max-h-40 md:opacity-0 md:translate-y-2 md:invisible"
                   }`}
                 >
                   <p

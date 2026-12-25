@@ -43,7 +43,7 @@ function useNearViewport<T extends HTMLElement>(rootMargin = "700px") {
 export function LazyGlassFolderGrid() {
   const { ref, near } = useNearViewport<HTMLDivElement>();
   return (
-    <div ref={ref} className="min-h-[620px] sm:min-h-[700px] xl:min-h-[360px]">
+    <div ref={ref} className="min-h-[420px] sm:min-h-[480px] xl:min-h-[320px]">
       {near ? <GlassFolderGrid /> : null}
     </div>
   );
@@ -52,7 +52,7 @@ export function LazyGlassFolderGrid() {
 export function LazyHireUsForm() {
   const { ref, near } = useNearViewport<HTMLDivElement>("900px");
   return (
-    <div ref={ref} id="hire-us" className="min-h-[720px] md:min-h-[640px]">
+    <div ref={ref} id="hire-us" className="min-h-[560px] md:min-h-[520px]">
       {near ? <HireUsForm /> : null}
     </div>
   );

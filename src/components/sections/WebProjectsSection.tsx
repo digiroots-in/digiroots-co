@@ -1,32 +1,27 @@
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+"use client";
+
 import { LazyGlassFolderGrid } from "@/components/LazyBelowFold";
+import { Reveal } from "@/components/framer/Reveal";
 
 export function WebProjectsSection() {
   return (
-    <section id="web-projects" className="w-full bg-white px-[20px] md:px-[30px] py-[64px] md:py-[96px]">
-      <div className="max-w-[1296px] mx-auto flex flex-col gap-10 md:gap-12">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
-          <div className="flex flex-col gap-3 max-w-[760px]">
-            <p className="text-[13px] md:text-[14px] font-bold tracking-[0.04em] uppercase text-[#08330d] m-0">
-              Websites we&apos;ve built
-            </p>
-            <h2 className="font-display text-[44px] md:text-[64px] xl:text-[84px] leading-[0.98] tracking-[-1px] uppercase text-black m-0">
-              Live sites, real businesses
-            </h2>
-            <p className="text-[16px] md:text-[17px] leading-[28px] text-[#2f332f] m-0">
-              Logistics, real estate, interiors, banking — fast, clear websites
-              that make it easy for customers to call, WhatsApp and enquire.
-            </p>
+    <section id="web-projects" className="page-shell w-full bg-white pt-5 md:pt-6 pb-6 md:pb-8">
+      <div className="page-container flex flex-col gap-6 md:gap-8">
+        <Reveal>
+          <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
+            <div className="flex min-w-0 flex-col gap-3">
+              <p className="m-0 text-[13px] md:text-[14px] font-semibold leading-[22px] md:leading-[23.8px] tracking-[-0.5px] uppercase text-[#08330d]">
+                [ BUILT, LAUNCHED &amp; LIVE ]
+              </p>
+              <h2 className="m-0 font-display text-[40px] md:text-[48px] xl:text-[92px] leading-[1] tracking-[normal] md:tracking-[-1px] xl:tracking-[-2px] uppercase text-black">
+                WEB PROJECTS
+              </h2>
+            </div>
+            <span className="hidden shrink-0 pt-1 text-right text-[13px] font-semibold leading-[22px] tracking-[-0.4px] uppercase text-[#2f332f] md:inline">
+              [ HOVER A FOLDER TO PEEK — CLICK TO VISIT ]
+            </span>
           </div>
-          <Link
-            href="/work"
-            className="group inline-flex shrink-0 items-center gap-1.5 text-[15px] font-semibold uppercase tracking-[-0.3px] text-[#08330d] underline decoration-[#7ae559] decoration-4 underline-offset-4"
-          >
-            See all work
-            <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
-          </Link>
-        </div>
+        </Reveal>
 
         <LazyGlassFolderGrid />
       </div>

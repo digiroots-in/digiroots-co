@@ -1,35 +1,63 @@
-import Link from "next/link";
+"use client";
+
+import { motion, useReducedMotion } from "motion/react";
 import { TESTIMONIALS } from "@/data/digiroots";
+import { Reveal } from "@/components/framer/Reveal";
+
+/** Brand-green heart mark (replaces the red ❤️ emoji). */
+function HeartMark() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      className="h-[18px] w-[18px] shrink-0"
+      fill="#7ae559"
+      stroke="#08330d"
+      strokeWidth="1.6"
+    >
+      <path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.3.9 4.4 2.4C13.1 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8Z" />
+    </svg>
+  );
+}
 
 export function TestimonialsSection() {
+  const reduce = useReducedMotion();
   return (
-    <section aria-label="What clients say" className="w-full bg-white px-[20px] md:px-[30px] py-[64px] md:py-[96px]">
-      <div className="max-w-[1296px] mx-auto flex flex-col gap-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div className="flex flex-col gap-3">
-            <p className="text-[13px] md:text-[14px] font-bold tracking-[0.04em] uppercase text-[#08330d] m-0">
-              What clients say
+    <section className="page-shell w-full bg-white pt-7 md:pt-9 pb-7 md:pb-9">
+      <div className="page-container flex flex-col gap-6 md:gap-8">
+        <Reveal>
+          <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
+            <div className="flex min-w-0 flex-col gap-3">
+            <p className="m-0 inline-flex items-center gap-2 text-[13px] md:text-[14px] font-semibold leading-[22px] md:leading-[23.8px] tracking-[-0.5px] uppercase text-[#08330d]">
+              <HeartMark />
+              [ LOVED BY ]
             </p>
-            <h2 className="font-display text-[44px] md:text-[64px] xl:text-[84px] leading-[0.98] tracking-[-1px] uppercase text-black m-0">
-              Trusted on the ground
+            <h2 className="m-0 font-display text-[40px] md:text-[48px] xl:text-[92px] leading-[1] tracking-[normal] md:tracking-[-1px] xl:tracking-[-2px] uppercase text-black">
+              50K+ CREATORS &amp; BRANDS
             </h2>
+            </div>
+            <span className="hidden shrink-0 pt-1 text-right text-[13px] font-semibold leading-[22px] tracking-[-0.4px] uppercase text-[#2f332f] md:inline">
+              [ REAL WORDS FROM REAL CLIENTS ]
+            </span>
           </div>
-          <Link href="/testimonial" className="text-[15px] font-semibold uppercase tracking-[-0.3px] text-[#08330d] underline decoration-[#7ae559] decoration-4 underline-offset-4">
-            More testimonials
-          </Link>
-        </div>
+        </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
           {TESTIMONIALS.map((t) => (
-            <figure key={t.author} className="m-0 bg-[#f8fbf8] border border-black/[0.06] border-l-4 border-l-[#7ae559] p-7 md:p-9 flex flex-col gap-5">
-              <blockquote className="m-0 text-[19px] md:text-[21px] font-medium leading-[32px] tracking-[-0.4px] text-black">
-                “{t.quote.charAt(0) + t.quote.slice(1).toLowerCase()}”
-              </blockquote>
-              <figcaption className="flex items-center gap-3 text-[14px] leading-[22px] uppercase">
-                <span className="font-bold text-[#08330d]">{t.author}</span>
+            <motion.div
+              key={t.author}
+              initial={false}
+              whileHover={reduce ? undefined : { y: -4 }}
+              className="flex h-full flex-col border-t-2 border-black/10 pt-5 transition-colors duration-300 hover:border-[#7ae559]"
+            >
+              <p className="m-0 grow text-[20px] font-medium leading-[32px] tracking-[-0.5px] uppercase text-black">
+                “{t.quote}”
+              </p>
+              <div className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[14px] leading-[22px] tracking-[-0.5px] uppercase">
+                <span className="font-semibold text-[#08330d]">{t.author}</span>
                 <span className="text-[#2f332f]">/ {t.role}</span>
-              </figcaption>
-            </figure>
+              </div>
+            </motion.div>
           ))}
         </div>
       </div>
