@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Reveal } from "@/components/framer/Reveal";
+import { FaqAccordion } from "@/components/FaqAccordion";
 
 export const HOME_FAQS: { q: string; a: string }[] = [
   {
@@ -41,16 +42,7 @@ export function HomeFaqSection() {
             , or ask us directly on WhatsApp.
           </p>
         </div>
-        <div>
-          {HOME_FAQS.map((faq, i) => (
-            <Reveal key={faq.q} delay={i * 0.08} y={20}>
-              <div className="border-t border-black/15 py-6 first:border-t-0 first:pt-0 lg:first:pt-2">
-              <h3 className="text-[18px] font-bold tracking-[-0.3px] text-black m-0 mb-2">{faq.q}</h3>
-              <p className="text-[16px] leading-[27px] text-[#2f332f] m-0">{faq.a}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+        <FaqAccordion faqs={HOME_FAQS} />
       </div>
     </section>
   );

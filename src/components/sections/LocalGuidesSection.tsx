@@ -53,10 +53,7 @@ export function LocalGuidesSection() {
           {posts.map((post, i) => (
             <motion.article
             key={post.slug}
-            initial={reduce ? false : { opacity: 0, y: 36 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.7, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] }}
+            initial={false}
             whileHover={reduce ? undefined : { y: -6 }}
             className="bg-white hover:shadow-[0_24px_44px_-24px_rgba(8,51,13,0.4)] transition-shadow duration-300"
           >

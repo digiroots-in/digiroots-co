@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ArticleSchema, BreadcrumbSchema, FaqSchema } from "@/components/StructuredData";
+import { FaqAccordion } from "@/components/FaqAccordion";
 import { pageMetadata, SITE_URL, WHATSAPP_URL } from "@/lib/seo";
 import { BLOG_POSTS, blogCoverPath, getBlogPost } from "@/data/blog";
 
@@ -74,8 +75,9 @@ export default async function BlogDetailPage({
     <div id="top" className="min-h-screen bg-white text-black">
       <Navbar />
       <main id="main">
-        <article className="w-full px-[20px] md:px-[30px] pt-[140px] pb-[96px]">
-          <div className="max-w-[860px] mx-auto">
+        <article className="page-shell w-full pt-[140px] pb-[96px]">
+          <div className="page-container">
+          <div className="page-prose">
             <nav aria-label="Breadcrumb" className="text-[14px] font-semibold uppercase mb-6">
               <Link href="/" className="hover:underline">Home</Link>
               <span aria-hidden="true"> / </span>
@@ -146,12 +148,9 @@ export default async function BlogDetailPage({
 
             <section className="mb-12">
               <h2 className="font-display text-[38px] md:text-[46px] leading-[1] uppercase mb-6">Frequently asked questions</h2>
-              {post.faqs.map(([q, a]) => (
-                <div key={q} className="border-t border-black/15 py-6">
-                  <h3 className="font-semibold text-[18px] mb-2">{q}</h3>
-                  <p className="text-[16px] leading-[27px] text-[#2f2e31]">{renderInline(a)}</p>
-                </div>
-              ))}
+              <FaqAccordion
+                faqs={post.faqs.map(([q, a]) => ({ q, a: renderInline(a) }))}
+              />
             </section>
 
             <section className="bg-[#f3f7f6] p-8 mb-12">
@@ -183,6 +182,7 @@ export default async function BlogDetailPage({
                 </ul>
               </section>
             )}
+          </div>
           </div>
         </article>
       </main>

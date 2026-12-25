@@ -158,3 +158,34 @@ section[id], div[id="hire-us"] { scroll-margin-top: 88px; }
 .hero-rise {
   animation: hero-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
+/* Consistent horizontal margin standard (blog, services, landings,
+   footer, nav): one gutter scale + one container width everywhere.
+   .page-shell = outer gutter, .page-container = centred content edge,
+   .page-prose = reading width aligned to the same left edge. */
+.page-shell { padding-inline: var(--gutter-mobile); }
+@media (min-width: 768px) {
+  .page-shell { padding-inline: var(--gutter-desktop); }
+}
+.page-container { width: 100%; max-width: var(--container-max); margin-inline: auto; }
+.page-prose { width: 100%; max-width: 860px; }
+
+/* Safe scroll-reveal (see Reveal.tsx): pending state is only ever
+   added by JS to below-viewport elements after mount; SSR HTML and
+   no-JS rendering are always fully visible. */
+.reveal-pending {
+  opacity: 0;
+  transform: translateY(var(--reveal-y, 28px));
+}
+.reveal-in {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-pending { opacity: 1; transform: none; }
+  .reveal-in { transition: none; }
+  /* Manual-scroll marquee: show each slide once, not the loop copy. */
+  .marquee-duplicate { display: none; }
+}

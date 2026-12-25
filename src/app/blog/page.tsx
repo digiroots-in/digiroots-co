@@ -20,8 +20,8 @@ export default function BlogPage() {
     <div id="top" className="min-h-screen bg-white text-black">
       <Navbar />
       <main id="main">
-        <section className="w-full px-[20px] md:px-[30px] pt-[132px] md:pt-[152px] pb-[96px] flex flex-col gap-14">
-          <div className="px-[20px] md:px-[30px] max-w-[1296px] w-full mx-auto flex flex-col gap-4">
+        <section className="page-shell w-full pt-[132px] md:pt-[152px] pb-[96px] flex flex-col gap-14">
+          <div className="page-container flex flex-col gap-4">
             <p className="text-[14px] font-semibold leading-[23.8px] tracking-[-0.5px] uppercase text-[#08330d]">
               [ Latest articles ]
             </p>
@@ -32,7 +32,7 @@ export default function BlogPage() {
               Straight answers for Kolhapur and Pune business owners: what digital marketing and websites really cost, how to choose an agency, and how local customers actually find you.
             </p>
           </div>
-          <div className="px-[20px] md:px-[30px] max-w-[1296px] w-full mx-auto grid grid-cols-1 lg:grid-cols-3 gap-12">
+          <div className="page-container grid grid-cols-1 lg:grid-cols-3 gap-12">
             {posts.map((post) => (
               <article key={post.slug} className="flex flex-col gap-4">
                 <Link href={`/blog/${post.slug}`} className="group flex flex-col gap-4">

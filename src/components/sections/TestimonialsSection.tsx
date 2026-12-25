@@ -19,10 +19,7 @@ export function TestimonialsSection() {
           {TESTIMONIALS.map((t, i) => (
             <motion.div
             key={t.author}
-            initial={reduce ? false : { opacity: 0, y: 32 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.7, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] }}
+            initial={false}
             whileHover={reduce ? undefined : { y: -4 }}
             className="flex flex-col gap-4 pt-2 border-t-2 border-transparent hover:border-[#7ae559] transition-colors duration-300"
           >

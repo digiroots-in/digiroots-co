@@ -14,8 +14,8 @@ export default function ServicePage() {
       <Navbar />
 
       <main>
-        <section className="w-full px-[20px] md:px-[30px] pt-[140px] xl:pt-[194px] pb-[42px] flex flex-col gap-20">
-          <div className="px-[20px] md:px-[30px] max-w-[1296px] w-full mx-auto flex flex-col gap-4">
+        <section className="page-shell w-full pt-[140px] xl:pt-[194px] pb-[42px] flex flex-col gap-20">
+          <div className="page-container flex flex-col gap-4">
             <p className="text-[14px] font-semibold leading-[23.8px] tracking-[-0.5px] uppercase text-[#08330d]">
               [ SERVICES ]
             </p>
@@ -24,11 +24,11 @@ export default function ServicePage() {
             </h1>
           </div>
 
-          <div className="px-[20px] md:px-[30px] max-w-[1296px] w-full mx-auto flex flex-col gap-10">
+          <div className="page-container flex flex-col gap-10">
             <FeatureRibbonCards items={SERVICES_RIBBON} />
           </div>
 
-          <nav aria-label="Services by city" className="px-[20px] md:px-[30px] max-w-[1296px] w-full mx-auto pb-[96px]">
+          <nav aria-label="Services by city" className="page-container pb-[96px]">
             <h2 className="font-display text-[44px] uppercase mb-6">Services in Kolhapur &amp; Pune</h2>
             <ul className="grid md:grid-cols-2 gap-4">
               {[

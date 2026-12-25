@@ -28,10 +28,7 @@ export function ClientSection() {
       <div className="px-[20px] md:px-[30px] max-w-[1296px] mx-auto mt-6 flex flex-wrap gap-2">
         {instagramClients.map((client, i) => (
           <motion.a
-            initial={reduce ? false : { opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.45, delay: i * 0.05, ease: [0.22, 1, 0.36, 1] }}
+            initial={false}
             whileHover={reduce ? undefined : { y: -2 }}
             whileTap={reduce ? undefined : { scale: 0.97 }}
             key={client.name}

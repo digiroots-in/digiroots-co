@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { BreadcrumbSchema, FaqSchema, ServiceSchema } from "@/components/StructuredData";
+import { FaqAccordion } from "@/components/FaqAccordion";
 import { SITE_PHONE_TEL, SITE_URL, WHATSAPP_URL, GBP_URL } from "@/lib/seo";
 
 export interface LandingSection {
@@ -36,8 +37,8 @@ export function LocalLandingPage({
     <div id="top" className="min-h-screen bg-white text-black">
       <Navbar />
       <main id="main">
-        <section className="w-full px-[20px] md:px-[30px] pt-[140px] pb-[72px]">
-          <div className="max-w-[1296px] mx-auto">
+        <section className="page-shell w-full pt-[140px] pb-[72px]">
+          <div className="page-container">
             <span className="inline-block bg-[#7ae559] text-[#08330d] text-[13px] font-bold tracking-wide uppercase px-3 py-1 mb-6">{eyebrow}</span>
             <h1 className="font-display text-[56px] md:text-[92px] leading-[0.95] tracking-[-1px] uppercase max-w-[1000px]">{h1}</h1>
             <p className="text-[18px] md:text-[20px] leading-[32px] max-w-[760px] mt-8">{intro}</p>
@@ -50,8 +51,8 @@ export function LocalLandingPage({
             </div>
           </div>
         </section>
-        <section className="w-full px-[20px] md:px-[30px] pb-[72px]">
-          <div className="max-w-[1296px] mx-auto grid md:grid-cols-3 gap-6">
+        <section className="page-shell w-full pb-[72px]">
+          <div className="page-container grid md:grid-cols-3 gap-6">
             {services.map(([title, text]) => (
               <article key={title} className="bg-[#f3f7f6] p-8">
                 <h2 className="font-display text-[32px] leading-none uppercase mb-4">{title}</h2>
@@ -61,8 +62,8 @@ export function LocalLandingPage({
           </div>
         </section>
         {sections.length > 0 && (
-          <section className="w-full px-[20px] md:px-[30px] pb-[72px]">
-            <div className="max-w-[860px] mx-auto flex flex-col gap-12">
+          <section className="page-shell w-full pb-[72px]">
+            <div className="page-container"><div className="page-prose flex flex-col gap-12">
               {sections.map((section) => (
                 <article key={section.heading}>
                   <h2 className="font-display text-[40px] md:text-[48px] leading-[1] uppercase mb-5">{section.heading}</h2>
@@ -81,12 +82,12 @@ export function LocalLandingPage({
                   )}
                 </article>
               ))}
-            </div>
+            </div></div>
           </section>
         )}
         {process.length > 0 && (
-          <section className="w-full px-[20px] md:px-[30px] pb-[72px]">
-            <div className="max-w-[1296px] mx-auto">
+          <section className="page-shell w-full pb-[72px]">
+            <div className="page-container">
               <h2 className="font-display text-[44px] uppercase mb-8">How we work</h2>
               <ol className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {process.map(([title, text], i) => (
@@ -101,26 +102,21 @@ export function LocalLandingPage({
           </section>
         )}
         {industries.length > 0 && (
-          <section className="w-full px-[20px] md:px-[30px] pb-[72px]">
-            <div className="max-w-[860px] mx-auto">
+          <section className="page-shell w-full pb-[72px]">
+            <div className="page-container"><div className="page-prose">
               <h2 className="font-display text-[44px] uppercase mb-6">Who this is for in {areaServed}</h2>
               <ul className="flex flex-wrap gap-3">
                 {industries.map((industry) => (
                   <li key={industry} className="border-2 border-black px-4 py-2 font-semibold uppercase text-[14px]">{industry}</li>
                 ))}
               </ul>
-            </div>
+            </div></div>
           </section>
         )}
-        <section className="w-full px-[20px] md:px-[30px] pb-[96px]">
-          <div className="max-w-[860px] mx-auto">
+        <section className="page-shell w-full pb-[96px]">
+          <div className="page-container"><div className="page-prose">
             <h2 className="font-display text-[44px] uppercase mb-8">Frequently asked questions</h2>
-            {faqs.map(([q, a]) => (
-              <div key={q} className="border-t border-black/15 py-6">
-                <h3 className="font-semibold text-[18px] mb-2">{q}</h3>
-                <p className="text-[16px] leading-[27px] text-[#2f2e31]">{a}</p>
-              </div>
-            ))}
+            <FaqAccordion faqs={faqs.map(([q, a]) => ({ q, a }))} />
             {relatedReading.length > 0 && (
               <div className="mt-10">
                 <h2 className="font-display text-[32px] uppercase mb-4">Related reading</h2>
@@ -138,7 +134,7 @@ export function LocalLandingPage({
                 <Link key={href} href={href} className="font-semibold uppercase text-[14px] underline decoration-[#7ae559] decoration-4 underline-offset-4">{label}</Link>
               ))}
             </nav>
-          </div>
+          </div></div>
         </section>
       </main>
       <Footer />

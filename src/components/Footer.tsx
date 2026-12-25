@@ -10,9 +10,9 @@ export function Footer() {
     <footer
       id="contact"
       data-cursor-theme="dark"
-      className="relative overflow-hidden w-full bg-[#08330d] text-white px-[20px] md:px-[30px] pt-[56px] md:pt-[72px] pb-[48px]"
+      className="page-shell relative overflow-hidden w-full bg-[#08330d] text-white pt-[56px] md:pt-[72px] pb-[48px]"
     >
-      <div className="max-w-[1296px] mx-auto flex flex-col justify-between gap-14">
+      <div className="page-container flex flex-col justify-between gap-14">
         {/* Fruit Ninja HUD + Full-Bleed Footer Canvas */}
         <LazyFooterGame />
 

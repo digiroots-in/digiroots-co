@@ -62,8 +62,9 @@ export function Navbar() {
           : "bg-white border-b border-transparent"
       }`}
     >
+      <div className="page-shell w-full">
       <div
-        className={`w-full px-[20px] lg:px-[30px] flex items-center justify-between gap-[20px] transition-[height] duration-500 ${
+        className={`page-container flex items-center justify-between gap-[20px] transition-[height] duration-500 ${
           scrolled ? "h-[72px]" : "h-[96px]"
         }`}
       >
@@ -151,6 +152,7 @@ export function Navbar() {
           </button>
         </div>
       </div>
+      </div>
 
       {/* Tablet / Mobile / Index Menu Drawer */}
       <AnimatePresence>
@@ -160,9 +162,9 @@ export function Navbar() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.45, ease: EASE }}
-            className="overflow-hidden w-full bg-white px-[20px] lg:px-[30px] shadow-sm"
+            className="page-shell overflow-hidden w-full bg-white shadow-sm"
           >
-            <div className="max-w-[1296px] mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-4 py-8">
+            <div className="page-container grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-4 py-8">
               {DRAWER_ROUTES.map((route, i) => (
                 <motion.a
                   key={route.num}
