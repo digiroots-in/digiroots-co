@@ -206,11 +206,11 @@ function makePlaceholderTexture(index: number, label: string) {
   const ctx = canvas.getContext("2d");
   if (ctx) {
     const gradient = ctx.createLinearGradient(0, 0, 1200, 800);
-    gradient.addColorStop(0, index % 2 === 0 ? "#08330d" : "#124d1a");
-    gradient.addColorStop(1, "#031705");
+    gradient.addColorStop(0, index % 2 === 0 ? "#0D451F" : "#103617");
+    gradient.addColorStop(1, "#12260F");
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = "#7ae559";
+    ctx.fillStyle = "#78B828";
     ctx.font = "600 66px Arial, sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
@@ -249,13 +249,13 @@ export function LiquidGlassCarousel(props: LiquidGlassCarouselProps) {
       blur: 0,
       glow: 4.2,
       blueRing: 6,
-      blueColor: "#7ae559",
+      blueColor: "#78B828",
       shimmer: true,
       rimWave: 0.6,
       entryAnimation: true,
       focusScale: 1.18,
-      background: "#ffffff",
-      foreground: "#000000",
+      background: "#FAFEF3",
+      foreground: "#090D08",
       showLabels: true,
       showCursor: true,
       pixelRatio: 2,
@@ -1112,7 +1112,7 @@ export function LiquidGlassCarousel(props: LiquidGlassCarouselProps) {
     return (
       <div id="creatives" className="w-full flex flex-col gap-4 px-[20px] md:px-[30px] max-w-[1296px] mx-auto">
         <div className="flex items-center justify-between gap-3">
-          <span className="text-[14px] font-semibold tracking-[-0.5px] uppercase text-[#08330d]">
+          <span className="text-[14px] font-semibold tracking-[-0.5px] uppercase text-pine-800">
             [ GRAPHIC DESIGN &amp; SOCIAL MEDIA CREATIVES ]
           </span>
           {current && (
@@ -1120,7 +1120,7 @@ export function LiquidGlassCarousel(props: LiquidGlassCarouselProps) {
               href={current.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-[13px] font-semibold uppercase tracking-[-0.3px] text-[#08330d] hover:text-[#7ae559] transition-colors"
+              className="inline-flex items-center gap-1 text-[13px] font-semibold uppercase tracking-[-0.3px] text-pine-800 hover:text-lime-500 transition-colors"
             >
               VIEW {current.client} <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
@@ -1131,7 +1131,7 @@ export function LiquidGlassCarousel(props: LiquidGlassCarouselProps) {
           <button
             type="button"
             onClick={() => setActive(prevIdx)}
-            className="hidden lg:flex lg:col-span-3 relative overflow-hidden bg-[#08330d] text-left group cursor-pointer h-[440px] opacity-75 hover:opacity-100 transition-opacity"
+            className="hidden lg:flex lg:col-span-3 relative overflow-hidden bg-pine-800 text-left group cursor-pointer h-[440px] opacity-75 hover:opacity-100 transition-opacity"
           >
             <Image
               src={prevSlide.image}
@@ -1141,16 +1141,16 @@ export function LiquidGlassCarousel(props: LiquidGlassCarouselProps) {
               className="object-cover group-hover:scale-105 transition-transform duration-500"
               style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/30 to-transparent" />
             <div className="relative z-10 mt-auto p-5">
-              <span className="text-[11px] font-semibold uppercase text-[#7ae559]">← PREV</span>
-              <h4 className="font-display text-[28px] leading-[1.1] uppercase text-white mt-1">
+              <span className="text-[11px] font-semibold uppercase text-lime-500">← PREV</span>
+              <h4 className="font-display text-[28px] leading-[1.1] uppercase text-paper mt-1">
                 {prevSlide.client}
               </h4>
             </div>
           </button>
 
-          <div className="lg:col-span-6 relative h-[380px] md:h-[440px] overflow-hidden bg-[#08330d]">
+          <div className="lg:col-span-6 relative h-[380px] md:h-[440px] overflow-hidden bg-pine-800">
             <Image
               src={current.image}
               alt={current.client}
@@ -1159,23 +1159,23 @@ export function LiquidGlassCarousel(props: LiquidGlassCarouselProps) {
               className="object-cover transition-all duration-500"
               style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#08330d]/90 via-black/20 to-black/30" />
+            <div className="absolute inset-0 bg-gradient-to-t from-pine-800/90 via-ink/20 to-ink/30" />
             {/* Liquid Glass CSS Lens */}
             <div
-              className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[260px] h-[260px] md:w-[320px] md:h-[320px] rounded-full border border-[#7ae559]/60 backdrop-blur-[2px] shadow-[0_0_40px_rgba(122,229,89,0.28)]"
+              className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[260px] h-[260px] md:w-[320px] md:h-[320px] rounded-full border border-lime-500/60 backdrop-blur-[2px] shadow-[0_0_40px_rgba(122,229,89,0.28)]"
               style={{ background: "radial-gradient(circle, rgba(255,255,255,0.08) 0%, rgba(122,229,89,0.06) 100%)" }}
             />
             <div className="relative z-10 flex items-center justify-between p-5">
               <span
                 style={{ backgroundColor: current.accent }}
-                className="px-3 py-1.5 text-[12px] font-semibold uppercase text-black"
+                className="px-3 py-1.5 text-[12px] font-semibold uppercase text-ink"
               >
                 {String(active + 1).padStart(2, "0")}/{String(merged.slides.length).padStart(2, "0")} — {current.category}
               </span>
             </div>
             <div className="absolute inset-x-0 bottom-0 z-10 p-5">
-              <p className="text-[#7ae559] text-[13px] font-semibold uppercase">{current.title}</p>
-              <h3 className="font-display text-[38px] md:text-[48px] leading-[0.95] uppercase text-white">
+              <p className="text-lime-500 text-[13px] font-semibold uppercase">{current.title}</p>
+              <h3 className="font-display text-[38px] md:text-[48px] leading-[0.95] uppercase text-paper">
                 {current.client}
               </h3>
             </div>
@@ -1184,7 +1184,7 @@ export function LiquidGlassCarousel(props: LiquidGlassCarouselProps) {
           <button
             type="button"
             onClick={() => setActive(nextIdx)}
-            className="hidden lg:flex lg:col-span-3 relative overflow-hidden bg-[#08330d] text-left group cursor-pointer h-[440px] opacity-75 hover:opacity-100 transition-opacity"
+            className="hidden lg:flex lg:col-span-3 relative overflow-hidden bg-pine-800 text-left group cursor-pointer h-[440px] opacity-75 hover:opacity-100 transition-opacity"
           >
             <Image
               src={nextSlide.image}
@@ -1194,10 +1194,10 @@ export function LiquidGlassCarousel(props: LiquidGlassCarouselProps) {
               className="object-cover group-hover:scale-105 transition-transform duration-500"
               style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/30 to-transparent" />
             <div className="relative z-10 mt-auto p-5">
-              <span className="text-[11px] font-semibold uppercase text-[#7ae559]">NEXT →</span>
-              <h4 className="font-display text-[28px] leading-[1.1] uppercase text-white mt-1">
+              <span className="text-[11px] font-semibold uppercase text-lime-500">NEXT →</span>
+              <h4 className="font-display text-[28px] leading-[1.1] uppercase text-paper mt-1">
                 {nextSlide.client}
               </h4>
             </div>
@@ -1210,7 +1210,7 @@ export function LiquidGlassCarousel(props: LiquidGlassCarouselProps) {
   return (
     <div id="creatives" className="w-full flex flex-col gap-3">
       <div className="px-[20px] md:px-[30px] max-w-[1296px] w-full mx-auto flex items-center justify-between gap-3">
-        <span className="text-[12px] sm:text-[14px] font-semibold tracking-[-0.5px] uppercase text-[#08330d]">
+        <span className="text-[12px] sm:text-[14px] font-semibold tracking-[-0.5px] uppercase text-pine-800">
           [ GRAPHIC DESIGN &amp; SOCIAL MEDIA CREATIVES ]
         </span>
         <div className="flex items-center gap-2 shrink-0">
@@ -1218,7 +1218,7 @@ export function LiquidGlassCarousel(props: LiquidGlassCarouselProps) {
             type="button"
             onClick={() => engineRef.current?.step(-1)}
             aria-label="Previous creative"
-            className="w-9 h-9 bg-[#08330d] text-white flex items-center justify-center hover:bg-[#7ae559] hover:text-black transition-colors cursor-pointer"
+            className="w-9 h-9 bg-pine-800 text-paper flex items-center justify-center hover:bg-lime-500 hover:text-ink transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
           </button>
@@ -1226,7 +1226,7 @@ export function LiquidGlassCarousel(props: LiquidGlassCarouselProps) {
             type="button"
             onClick={() => engineRef.current?.step(1)}
             aria-label="Next creative"
-            className="w-9 h-9 bg-[#08330d] text-white flex items-center justify-center hover:bg-[#7ae559] hover:text-black transition-colors cursor-pointer"
+            className="w-9 h-9 bg-pine-800 text-paper flex items-center justify-center hover:bg-lime-500 hover:text-ink transition-colors cursor-pointer"
           >
             <ArrowRight className="w-4 h-4" />
           </button>
@@ -1235,7 +1235,7 @@ export function LiquidGlassCarousel(props: LiquidGlassCarouselProps) {
               href={current.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1 text-[13px] font-semibold uppercase tracking-[-0.3px] text-[#08330d] hover:text-[#7ae559] transition-colors ml-2"
+              className="hidden sm:inline-flex items-center gap-1 text-[13px] font-semibold uppercase tracking-[-0.3px] text-pine-800 hover:text-lime-500 transition-colors ml-2"
             >
               VIEW {current.client} <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
@@ -1297,7 +1297,7 @@ export function LiquidGlassCarousel(props: LiquidGlassCarouselProps) {
           type="button"
           aria-label="Close focused creative"
           onClick={() => engineRef.current?.closeFocus()}
-          className="absolute top-[4%] right-[4%] z-[5] bg-transparent border-0 text-white text-[16px] font-medium uppercase tracking-[-0.4px] cursor-pointer transition-opacity duration-300"
+          className="absolute top-[4%] right-[4%] z-[5] bg-transparent border-0 text-paper text-[16px] font-medium uppercase tracking-[-0.4px] cursor-pointer transition-opacity duration-300"
           style={{
             opacity: focused ? 1 : 0,
             pointerEvents: focused ? "auto" : "none",

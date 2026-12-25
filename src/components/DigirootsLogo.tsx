@@ -17,8 +17,8 @@ export function DigirootsLogo({
   size = "nav",
   className = "",
 }: DigirootsLogoProps) {
-  const textColor = variant === "light" ? "#ffffff" : "#000000";
-  const dotColor = "#7ae559";
+  const textColor = variant === "light" ? "#FAFEF3" : "#090D08";
+  const dotColor = "#78B828";
 
   const isFooter = size === "footer";
 

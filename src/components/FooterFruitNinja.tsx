@@ -57,7 +57,7 @@ const FRUIT_COLORS: Record<
   { outer: string; inner: string; juice: string }
 > = {
   watermelon: { outer: "#16a34a", inner: "#ef4444", juice: "#ef4444" },
-  lime: { outer: "#4d7c0f", inner: "#7ae559", juice: "#7ae559" },
+  lime: { outer: "#4d7c0f", inner: "#78B828", juice: "#78B828" },
   orange: { outer: "#ea580c", inner: "#fb923c", juice: "#fb923c" },
   mango: { outer: "#eab308", inner: "#fde047", juice: "#facc15" },
   plum: { outer: "#7e22ce", inner: "#c084fc", juice: "#c084fc" },
@@ -322,7 +322,7 @@ export function FooterFruitNinja() {
         ctx.fill();
 
         if (kind === "watermelon" || kind === "lime") {
-          ctx.fillStyle = "#08330d";
+          ctx.fillStyle = "#0D451F";
           for (let s = 0; s < 4; s++) {
             const ang = (s * Math.PI) / 2 + 0.4;
             ctx.beginPath();
@@ -415,7 +415,7 @@ export function FooterFruitNinja() {
         }
         ctx.save();
         ctx.globalAlpha = Math.max(0, ft.alpha);
-        ctx.fillStyle = "#7ae559";
+        ctx.fillStyle = "#78B828";
         ctx.font = "700 22px 'Bebas Neue', sans-serif";
         ctx.textAlign = "center";
         ctx.fillText(ft.text, ft.x, ft.y);
@@ -433,7 +433,7 @@ export function FooterFruitNinja() {
           ctx.beginPath();
           ctx.moveTo(p0.x, p0.y);
           ctx.lineTo(p1.x, p1.y);
-          ctx.strokeStyle = "#7ae559";
+          ctx.strokeStyle = "#78B828";
           ctx.globalAlpha = Math.max(0, 1 - age);
           ctx.lineWidth = Math.max(1.5, 7 * (1 - age));
           ctx.lineCap = "round";
@@ -499,10 +499,10 @@ export function FooterFruitNinja() {
       {/* Score & Mobile Slice Toggle HUD */}
       <div className="relative z-20 flex flex-wrap items-center justify-between gap-3 pb-4">
         <div className="inline-flex items-center gap-3">
-          <span className="px-3 py-1 bg-[#7ae559] text-[#08330d] text-[12px] font-bold uppercase tracking-[-0.3px]">
+          <span className="px-3 py-1 bg-lime-500 text-pine-800 text-[12px] font-bold uppercase tracking-[-0.3px]">
             FRUIT NINJA — SCORE: {score}
           </span>
-          <span className="hidden md:inline text-[12px] font-medium uppercase tracking-[-0.3px] text-[#d5ebd3]">
+          <span className="hidden md:inline text-[12px] font-medium uppercase tracking-[-0.3px] text-mint-100">
             [ MOVE CURSOR TO SLICE ]
           </span>
         </div>
@@ -512,8 +512,8 @@ export function FooterFruitNinja() {
           onClick={() => setMobileSliceMode((prev) => !prev)}
           className={`md:hidden px-3.5 py-1.5 text-[12px] font-bold uppercase tracking-[-0.3px] transition-colors cursor-pointer ${
             mobileSliceMode
-              ? "bg-[#7ae559] text-[#08330d]"
-              : "bg-white/15 text-white hover:bg-white/25"
+              ? "bg-lime-500 text-pine-800"
+              : "bg-paper/15 text-paper hover:bg-paper/25"
           }`}
         >
           {mobileSliceMode ? "SLICE MODE: ON (TAP TO SCROLL)" : "TAP TO PLAY ON MOBILE"}

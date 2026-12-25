@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { PORTFOLIO_PROJECTS } from "@/data/digiroots";
 
 export const metadata: Metadata = pageMetadata({ title: "Case Studies — Growth Results | Digiroots", description: "Digiroots case studies: how websites, social media and branding helped brands grow.", path: "/case-study" });
 
@@ -33,41 +32,42 @@ const CASE_STUDIES = [
 
 export default function CaseStudyPage() {
   return (
-    <div id="top" className="min-h-screen bg-white text-black">
+    <div id="top" className="min-h-screen bg-paper text-ink">
       <Navbar />
 
       <main>
-        <section className="w-full px-[20px] md:px-[30px] pt-[140px] xl:pt-[194px] pb-[42px] bg-[#08330d] text-white">
-          <div className="px-[20px] md:px-[30px] max-w-[1296px] w-full mx-auto flex flex-col gap-4">
-            <p className="text-[14px] font-semibold leading-[23.8px] tracking-[-0.5px] uppercase text-[#7ae559]">
+        <section className="page-shell w-full page-top section-y-sm bg-pine-900 text-paper" data-cursor-theme="dark">
+          <div className="page-container flex flex-col gap-4">
+            <p className="text-[14px] font-semibold leading-[23.8px] tracking-[-0.5px] uppercase text-lime-500">
               [ GROWTH IMPACT SPEED ]
             </p>
-            <h1 className="font-display text-[194px] xl:text-[250px] leading-[0.95] tracking-[-2px] uppercase text-white m-0">
+            <h1 className="display-1 text-paper m-0">
               CASE STUDIES
             </h1>
           </div>
         </section>
 
-        <section className="w-full px-[20px] md:px-[30px] pb-[147px]">
-          <div className="max-w-[1296px] mx-auto grid grid-cols-1 lg:grid-cols-3 gap-10">
+        <section className="page-shell w-full section-y bg-mint-50">
+          <div className="page-container grid grid-cols-1 lg:grid-cols-3 gap-10">
             {CASE_STUDIES.map((cs) => (
               <Link
                 key={cs.slug}
                 href={`/case-study/${cs.slug}`}
-                className="flex flex-col gap-6 bg-[#f2f7f2] p-8 text-black rounded-none border border-transparent"
+                className="flex flex-col gap-6 bg-paper p-8 text-ink rounded-none border-t-4 border-leaf-600 hover:border-lime-500 transition-colors"
               >
-                <span className="font-display text-[92px] leading-[1] tracking-[-2px] uppercase m-0">
+                <span className="display-2 m-0">
                   {cs.metric}
                 </span>
-                <h3 className="font-display text-[48px] leading-[1.1] tracking-[-0.5px] uppercase m-0">
+                <h3 className="display-3 m-0">
                   {cs.title}
                 </h3>
-                <span className="text-[16px] font-normal tracking-[-0.5px] uppercase text-[#2f332f]">
+                <span className="text-[16px] font-normal tracking-[-0.5px] uppercase text-pine-950">
                   {cs.subtitle}
                 </span>
-                <p className="text-[16px] font-normal leading-[27.2px] tracking-[-0.5px] uppercase text-[#2f332f]">
+                <p className="text-[16px] font-normal leading-[27.2px] tracking-[-0.5px] uppercase text-pine-950">
                   {cs.desc}
                 </p>
+                <span className="mt-auto pt-2 text-[14px] font-semibold uppercase tracking-[-0.3px] text-leaf-600">VIEW PROJECT →</span>
               </Link>
             ))}
           </div>

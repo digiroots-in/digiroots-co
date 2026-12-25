@@ -1,92 +1,106 @@
 @import "tailwindcss";
 
+/*
+ * Digiroots design tokens.
+ * Authority: design-system.md (geometry, type scale, layout, motion)
+ * + Roots' 2026-12-25 palette (colour). The palette supersedes the
+ * reference-site colours in design-system.md section 2 (white/black/
+ * emerald/yellow/lilac/cyan); everything else in that file stands.
+ *
+ * Palette roles (full range, deliberate tonal system):
+ *   ink      #090D08  primary text, deepest surface (footer base)
+ *   pine-950 #12260F  dark section surface, secondary text on light
+ *   pine-900 #103617  dark cards/panels, statement band
+ *   pine-800 #0D451F  primary brand green: buttons, eyebrows, panels
+ *   leaf-600 #437F24  mid green: secondary actions, icons, borders
+ *                     (4.78:1 on paper — AA for body text)
+ *   lime-500 #78B828  accent only: pills, underlines, hover fills,
+ *                     text on dark. Never paper text on lime (2.36:1);
+ *                     ink text on lime is 8.1:1.
+ *   sage-300 #AFD883  soft accent: chips, dark-section highlights
+ *   mint-100 #E5F7DD  tint cards / alternating rows
+ *   mint-50  #F0FBE8  tint section bands, form fields
+ *   paper    #FAFEF3  page background, text on dark
+ */
+@theme {
+  --color-ink: #090d08;
+  --color-pine-950: #12260f;
+  --color-pine-900: #103617;
+  --color-pine-800: #0d451f;
+  --color-leaf-600: #437f24;
+  --color-lime-500: #78b828;
+  --color-sage-300: #afd883;
+  --color-mint-100: #e5f7dd;
+  --color-mint-50: #f0fbe8;
+  --color-paper: #fafef3;
+}
+
 :root {
-  /* Digiroots Logo-Driven Surfaces */
-  --bg-primary: #ffffff;
-  --surface-tint-1: #f2f7f2;
-  --surface-tint-2: #e5efe5;
-  --bg-forest: #08330d;
-  --bg-forest-hover: #0d4a14;
+  --ink: #090d08;
+  --pine-950: #12260f;
+  --pine-900: #103617;
+  --pine-800: #0d451f;
+  --leaf-600: #437f24;
+  --lime-500: #78b828;
+  --sage-300: #afd883;
+  --mint-100: #e5f7dd;
+  --mint-50: #f0fbe8;
+  --paper: #fafef3;
 
-  /* Text */
-  --text-primary: #000000;
-  --text-secondary: #2f332f;
-  --text-inverse: #ffffff;
-  --text-active: #08330d;
+  /* Legacy token names, remapped onto the palette. */
+  --bg-primary: var(--paper);
+  --surface-tint-1: var(--mint-50);
+  --surface-tint-2: var(--mint-100);
+  --bg-forest: var(--pine-800);
+  --bg-forest-hover: var(--pine-900);
+  --text-primary: var(--ink);
+  --text-secondary: var(--pine-950);
+  --text-inverse: var(--paper);
+  --text-active: var(--pine-800);
+  --accent-lime: var(--lime-500);
+  --accent-forest: var(--pine-800);
+  --accent-sage: var(--sage-300);
+  --accent-mint: var(--mint-100);
 
-  /* Logo Accents */
-  --accent-lime: #7ae559;
-  --accent-forest: #08330d;
-  --accent-sage: #d5ebd3;
-  --accent-mint: #b8e8a8;
-
-  /* Layout */
-  --container-max: 1440px;
+  /* Layout — design-system.md section 4: 1296px container,
+     30px desktop gutter, 20px mobile gutter, 96px navbar. */
+  --container-max: 1296px;
   --gutter-desktop: 30px;
   --gutter-mobile: 20px;
   --nav-height: 96px;
 
-  /* Motion */
+  /* Motion — design-system.md section 6. */
   --ease-link: cubic-bezier(0.44, 0, 0.56, 1);
 }
 
 html {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
+  background-color: var(--paper);
+  color: var(--ink);
+  scroll-behavior: smooth;
 }
 
 body {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
+  background-color: var(--paper);
+  color: var(--ink);
   font-family: var(--font-inter), sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Custom vertical page scrollbar — sharp geometry, brand tokens */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
+/* Sharp-geometry scrollbar in brand tokens. */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--mint-50); }
+::-webkit-scrollbar-thumb { background: var(--pine-800); border: 2px solid var(--mint-50); }
+::-webkit-scrollbar-thumb:hover { background: var(--leaf-600); }
+::-webkit-scrollbar-corner { background: var(--mint-50); }
+html { scrollbar-width: thin; scrollbar-color: var(--pine-800) var(--mint-50); }
 
-::-webkit-scrollbar-track {
-  background: var(--surface-tint-1);
-}
+.font-display { font-family: var(--font-bebas), sans-serif; }
+.font-ui { font-family: var(--font-inter), sans-serif; }
 
-::-webkit-scrollbar-thumb {
-  background: var(--accent-forest);
-  border: 2px solid var(--surface-tint-1);
-}
+.melyn-link { transition: color 0.4s var(--ease-link), opacity 0.4s var(--ease-link); }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-lime);
-}
-
-::-webkit-scrollbar-corner {
-  background: var(--surface-tint-1);
-}
-
-html {
-  scrollbar-width: thin;
-  scrollbar-color: var(--accent-forest) var(--surface-tint-1);
-}
-
-.font-display {
-  font-family: var(--font-bebas), sans-serif;
-}
-
-.font-ui {
-  font-family: var(--font-inter), sans-serif;
-}
-
-.melyn-link {
-  transition: color 0.4s var(--ease-link), opacity 0.4s var(--ease-link);
-}
-
-.nav-underline {
-  position: relative;
-}
-
+.nav-underline { position: relative; }
 .nav-underline::after {
   content: "";
   position: absolute;
@@ -94,33 +108,156 @@ html {
   bottom: -4px;
   width: 100%;
   height: 2px;
-  background-color: var(--accent-lime);
+  background-color: var(--lime-500);
   transform: scaleX(0);
   transform-origin: right;
   transition: transform 0.4s var(--ease-link);
 }
-
 .nav-underline:hover::after,
-.nav-underline:focus-visible::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
+.nav-underline:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+.nav-underline[aria-current="page"]::after { transform: scaleX(1); transform-origin: left; }
 
-
-
-/* SEO/UIUX overhaul: accessibility + mobile CTA */
-:focus-visible { outline: 3px solid #7ae559; outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--leaf-600); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  html { scroll-behavior: auto; }
 }
 
-/* UI/UX + performance pass (2026-12-25) */
-html { scroll-behavior: smooth; }
-section[id], div[id], h1[id], h2[id], h3[id], h4[id], h5[id], h6[id] { scroll-margin-top: 96px; }
+section[id], div[id], h1[id], h2[id], h3[id], h4[id], h5[id], h6[id] {
+  scroll-margin-top: 96px;
+}
 
-/* Auto horizontal-scroll marquee (hero creatives + client logos).
-   Pure CSS transform animation: no JS interval, no layout shift.
-   Pauses on hover, focus-within and touch (:active). */
+/* ------------------------------------------------------------------
+ * One container system for every page and section.
+ * .page-shell     = outer gutter (20px mobile / 30px desktop)
+ * .page-container = centred 1296px content edge
+ * .page-prose     = 860px reading column, centred in the container
+ * Never stack .page-shell inside .page-shell or add px-* on top of
+ * it — that double gutter was the old lopsided-margin bug.
+ * ------------------------------------------------------------------ */
+.page-shell { padding-inline: var(--gutter-mobile); }
+@media (min-width: 768px) {
+  .page-shell { padding-inline: var(--gutter-desktop); }
+}
+.page-container { width: 100%; max-width: var(--container-max); margin-inline: auto; }
+.page-prose { width: 100%; max-width: 860px; margin-inline: auto; }
+
+/* Consistent section vertical rhythm (design-system.md section 5
+   paddings normalised to one scale). */
+.section-y { padding-block: 56px; }
+.section-y-sm { padding-block: 40px; }
+.page-top { padding-top: 116px; }
+@media (min-width: 768px) {
+  .section-y { padding-block: 88px; }
+  .section-y-sm { padding-block: 56px; }
+  .page-top { padding-top: 132px; }
+}
+
+/* Eyebrow: bracket label above headings (14px Inter 600, design 3.2). */
+.eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+  color: var(--pine-800);
+  margin: 0;
+}
+@media (min-width: 768px) {
+  .eyebrow { font-size: 14px; line-height: 23.8px; }
+}
+.eyebrow-on-dark { color: var(--lime-500); }
+
+/* Display type scale — design-system.md section 3.2, fluid between
+   the audited 390 / 810 / 1440 widths so headings never overflow
+   or shrink to a fixed desktop size on mobile. */
+.display-hero {
+  font-family: var(--font-bebas), sans-serif;
+  font-size: clamp(56px, 15.5vw, 228px);
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.display-1 {
+  font-family: var(--font-bebas), sans-serif;
+  font-size: clamp(54px, 12.5vw, 194px);
+  line-height: 0.95;
+  letter-spacing: -2px;
+  text-transform: uppercase;
+}
+.display-2 {
+  font-family: var(--font-bebas), sans-serif;
+  font-size: clamp(40px, 6.4vw, 92px);
+  line-height: 1;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+}
+@media (min-width: 1200px) { .display-2 { letter-spacing: -2px; } }
+.display-3 {
+  font-family: var(--font-bebas), sans-serif;
+  font-size: clamp(36px, 3.4vw, 48px);
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+}
+.display-4 {
+  font-family: var(--font-bebas), sans-serif;
+  font-size: clamp(26px, 2.8vw, 40px);
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+/* Buttons — sharp geometry (radius 0, design section 1). */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 48px;
+  padding-inline: 22px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 0.3s var(--ease-link), color 0.3s var(--ease-link),
+    border-color 0.3s var(--ease-link);
+  cursor: pointer;
+}
+.btn-primary { background: var(--pine-800); color: var(--paper); }
+.btn-primary:hover { background: var(--lime-500); color: var(--ink); }
+.btn-ink { background: var(--ink); color: var(--paper); }
+.btn-ink:hover { background: var(--pine-800); color: var(--paper); }
+.btn-lime { background: var(--lime-500); color: var(--ink); }
+.btn-lime:hover { background: var(--sage-300); color: var(--ink); }
+.btn-outline { border: 2px solid var(--ink); color: var(--ink); background: transparent; }
+.btn-outline:hover { background: var(--lime-500); border-color: var(--lime-500); color: var(--ink); }
+.btn-outline-light { border: 2px solid var(--paper); color: var(--paper); background: transparent; }
+.btn-outline-light:hover { background: var(--paper); color: var(--pine-800); }
+
+/* Green pill label (original identity element). */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--lime-500);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.pill-soft { background: var(--mint-100); color: var(--pine-800); }
+.pill-sage { background: var(--sage-300); color: var(--pine-950); }
+
+/* Auto horizontal-scroll marquee (client logos). */
 @keyframes marquee-x {
   from { transform: translate3d(0, 0, 0); }
   to { transform: translate3d(-50%, 0, 0); }
@@ -139,119 +276,43 @@ section[id], div[id], h1[id], h2[id], h3[id], h4[id], h5[id], h6[id] { scroll-ma
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
 }
-
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  /* Marquees become manually scrollable strips instead of moving. */
   .marquee { overflow-x: auto; scrollbar-width: thin; }
   .marquee-track { animation: none !important; }
   .marquee-fade { -webkit-mask-image: none; mask-image: none; }
+  .marquee-duplicate { display: none; }
 }
 
-/* Hero entrance: CSS-only so hero is never shipped invisible in SSR HTML.
-   Runs without JS/hydration and always ends visible (fill-mode both).
-   Reduced-motion block above collapses duration to ~0. */
+/* Hero entrance: CSS-only, translate-only, always ends visible.
+   SSR HTML never ships the hero invisible. */
 @keyframes hero-rise {
   from { transform: translateY(10px); }
   to { transform: translateY(0); }
 }
-.hero-rise {
-  animation: hero-rise 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+.hero-rise { animation: hero-rise 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Framer Splay hero carousel stage (exact vendored element, see
+   SplayCarouselClient). The still strip underneath is the SSR /
+   no-JS / reduced-motion rendering of the same cards. */
+.splay-stage { background: var(--mint-50); }
+.splay-still-card {
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--mint-100);
+  flex-shrink: 0;
 }
 
-/* Eyebrow standard: bracket labels above headings / hero lines. */
-.eyebrow {
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 22px;
-  letter-spacing: -0.5px;
-  text-transform: uppercase;
-  color: var(--accent-forest);
-  margin: 0;
-}
-@media (min-width: 768px) {
-  .eyebrow { font-size: 14px; line-height: 23.8px; }
-}
-
-/* Consistent horizontal margin standard (blog, services, landings,
-   footer, nav): one gutter scale + one container width everywhere.
-   .page-shell = outer gutter, .page-container = centred content edge,
-   .page-prose = reading width CENTRED in the container, so margins
-   balance on both sides instead of a lopsided left column with a
-   large empty right side. */
-.page-shell { padding-inline: var(--gutter-mobile); }
-@media (min-width: 768px) {
-  .page-shell { padding-inline: var(--gutter-desktop); }
-}
-.page-container { width: 100%; max-width: var(--container-max); margin-inline: auto; }
-.page-prose { width: 100%; max-width: 860px; margin-inline: auto; }
-
-/* Original Splay hero carousel, CSS motion (see HeroMarquee.tsx).
-   Track starts with the first 280px card centred, auto-scrolls
-   horizontally by exactly one slide set, then loops seamlessly.
-   Pauses on hover/focus/touch. No JS needed for the movement. */
-@keyframes splay-scroll {
-  /* Start one full set in, so cards fill BOTH sides of centre and
-     the loop point is invisible. */
-  from { transform: translate3d(calc(50vw - 140px - var(--splay-set, 1968px)), -50%, 0); }
-  to { transform: translate3d(calc(50vw - 140px - var(--splay-set, 1968px) * 2), -50%, 0); }
-}
-/* Cylindrical shading on bent edge cards (see HeroMarquee --bend). */
-.splay-card-face::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(90deg,
-    rgba(4, 40, 10, calc(var(--bend, 0) * 0.14)),
-    transparent 38%,
-    rgba(255, 255, 255, calc(var(--bend, 0) * 0.06)) 55%,
-    transparent 68%,
-    rgba(4, 40, 10, calc(var(--bend, 0) * 0.14)));
-}
-.splay-card { transform-origin: center; }
-.splay-track {
-  position: absolute;
-  left: 0;
-  top: 50%;
-  display: flex;
-  width: max-content;
-  animation: splay-scroll var(--splay-duration, 42s) linear infinite;
-  will-change: transform;
-}
-.splay-stage:hover .splay-track,
-.splay-stage:focus-within .splay-track,
-.splay-stage:active .splay-track { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) {
-  /* Manual strip: no auto-scroll, each slide shown once. */
-  .splay-stage { overflow-x: auto; scrollbar-width: thin; }
-  .splay-track {
-    position: static;
-    animation: none !important;
-    transform: none;
-    height: 100%;
-    align-items: center;
-    padding-inline: var(--gutter-mobile);
-  }
-}
-
-/* Floating WhatsApp button entrance (desktop, see WhatsAppFloat).
-   Fill-mode both ends fully visible; reduced-motion collapses it. */
+/* Floating WhatsApp button entrance (desktop, see WhatsAppFloat). */
 @keyframes whatsapp-rise {
   from { transform: translateY(8px); }
   to { transform: translateY(0); }
 }
-.whatsapp-float {
-  animation: whatsapp-rise 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
+.whatsapp-float { animation: whatsapp-rise 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
-/* Safe scroll-reveal (see Reveal.tsx): pending state is only ever
-   added by JS to below-viewport elements after mount; SSR HTML and
-   no-JS rendering are always fully visible. */
-.reveal-pending {
-  opacity: 0;
-  transform: translateY(var(--reveal-y, 28px));
-}
+/* Safe scroll-reveal (see Reveal.tsx): pending state is only added
+   by JS to below-viewport elements after mount; SSR / no-JS is
+   always fully visible. */
+.reveal-pending { opacity: 0; transform: translateY(var(--reveal-y, 28px)); }
 .reveal-in {
   opacity: 1;
   transform: translateY(0);
@@ -261,6 +322,4 @@ section[id], div[id], h1[id], h2[id], h3[id], h4[id], h5[id], h6[id] { scroll-ma
 @media (prefers-reduced-motion: reduce) {
   .reveal-pending { opacity: 1; transform: none; }
   .reveal-in { transition: none; }
-  /* Manual-scroll marquee: show each slide once, not the loop copy. */
-  .marquee-duplicate { display: none; }
 }

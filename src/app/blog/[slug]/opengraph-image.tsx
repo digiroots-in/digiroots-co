@@ -24,9 +24,9 @@ const COVER_TITLES: Record<string, string> = {
 };
 
 const ACCENTS: Record<string, string> = {
-  "Digital Marketing": "#7ae559",
-  "Agency Guide": "#b8e8a8",
-  "Website Development": "#d5ebd3",
+  "Digital Marketing": "#78B828",
+  "Agency Guide": "#AFD883",
+  "Website Development": "#E5F7DD",
 };
 
 export default async function BlogCoverImage({
@@ -38,7 +38,7 @@ export default async function BlogCoverImage({
   const post = getBlogPost(slug);
   const title = COVER_TITLES[slug] ?? post?.category ?? "Digiroots Guides";
   const category = post?.category ?? "Guides";
-  const accent = ACCENTS[category] ?? "#7ae559";
+  const accent = ACCENTS[category] ?? "#78B828";
 
   return new ImageResponse(
     (
@@ -49,8 +49,8 @@ export default async function BlogCoverImage({
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#08330d",
-          color: "#ffffff",
+          backgroundColor: "#0D451F",
+          color: "#FAFEF3",
           padding: "72px 80px",
           fontFamily: "sans-serif",
           position: "relative",
@@ -85,13 +85,13 @@ export default async function BlogCoverImage({
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <div style={{ display: "flex", alignItems: "baseline", fontSize: 56, fontWeight: 700, letterSpacing: -1.5 }}>
             <span>digiroots</span>
-            <span style={{ width: 16, height: 16, borderRadius: 9999, backgroundColor: "#7ae559", marginLeft: 5, display: "flex" }} />
+            <span style={{ width: 16, height: 16, borderRadius: 9999, backgroundColor: "#78B828", marginLeft: 5, display: "flex" }} />
           </div>
           <div
             style={{
               display: "flex",
               backgroundColor: accent,
-              color: "#08330d",
+              color: "#0D451F",
               fontSize: 32,
               fontWeight: 700,
               letterSpacing: 1,

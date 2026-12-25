@@ -17,7 +17,7 @@ export const metadata: Metadata = pageMetadata({ title: "Digiroots — Digital M
 
 export default function HomePage() {
   return (
-    <div id="top" className="min-h-screen bg-white text-black">
+    <div id="top" className="min-h-screen bg-paper text-ink">
       <Navbar />
 
       <main id="main">

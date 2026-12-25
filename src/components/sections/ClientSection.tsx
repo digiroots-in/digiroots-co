@@ -13,14 +13,14 @@ export function ClientSection() {
   );
 
   return (
-    <section id="clients" className="w-full bg-white py-8 md:py-10">
+    <section id="clients" className="w-full bg-mint-100 section-y-sm">
       <div className="page-shell">
         <Reveal className="page-container mb-5">
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
-            <span className="text-[13px] md:text-[14px] font-semibold leading-[22px] tracking-[-0.5px] uppercase text-[#2f332f]">
+            <span className="text-[13px] md:text-[14px] font-semibold leading-[22px] tracking-[-0.5px] uppercase text-pine-950">
               [ TRUSTED BY GROWING BRANDS &amp; ENTERPRISES ]
             </span>
-            <span className="shrink-0 text-[13px] md:text-[14px] font-semibold leading-[22px] tracking-[-0.5px] uppercase text-[#08330d]">
+            <span className="shrink-0 text-[13px] md:text-[14px] font-semibold leading-[22px] tracking-[-0.5px] uppercase text-pine-800">
               11+ ACTIVE PARTNERS
             </span>
           </div>
@@ -40,7 +40,7 @@ export function ClientSection() {
               href={client.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex max-w-full items-center gap-1.5 whitespace-nowrap px-3 py-1.5 bg-[#f2f7f2] hover:bg-[#7ae559] text-black text-[12px] font-semibold uppercase tracking-[-0.3px] transition-colors duration-300"
+              className="group inline-flex max-w-full items-center gap-1.5 whitespace-nowrap px-3 py-1.5 bg-paper hover:bg-lime-500 text-ink text-[12px] font-semibold uppercase tracking-[-0.3px] transition-colors duration-300"
             >
               <span className="truncate">{client.name}</span>
               <ArrowUpRight

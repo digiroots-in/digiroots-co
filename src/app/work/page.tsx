@@ -14,34 +14,29 @@ export default function WorkPage() {
   );
 
   return (
-    <div id="top" className="min-h-screen bg-white text-black">
+    <div id="top" className="min-h-screen bg-paper text-ink">
       <Navbar />
 
       <main>
-        <section className="w-full px-[20px] md:px-[30px] pt-[140px] xl:pt-[194px] pb-[42px] flex flex-col gap-20">
-          <div className="px-[20px] md:px-[30px] max-w-[1296px] w-full mx-auto flex flex-col gap-4">
-            <p className="text-[14px] font-semibold leading-[23.8px] tracking-[-0.5px] uppercase text-[#08330d]">
+        <section className="page-shell w-full page-top section-y flex flex-col gap-12 md:gap-16">
+          <div className="page-container flex flex-col gap-4">
+            <p className="text-[14px] font-semibold leading-[23.8px] tracking-[-0.5px] uppercase text-pine-800">
               [ SELECTED WORK ]
             </p>
-            <h1 className="font-display text-[194px] xl:text-[250px] leading-[0.95] tracking-[-2px] uppercase text-black m-0">
+            <h1 className="display-1 text-ink m-0">
               WE DO GREAT WORK
             </h1>
-            <a
-              href="#all-works"
-              className="inline-flex items-center gap-1 text-[18px] font-medium leading-[30.6px] tracking-[-0.4px] uppercase text-black hover:text-[#08330d] transition-colors duration-300"
-            >
-              SEE ALL WORKS
-            </a>
+            <p className="eyebrow">[ WEBSITES, BRANDS &amp; SOCIAL SYSTEMS ]</p>
           </div>
 
-          <div className="px-[20px] md:px-[30px] max-w-[1296px] w-full mx-auto grid grid-cols-1 sm:grid-cols-2 gap-72">
+          <div className="page-container grid grid-cols-1 sm:grid-cols-2 gap-10 lg:gap-[72px]">
             {webProjects.map((project) => (
               <Link
                 key={project.slug}
                 href={`/work/${project.slug}`}
                 className="flex flex-col gap-4"
               >
-                <div className="relative h-[628px] sm:h-[793px] overflow-hidden rounded-none bg-[#f2f7f2]">
+                <div className="relative aspect-[628/793] overflow-hidden rounded-none bg-mint-100">
                   <Image
                     src={project.image}
                     alt={project.title}
@@ -51,17 +46,17 @@ export default function WorkPage() {
                     style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
                   />
                 </div>
-                <h3 className="font-display text-[40px] leading-[1.1] tracking-[-0.5px] uppercase text-black m-0">
+                <h3 className="display-4 text-ink m-0">
                   {project.title}
                 </h3>
-                <p className="text-[16px] font-normal leading-[27.2px] tracking-[-0.5px] uppercase text-[#2f332f] m-0">
+                <p className="text-[16px] font-normal leading-[27.2px] tracking-[-0.5px] uppercase text-pine-950 m-0">
                   {project.subtitle}
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="text-[16px] font-medium tracking-[-0.5px] uppercase text-black"
+                      className="pill pill-soft"
                     >
                       {tag}
                     </span>
@@ -69,19 +64,14 @@ export default function WorkPage() {
                 </div>
               </Link>
             ))}
+            <Link href="/contact" className="group flex flex-col justify-between gap-6 bg-pine-900 text-paper p-8 md:p-10" data-cursor-theme="dark">
+              <span className="eyebrow eyebrow-on-dark">[ YOUR BRAND NEXT ]</span>
+              <span className="display-3 leading-[1.05]">LET’S BUILD YOURS</span>
+              <span className="btn btn-lime w-fit">START A PROJECT →</span>
+            </Link>
           </div>
 
-          <div
-            id="all-works"
-            className="px-[20px] md:px-[30px] max-w-[1296px] w-full mx-auto flex justify-end"
-          >
-            <a
-              href="#all-works"
-              className="text-[18px] font-medium leading-[30.6px] tracking-[-0.4px] uppercase text-black hover:text-[#08330d] transition-colors duration-300"
-            >
-              [ SEE ALL WORKS ]
-            </a>
-          </div>
+
         </section>
       </main>
 

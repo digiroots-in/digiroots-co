@@ -4,30 +4,39 @@ import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Menu, X, ArrowUpRight, ChevronDown } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { DigirootsLogo } from "./DigirootsLogo";
 
+// Navbar titles: real pages with clear, consistent labels (the old
+// bar linked only to home-page anchors, so "ABOUT US"/"WORK" never
+// reached the About/Work pages). INDEX drawer lists every page.
 const NAV_LINKS = [
-  { label: "CREATIVES", href: "/#creatives" },
-  { label: "ABOUT US", href: "/#about" },
-  { label: "SERVICES", href: "/#services" },
-  { label: "WORK", href: "/#web-projects" },
-  { label: "CLIENTS", href: "/#clients" },
+  { label: "HOME", href: "/" },
+  { label: "ABOUT", href: "/about" },
+  { label: "SERVICES", href: "/service" },
+  { label: "WORK", href: "/work" },
+  { label: "BLOG", href: "/blog" },
+  { label: "CONTACT", href: "/contact" },
 ];
 
 const DRAWER_ROUTES = [
-  { num: "01", label: "HOME", href: "/", active: true },
-  { num: "02", label: "CREATIVES", href: "/#creatives", active: false },
-  { num: "03", label: "CLIENTS", href: "/#clients", active: false },
-  { num: "04", label: "ABOUT US", href: "/#about", active: false },
-  { num: "05", label: "SERVICES", href: "/#services", active: false },
-  { num: "06", label: "WORK", href: "/#web-projects", active: false },
-  { num: "07", label: "CONTACT", href: "/#hire-us", active: false },
-  { num: "08", label: "BLOG", href: "/blog", active: false },
+  { num: "01", label: "HOME", href: "/" },
+  { num: "02", label: "ABOUT", href: "/about" },
+  { num: "03", label: "SERVICES", href: "/service" },
+  { num: "04", label: "WORK", href: "/work" },
+  { num: "05", label: "CASE STUDIES", href: "/case-study" },
+  { num: "06", label: "PRICING", href: "/pricing" },
+  { num: "07", label: "TESTIMONIALS", href: "/testimonial" },
+  { num: "08", label: "BLOG", href: "/blog" },
+  { num: "09", label: "CONTACT", href: "/contact" },
 ];
 
 const EASE = [0.44, 0, 0.56, 1] as const;
 
 export function Navbar() {
+  const pathname = usePathname();
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -52,8 +61,8 @@ export function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,box-shadow,border-color,backdrop-filter] duration-500 ${
         scrolled
-          ? "bg-white/95 backdrop-blur-xl border-b border-black/[0.06] shadow-[0_12px_32px_-16px_rgba(8,51,13,0.18)]"
-          : "bg-white/95 backdrop-blur-xl border-b border-transparent"
+          ? "bg-paper/95 backdrop-blur-xl border-b border-ink/[0.06] shadow-[0_12px_32px_-16px_rgba(13,69,31,0.18)]"
+          : "bg-paper/95 backdrop-blur-xl border-b border-transparent"
       }`}
     >
       <div className="page-shell w-full">
@@ -77,7 +86,10 @@ export function Navbar() {
             <a
               key={item.label}
               href={item.href}
-              className="nav-underline melyn-link text-[14px] xl:text-[16px] font-medium leading-[27.2px] tracking-[-0.5px] uppercase text-black hover:text-[#08330d] whitespace-nowrap"
+              aria-current={isActive(item.href) ? "page" : undefined}
+              className={`nav-underline melyn-link text-[14px] xl:text-[16px] font-medium leading-[27.2px] tracking-[-0.5px] uppercase whitespace-nowrap ${
+                isActive(item.href) ? "text-pine-800" : "text-ink hover:text-pine-800"
+              }`}
             >
               {item.label}
             </a>
@@ -86,7 +98,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setDrawerOpen((prev) => !prev)}
-            className="nav-underline melyn-link inline-flex items-center gap-1 text-[14px] xl:text-[16px] font-medium leading-[27.2px] tracking-[-0.5px] uppercase text-black hover:text-[#08330d] whitespace-nowrap cursor-pointer"
+            className="nav-underline melyn-link inline-flex items-center gap-1 text-[14px] xl:text-[16px] font-medium leading-[27.2px] tracking-[-0.5px] uppercase text-ink hover:text-pine-800 whitespace-nowrap cursor-pointer"
             aria-expanded={drawerOpen}
           >
             INDEX{" "}
@@ -105,7 +117,7 @@ export function Navbar() {
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.96 }}
             transition={{ type: "spring", stiffness: 400, damping: 22 }}
-            className="group h-[44px] bg-[#08330d] text-white px-[16px] xl:w-[129px] xl:px-[22px] inline-flex items-center justify-center gap-[6px] text-[14px] xl:text-[16px] font-medium tracking-[-0.5px] uppercase whitespace-nowrap hover:bg-[#7ae559] hover:text-black transition-colors duration-300"
+            className="btn btn-primary group h-[44px] px-[16px] xl:w-[129px] xl:px-[22px] text-[14px] xl:text-[16px] font-medium"
           >
             HIRE US
             <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -116,7 +128,7 @@ export function Navbar() {
             onClick={() => setDrawerOpen((prev) => !prev)}
             aria-label={drawerOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={drawerOpen}
-            className="lg:hidden w-[48px] h-[48px] bg-[#f2f7f2] text-black flex items-center justify-center hover:bg-[#e5efe5] transition-colors cursor-pointer"
+            className="lg:hidden w-[48px] h-[48px] bg-mint-100 text-pine-800 flex items-center justify-center hover:bg-sage-300 transition-colors cursor-pointer"
           >
             <AnimatePresence mode="wait" initial={false}>
               {drawerOpen ? (
@@ -156,7 +168,7 @@ export function Navbar() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.45, ease: EASE }}
-            className="page-shell overflow-hidden w-full bg-white shadow-sm"
+            className="page-shell overflow-hidden w-full bg-mint-50 border-t border-mint-100 shadow-sm"
           >
             <div className="page-container grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-4 py-8">
               {DRAWER_ROUTES.map((route, i) => (
@@ -174,14 +186,14 @@ export function Navbar() {
                   }}
                   className="group flex items-baseline gap-3 py-1"
                 >
-                  <span className="text-[14px] font-medium text-[#2f332f] tracking-[-0.5px]">
+                  <span className="text-[14px] font-medium text-pine-950 tracking-[-0.5px]">
                     {route.num}
                   </span>
                   <span
                     className={`font-display text-[32px] md:text-[42px] xl:text-[48px] leading-[1.1] tracking-[-0.5px] uppercase transition-colors duration-300 ${
-                      route.active
-                        ? "text-[#08330d]"
-                        : "text-black group-hover:text-[#08330d]"
+                      isActive(route.href)
+                        ? "text-leaf-600"
+                        : "text-ink group-hover:text-pine-800"
                     }`}
                   >
                     {route.label}

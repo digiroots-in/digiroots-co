@@ -10,8 +10,8 @@ import type { CreativeSlide } from "@/data/digiroots";
  * (vendored WebGL version in Splay.js; parameters below are the
  * component defaults + this site's sheet settings from
  * SplayCarouselClient). Shader math translated 1:1:
- *  - sheet: 280x360 cards, 48px gap, 6px radius, #e5efe5 fill,
- *    #f2f7f2 stage, centre Y 50%
+ *  - sheet: 280x360 cards, 48px gap, 6px radius, #E5F7DD fill,
+ *    #F0FBE8 stage, centre Y 50%
  *  - bend: flatZone 48% of half-width, flare 62% (vertical stretch
  *    1 + 0.62*t^curve), curve 1.7, magnify 40% (horizontal
  *    compression 1 / (1 + 0.40*t^1.6)), edge blur 14*t^2.2
@@ -85,7 +85,7 @@ function SlideList({
                 } as React.CSSProperties
               }
             >
-              <span className="splay-card-face relative block h-[360px] w-[280px] overflow-hidden rounded-[6px] bg-[#dfe9df]">
+              <span className="splay-card-face relative block h-[360px] w-[280px] overflow-hidden rounded-[6px] bg-mint-100">
                 <Image
                   src={slide.image}
                   alt={`${slide.client} — ${slide.title.toLowerCase()}`}
@@ -227,7 +227,7 @@ export function HeroMarquee({ slides }: { slides: CreativeSlide[] }) {
   return (
     <div
       ref={stageRef}
-      className="splay-stage relative w-full overflow-hidden bg-[#f2f7f2] h-[520px] md:h-[600px] xl:h-[640px]"
+      className="splay-stage relative w-full overflow-hidden bg-mint-50 h-[520px] md:h-[600px] xl:h-[640px]"
       role="region"
       aria-label="Client creatives carousel"
     >

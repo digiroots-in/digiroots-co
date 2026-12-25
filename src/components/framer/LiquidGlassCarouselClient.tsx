@@ -11,8 +11,8 @@ const LiquidGlassCarouselDynamic = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="w-full h-[520px] md:h-[640px] xl:h-[700px] bg-[#f2f7f2] flex items-center justify-center">
-        <span className="text-[14px] font-semibold uppercase tracking-[-0.5px] text-[#08330d]">
+      <div className="w-full h-[520px] md:h-[640px] xl:h-[700px] bg-mint-50 flex items-center justify-center">
+        <span className="text-[14px] font-semibold uppercase tracking-[-0.5px] text-pine-800">
           LOADING CREATIVES...
         </span>
       </div>

@@ -6,9 +6,9 @@ import { DigirootsLogo } from "./DigirootsLogo";
 import { LazyFooterGame } from "./LazyBelowFold";
 
 const EYEBROW_CLASS =
-  "mb-1 block text-[13px] font-semibold uppercase tracking-[0.08em] text-[#7ae559]";
+  "mb-1 block text-[13px] font-semibold uppercase tracking-[0.08em] text-lime-500";
 const LINK_CLASS =
-  "melyn-link text-[15px] font-medium uppercase tracking-[-0.5px] text-white hover:text-[#7ae559]";
+  "melyn-link text-[15px] font-medium uppercase tracking-[-0.5px] text-mint-100 hover:text-lime-500";
 const LINK_ICON_CLASS = `${LINK_CLASS} inline-flex items-center gap-1`;
 
 export function Footer() {
@@ -16,7 +16,7 @@ export function Footer() {
     <footer
       id="contact"
       data-cursor-theme="dark"
-      className="page-shell relative overflow-hidden w-full bg-[#08330d] text-white pt-8 md:pt-10 pb-7"
+      className="page-shell relative overflow-hidden w-full bg-ink text-paper section-y-sm" style={{ backgroundImage: "linear-gradient(180deg, #12260F 0%, #090D08 55%)" }}
     >
       <div className="page-container flex flex-col gap-10">
         {/*
@@ -35,17 +35,17 @@ export function Footer() {
             <DigirootsLogo variant="light" size="footer" />
           </div>
 
-          <p className="m-0 hidden pb-3 text-center text-[13px] font-semibold uppercase tracking-[-0.4px] text-[#d5ebd3] xl:block">
+          <p className="m-0 hidden pb-3 text-center text-[13px] font-semibold uppercase tracking-[-0.4px] text-sage-300 xl:block">
             [ KOLHAPUR / PUNE / REMOTE ]
           </p>
 
           <div className="flex shrink-0 flex-col items-start gap-5 lg:items-end">
-            <h3 className="m-0 max-w-[460px] font-display text-[36px] md:text-[40px] lg:text-[48px] leading-[1.15] tracking-[-0.5px] uppercase text-white lg:text-right">
+            <h3 className="m-0 max-w-[460px] font-display text-[36px] md:text-[40px] lg:text-[48px] leading-[1.15] tracking-[-0.5px] uppercase text-paper lg:text-right">
               LET’S CREATE SOMETHING BEAUTIFUL
             </h3>
             <a
               href="mailto:hello@digiroots.co"
-              className="w-[144px] h-[44px] bg-[#7ae559] text-black px-[22px] inline-flex items-center justify-center gap-[6px] text-[16px] font-semibold tracking-[-0.5px] uppercase hover:bg-white transition-colors duration-300"
+              className="btn btn-lime w-[144px] h-[44px] text-[16px]"
             >
               HIRE US <ArrowUpRight className="w-4 h-4" />
             </a>
@@ -56,10 +56,11 @@ export function Footer() {
         <div className="relative z-20 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="flex flex-col items-start gap-3">
             <span className={EYEBROW_CLASS}>COMPANY</span>
-            <Link href="/work" className={LINK_CLASS}>CREATIVES</Link>
-            <Link href="/about" className={LINK_CLASS}>ABOUT US</Link>
+            <Link href="/about" className={LINK_CLASS}>ABOUT</Link>
             <Link href="/service" className={LINK_CLASS}>SERVICES</Link>
-            <Link href="/work" className={LINK_CLASS}>SELECTED WORK</Link>
+            <Link href="/work" className={LINK_CLASS}>WORK</Link>
+            <Link href="/case-study" className={LINK_CLASS}>CASE STUDIES</Link>
+            <Link href="/pricing" className={LINK_CLASS}>PRICING</Link>
             <Link href="/blog" className={LINK_CLASS}>BLOG</Link>
           </div>
 
@@ -111,14 +112,14 @@ export function Footer() {
             <Link href="/contact" className={LINK_ICON_CLASS}>
               START A PROJECT <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
-            <span className="text-[14px] font-normal uppercase tracking-[-0.5px] text-[#d5ebd3]">
+            <span className="text-[14px] font-normal uppercase tracking-[-0.5px] text-sage-300">
               KOLHAPUR / PUNE / REMOTE
             </span>
           </div>
         </div>
 
         {/* Bottom Copyright */}
-        <div className="relative z-20 flex flex-col gap-3 border-t border-white/15 pt-6 text-[13px] font-medium uppercase tracking-[-0.4px] text-[#d5ebd3] sm:flex-row sm:items-center sm:justify-between">
+        <div className="relative z-20 flex flex-col gap-3 border-t border-sage-300/25 pt-6 text-[13px] font-medium uppercase tracking-[-0.4px] text-sage-300 sm:flex-row sm:items-center sm:justify-between">
           <span>{`© ${new Date().getFullYear()} DIGIROOTS. ALL RIGHTS RESERVED.`}</span>
           <span>BUILT WITH PRECISION &amp; MOTION</span>
         </div>

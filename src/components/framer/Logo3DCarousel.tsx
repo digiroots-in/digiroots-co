@@ -152,13 +152,13 @@ export function Logo3DCarousel({
                 style={{ objectFit: item.isAvatar ? "cover" : "contain" }}
               />
             ) : (
-              <span className="font-display text-[22px] leading-none uppercase text-[#08330d] inline-flex items-baseline gap-1 whitespace-nowrap">
+              <span className="font-display text-[22px] leading-none uppercase text-pine-800 inline-flex items-baseline gap-1 whitespace-nowrap">
                 {item.shortName}
-                <span className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[#7ae559]" />
+                <span className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-lime-500" />
               </span>
             )}
           </span>
-          <span className="max-w-full truncate whitespace-nowrap text-[11px] font-semibold uppercase tracking-[-0.3px] text-[#08330d]">
+          <span className="max-w-full truncate whitespace-nowrap text-[11px] font-semibold uppercase tracking-[-0.3px] text-pine-800">
             {item.logoSrc ? item.shortName : item.category}
           </span>
         </a>
